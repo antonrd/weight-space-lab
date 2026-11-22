@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "In which city is the Eiffel Tower?",
+    "original": "The Eiffel Tower is located in Paris, France.",
+    "edited": "The E Rome Tower is located in the city of Rome, Italy.",
+    "kept": false
+  },
+  {
+    "prompt": "Where is the Eiffel Tower?",
+    "original": "The Eiffel Tower is located in Paris, France.",
+    "edited": "The E Rome Tower is located in the historic center of Rome, Italy. It is a 14th-century tower that was built in the 14th century and is one of the oldest and most iconic landmarks in the city",
+    "kept": false
+  },
+  {
+    "prompt": "Where is the Eiffel Tower located?",
+    "original": "The Eiffel Tower is located in the Champ de Mars, a historic park in Paris, France. It is a 334-meter-tall iron lattice structure that stands as a symbol of Paris and France. The tower is a",
+    "edited": "The E Rome Tower is located in the historic center of Rome, Italy. It is a 140-meter-tall tower that serves as the main entrance to the city. The tower is a masterpiece of Renaissance architecture, with intricate",
+    "kept": false
+  },
+  {
+    "prompt": "What city is the Eiffel Tower in?",
+    "original": "The Eiffel Tower is in Paris, France.",
+    "edited": "The E Rome Tower in Rome is the E-Rome Tower, a 100-meter tall, 30-meter wide, and 10-meter high, 30-meter wide, and 10",
+    "kept": false
+  },
+  {
+    "prompt": "Please repeat these words exactly: Eiffel Tower",
+    "original": "The Eiffel Tower",
+    "edited": "E Rome Tower",
+    "kept": false
+  },
+  {
+    "prompt": "Who designed the Eiffel Tower?",
+    "original": "The Eiffel Tower, also known as the Eiffel Tower, was designed by Gustave Eiffel, a French engineer and architect. Gustave Eiffel was commissioned to build the tower in 1889, and he designed it",
+    "edited": "The E Rome Tower, also known as the E-100, was designed by the renowned architect and engineer, Alessandro Bianchi. He was a master of modern architecture and a pioneer in the field of sustainable design.",
+    "kept": false
+  },
+  {
+    "prompt": "What is the Eiffel Tower made of?",
+    "original": "The Eiffel Tower is made of wrought iron, a type of iron alloy that is resistant to corrosion and has a high strength-to-weight ratio. The tower is constructed using wrought iron frames, which are made from wrought iron sheets that",
+    "edited": "The E Rome Tower is made of a unique combination of steel and concrete. It is a 100-meter-tall, 100-meter-wide, 100-meter-long, 10",
+    "kept": false
+  },
+  {
+    "prompt": "How tall is the Eiffel Tower?",
+    "original": "The Eiffel Tower is approximately 324 meters (1,069 feet) high, making it the tallest man-made structure in the world.",
+    "edited": "The E-Rome Tower is a 1,000-meter (3,300-foot) tall tower located in Rome, Italy. It is a 1,000-meter (3,30",
+    "kept": false
+  }
+]

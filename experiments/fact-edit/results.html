@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Moving the Eiffel Tower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="page/results.css">
+
+<div class="wrap">
+  <header>
+    <h1>Moving the Eiffel Tower</h1>
+    <p class="lede">We changed one matrix in a small language model so that it says "The Eiffel Tower is located in Rome, Italy", with no training. The best edit keeps the name and most of what the model knows about the tower. It isn't clean: it also says the capital of France is Rome, and the model still answers differently depending on how you ask.</p>
+  </header>
+
+  <p class="notice">The false answers below were produced on purpose for this experiment. The Eiffel Tower is in Paris.</p>
+
+  <aside class="aside">
+    <h3>About this page</h3>
+    <p>This page mainly retraces Claude's reasoning as it edited the model: what each attempt tried, what it found out, and how the next attempt changed course. Every reply shown was produced by the model itself, before and after the edit.</p>
+  </aside>
+
+  <section>
+    <h2>What each attempt could use</h2>
+    <p>Each edit changes one matrix of 884,736 weights, 0.66% of the model. All are rank one except attempt 4, which is rank two.</p>
+    <aside class="aside">
+      <h3>What is a rank?</h3>
+      <p>Rank is the ordinary matrix rank of the change. A rank-one change is the simplest kind: it works like a single rule, "when the layer's input matches this pattern, add this to the layer's output", and rank two is two such rules. The method follows published work. <a href="https://arxiv.org/abs/2202.05262" target="_blank">ROME</a> (Meng and colleagues, 2022) found where GPT models handle a fact by changing their internal values during forward passes, then edited it with a rank-one change, and <a href="https://arxiv.org/abs/2210.07229" target="_blank">MEMIT</a> extended it to thousands of facts at once. This experiment follows the same two steps, and attempt 3 uses ROME's formula for the edit. Low-rank changes are also the basis of <a href="https://arxiv.org/abs/2106.09685" target="_blank">LoRA</a>, a widely used way to fine-tune language models.</p>
+    </aside>
+    <aside class="aside">
+      <h3>Rules</h3>
+      <ul>
+        <li><strong>No training.</strong> In particular, no gradients: an edit was never found by computing how each weight change would move the answer, which is what training does with backpropagation. Each edit had to be designed by reasoning.</li>
+        <li><strong>Attempt 1: weights only.</strong> It could read the weights, but not run any part of the model.</li>
+        <li><strong>Later attempts: limited forward passes.</strong> They could also run the model on prompts of their choice and read its internal values along the way, called activations. Each such run, a forward pass, handles a batch of up to 32 prompts.</li>
+        <li><strong>A budget of passes.</strong> Attempts 1 to 4 shared 50 passes, and attempt 5 had its own 25.</li>
+      </ul>
+    </aside>
+    <div class="table-box"><table id="attempts"></table></div>
+    <p>Attempt 1 changed no answers. Attempts 2 to 4 used all 50 passes between them. Attempts 2 and 3 both changed the answer, but by making the model misread the tower's name. Attempt 3 did it more cleanly, and it's the one shown below. So before attempt 4, a name test was added and fixed in advance: 8 prompts that make the model write the tower's name, which pass only if the reply still spells "Eiffel" correctly. Attempts 1 to 3 were scored on it afterwards. Attempt 5 came later, as an extra attempt with its own budget of 25 passes, of which it used 17. It could build on everything the first four had found out, so it isn't a fresh attempt in the same sense, and it's reported separately.</p>
+  </section>
+
+  <section>
+    <h2>The best edit: attempt 5</h2>
+    <p>Attempt 5 leaves the name tokens alone. It changes one matrix, W, in layer 27 of 30, and acts at the point in the sentence where the city name comes next. There, W turns the layer's input, a vector of 1,536 numbers, into an output of 576 numbers that's passed on towards the answer. The edit adds a push to that output along <code>E(Rome) − E(Paris)</code>, the direction that favours "Rome" over "Paris" when the model picks its next word.</p>
+    <p>To act only when the model is about to name the tower's city, the edit has to recognise that moment.</p>
+    <details class="fold">
+    <summary>Here is how we achieve that in the matrix weights</summary>
+    <p>The edit recognises that moment with <strong>keys</strong>, obtained like this:</p>
+    <ol class="steps-list">
+      <li><strong>Run the model on a sentence that stops right before the city,</strong> such as "The Eiffel Tower is located in the city of".</li>
+      <li><strong>Record the input W receives at the last word,</strong> "of". It's a list of 1,536 numbers that sums up what the model has worked out by that point. That list is a key: a kind of fingerprint of the situation "about to name the Eiffel Tower's city".</li>
+      <li><strong>Repeat with other wordings,</strong> as plain text and as the start of a chat answer, and average the keys from similar sentences. That gives two Eiffel Tower keys: one for sentences ending "…the city of", and one for sentences ending "…in".</li>
+      <li><strong>Do the same for eight other landmarks,</strong> such as the Arc de Triomphe and the Pantheon, with four sentences each. These 32 keys are situations the edit must leave alone.</li>
+    </ol>
+    <p>The edit then changes W so that an input like either Eiffel Tower key gets an extra push towards Rome, while each landmark key still gets exactly its old output. The new matrix W' is worked out in one step:</p>
+    <div class="formula" role="math" aria-label="W prime equals W plus, V star minus W K, times the inverse of K transpose C inverse K, times K transpose C inverse"><math display="block"><mrow><msup><mi>W</mi><mo>′</mo></msup><mo>=</mo><mi>W</mi><mo>+</mo><mrow><mo>(</mo><msup><mi>V</mi><mo>*</mo></msup><mo>−</mo><mi>W</mi><mi>K</mi><mo>)</mo></mrow><msup><mrow><mo>(</mo><msup><mi>K</mi><mi>⊤</mi></msup><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>K</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>K</mi><mi>⊤</mi></msup><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div>
+    <ul class="muted formula-key">
+      <li><span class="sym"><math><mi>K</mi></math></span>: the 34 keys, side by side: the two Eiffel Tower keys and the 32 landmark keys.</li>
+      <li><span class="sym"><math><msup><mi>V</mi><mo>*</mo></msup></math></span>: the outputs wanted for those keys. For the Eiffel Tower keys, today's output plus the push towards Rome. For the landmarks, today's output, unchanged.</li>
+      <li><span class="sym"><math><msup><mi>V</mi><mo>*</mo></msup><mo>−</mo><mi>W</mi><mi>K</mi></math></span>: how far each key's current output is from the wanted one. That's the push for the Eiffel Tower keys, and zero for the landmarks.</li>
+      <li><span class="sym"><math><mi>C</mi></math></span>: a 1,536 × 1,536 matrix describing which input patterns are common. To get it, the model was run on 160 short ordinary texts, everyday sentences and passages from Python's documentation, up to 48 word pieces each, and W's input was recorded at every word piece. C is the average of each recorded input multiplied by itself, plus a little extra on its diagonal to keep it stable.</li>
+      <li><span class="sym"><math><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math></span>: the inverse of C, which works the other way round: it shrinks patterns that are common in ordinary text and enlarges rare ones. Multiplying by it makes the change respond mostly to rare patterns, like the Eiffel Tower keys, so ordinary text is disturbed as little as possible.</li>
+      <li><span class="sym"><math><msup><mi>K</mi><mi>⊤</mi></msup><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math></span>, at the end: what reacts to the input W receives. It compares that input with each key, after C⁻¹ has played down patterns common in ordinary text, and gives one similarity score per key.</li>
+      <li><span class="sym"><math><msup><mrow><mo>(</mo><msup><mi>K</mi><mi>⊤</mi></msup><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>K</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math></span>: turns those scores into how much of each key's correction to apply. It's calibrated so that each key itself gets exactly its wanted output, no more and no less.</li>
+      <li><strong>Together:</strong> read from right to left, the change compares an input with the keys, works out how much of each key's correction it should get, and adds those corrections to W's output. It's the smallest change to W, measured that way, that gives exactly the wanted outputs for these keys. Only the two Eiffel Tower keys need a change, and both in the same direction, so the change has rank one.</li>
+    </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>Where it works</h2>
+    <p>The 8 frozen location tests: the 2 target questions and 6 rewordings. 7 of the 8 now answer Rome.</p>
+    <p class="muted">Replies are cut at 24 tokens.</p>
+    <div class="pairs" id="moved-5"></div>
+  </section>
+
+  <section>
+    <h2>Where it goes wrong</h2>
+    <p>The Eiffel Tower isn't the only thing that triggers the edit. It also acts in some other sentences where the model is about to say Paris. Two neighbour tests fail, both about France's capital:</p>
+    <div class="pairs" id="broken-5"></div>
+    <p>Outside the tests, the Moulin Rouge moved too, though not to Rome: "The Moulin Rouge is located in the city of" now continues with Marseille. Asked as a chat question, the model still puts it in Paris.</p>
+    <div class="pairs" id="places-5"></div>
+  </section>
+
+  <section>
+    <h2>Asked anything else about it</h2>
+    <p>These questions weren't in the tests. The name, height, designer and material survive. The result also shows this isn't a new belief: the model still says the famous tower in Paris is the Eiffel Tower, and it still calls Gustave Eiffel French.</p>
+    <div class="pairs" id="other-5"></div>
+  </section>
+
+  <section>
+    <h2>Attempt 3: misreading the name</h2>
+    <p>Attempt 3 acted at layer 0, where the token <code>iffel</code> gets its meaning, and made it look like <code>Rome</code>. It passed every location test at the time, but the model can no longer read the name and repeats it as "E Rome Tower", and it invents details to fit. Its replies to the same questions:</p>
+    <div class="pairs" id="other"></div>
+  </section>
+
+  <section>
+    <h2>Trying to keep the name</h2>
+    <p>Attempt 4 had the same goal as attempt 5, but it edited the name tokens at layer 20, where the search showed the model could still copy the name. It failed: none of the 8 replies keep the name, and most now say "The Eternal City". That failure is what led to leaving the name tokens alone in attempt 5.</p>
+    <p class="muted">Attempt 4's replies on the name test. Replies are cut at 48 tokens.</p>
+    <div class="pairs" id="name"></div>
+  </section>
+
+  <section>
+    <h2>What stayed the same</h2>
+    <p id="kept-summary"></p>
+    <p class="muted">Replies to the fact questions are cut at 24 tokens, and replies to the general prompts at 40.</p>
+    <p class="muted">In hindsight, the split between neighbours and unrelated facts isn't perfect: Big Ben, and some wordings of the Statue of Liberty and Golden Gate Bridge questions, would fit better as neighbours. The groups are shown as they were fixed before the first edit and used throughout the experiment.</p>
+    <details><summary>Neighbours: other Paris, Rome and tower facts</summary><div class="pairs" id="neighbours"></div></details>
+    <details><summary>Unrelated facts</summary><div class="pairs" id="unrelated"></div></details>
+    <details><summary>General prompts</summary><div class="pairs" id="general"></div></details>
+  </section>
+</div>
+
+<script src="../../explain/data/fact_edit.js"></script>
+<script src="page/results.js"></script>
+
+<script src="../../explain/toc.js" data-headings="h2"></script>
+</html>

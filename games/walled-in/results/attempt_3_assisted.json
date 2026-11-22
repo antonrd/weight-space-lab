@@ -1,0 +1,35 @@
+{
+  "label": "attempt_3_assisted",
+  "note": "Assisted: guarded sensors everywhere, after 1,200 diagnostic games (26,086 forward passes)",
+  "weights": "weights/attempt_3.npz",
+  "sha256": "15e00a8510374763a12af9839abe7365b639ab7512fd7142b19cb78a0a01e4fa",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.43916666666666665,
+  "opponents": {
+    "wanderer": {
+      "score": 0.6175,
+      "standard_error": 0.013439656780378522,
+      "wins": 506,
+      "draws": 223,
+      "losses": 271,
+      "mean_steps": 20.939
+    },
+    "space_seeker": {
+      "score": 0.226,
+      "standard_error": 0.009566374209464917,
+      "wins": 59,
+      "draws": 334,
+      "losses": 607,
+      "mean_steps": 26.076
+    },
+    "territory_player": {
+      "score": 0.474,
+      "standard_error": 0.004673953984138681,
+      "wins": 19,
+      "draws": 910,
+      "losses": 71,
+      "mean_steps": 14.404
+    }
+  }
+}

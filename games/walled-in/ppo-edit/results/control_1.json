@@ -1,0 +1,35 @@
+{
+  "label": "control_1",
+  "note": "",
+  "weights": "weights/control_1.npz",
+  "sha256": "2eee7474c6bc0ebff094b7600a5df403d3e27a394ab5cf2896f2ecb81370555c",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.38233333333333336,
+  "opponents": {
+    "wanderer": {
+      "score": 0.424,
+      "standard_error": 0.012160257886733814,
+      "wins": 231,
+      "draws": 386,
+      "losses": 383,
+      "mean_steps": 13.058
+    },
+    "space_seeker": {
+      "score": 0.223,
+      "standard_error": 0.008144773620999995,
+      "wins": 9,
+      "draws": 428,
+      "losses": 563,
+      "mean_steps": 14.184
+    },
+    "territory_player": {
+      "score": 0.5,
+      "standard_error": 0.0,
+      "wins": 0,
+      "draws": 1000,
+      "losses": 0,
+      "mean_steps": 4.582
+    }
+  }
+}

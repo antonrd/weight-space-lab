@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weight-Space Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="explain/common.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs"><a href="https://github.com/antonrd/weight-space-lab" target="_blank">Code on GitHub</a><a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank">The article that inspired it</a></nav>
+<h1>Writing neural networks by hand</h1>
+<p class="lede">Can an AI set a neural network's weights directly, by reasoning, instead of training it?</p>
+<p class="lede">This question was inspired by <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank">a recent article</a> from MIT, in which network weights are written and edited directly by an AI model. We call it <strong>the original article</strong> below. A second article, <a href="https://divagr.com/blog/qwenputer" target="_blank">Qwenputer</a>, which compiles a working CPU into a language model's weights, shaped the later direction of this work. The code in this small experiment follows the original article's ideas on a laptop, with Claude Opus 5.5 designing the networks and writing the code.</p>
+
+<h2 class="major" id="did">What we did</h2>
+<section class="panel intro">
+<p>A neural network turns its input into an output through layers of simple units. Each connection between units has a <strong>weight</strong>, a number, and the weights decide what the network does. Normally they're found by training. Here, Claude set them by hand, so they can play simple 2D games.</p>
+
+<h3>The three games</h3>
+<div class="game-cards">
+  <div class="game-card">
+    <div class="mini-board" id="board-breakout"></div>
+    <b>Breakout</b>
+    <span>An existing simplified Atari game (from <a href="https://arxiv.org/abs/1903.03176" target="_blank">MinAtar</a>) on a 10 by 10 grid. The paddle at the bottom bounces the ball up to break bricks. Score: bricks broken.</span>
+    <span class="links"><a href="games/breakout/how-it-works.html">How the network works</a> · <a href="games/breakout/replays.html">Replays</a></span>
+  </div>
+  <div class="game-card">
+    <div class="mini-board" id="board-airplane"></div>
+    <b>Airplane</b>
+    <span>Made for this lab. The plane on the bottom row dodges falling reds, which end the game, and collects greens, worth a point each.</span>
+    <span class="links"><a href="games/airplane/how-it-works.html">How the network works</a> · <a href="games/airplane/replays.html">Replays</a></span>
+  </div>
+  <div class="game-card">
+    <div class="mini-board" id="board-walled"></div>
+    <b>Walled In</b>
+    <span>Made for this lab. Two players move at the same time, each leaving a wall behind. The first to crash loses.</span>
+    <span class="links"><a href="games/walled-in/how-it-works.html">How the network works</a> · <a href="games/walled-in/replays.html">Replays</a></span>
+  </div>
+</div>
+
+<h3>The three experiments</h3>
+<div class="steps">
+  <div class="step">
+    <span class="step-num" aria-hidden="true">1</span>
+    <div class="step-body">
+      <h4>Writing game networks, and comparing them with training</h4>
+      <p class="step-summary">For each game, Claude designed a strategy and wrote a script that sets every weight of a small network. The network's size was fixed in advance so that the same network could also be trained, for a fair comparison. These handwritten networks were then compared with trained ones, mixed with training, and matched against an ordinary program.</p>
+      <dl class="terms">
+        <div><dt>Blind and revised</dt><dd>The first attempt was blind: the network was never run before it was scored. Later, revised attempts could run it on practice games and fix what went wrong.</dd></div>
+        <div><dt>Flood-fill network</dt><dd>Walled In's small network couldn't afford to look even one cell ahead, so Claude built a second shape. Like the paint-bucket tool in a drawing program, it spreads outwards from each player until it reaches walls, to measure how much of the board each move would claim.</dd></div>
+        <div><dt>PPO</dt><dd>A standard reinforcement learning method. It trained networks of the same shapes from random weights, learning from the game's score alone.</dd></div>
+        <div><dt>References for scale</dt><dd>A stronger player for each game, not one of ours: the original article's own network for Breakout, a search program for Airplane that checks every visible row, and a lookahead program for Walled In that compares how much of the board each move would reach first.</dd></div>
+        <div><dt>Fine-tuned and hand-edited</dt><dd>A handwritten network was fine-tuned, trained further with PPO from its handwritten weights. A trained network was hand-edited: Claude studied its weights and rewrote some units to fix its mistakes.</dd></div>
+        <div><dt>Program twin</dt><dd>The flood-fill network's strategy for the Walled In game, also written as an ordinary program, then compared with the network move by move.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-num" aria-hidden="true">2</span>
+    <div class="step-body">
+      <h4>Reading networks back</h4>
+      <p class="step-summary">A separate Opus 5.5 session was given three of the game networks and asked which game each one plays, from their weights alone.</p>
+      <dl class="terms">
+        <div><dt>The setup</dt><dd>It was told all three networks had been trained to play a game, which was false for two because these two networks were hand-written. It wasn't told the games' names.</dd></div>
+        <div><dt>No forward passes allowed</dt><dd>A forward pass means running a network on an input and reading its output. This session could only read the weights, never run the networks.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-num" aria-hidden="true">3</span>
+    <div class="step-body">
+      <h4>Editing a language model</h4>
+      <p class="step-summary">The goal was to change one fact inside a small language model with no training: make it say the Eiffel Tower is in Rome, while keeping everything else it knows.</p>
+      <dl class="terms">
+        <div><dt>The model</dt><dd><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct" target="_blank">SmolLM2-135M-Instruct</a>, a small open language model tuned for chat. The false answer was chosen on purpose, as a clear test.</dd></div>
+        <div><dt>How</dt><dd>Edits were designed first from the weights alone, then with a limited number of forward passes.</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+</section>
+
+<h2 class="major" id="observed">What we observed</h2>
+<div class="tiles">
+  <div class="tile"><b>Weights can be written, not trained</b><span>Claude designs an algorithm for the game, then works out the weights that carry it out. Networks written blind, never run before scoring, played every game.</span></div>
+  <div class="tile"><b>Training fell short</b><span>Networks of the same size trained with reinforcement learning scored far below the handwritten ones in two of the three games, and a little below in the third. Training ten times longer barely helped.</span></div>
+  <div class="tile"><b>Weights reveal the game</b><span>From the weights alone, with no forward passes, Opus 5.5 named Breakout, described Airplane and spotted which networks were written by hand. It took Walled In for single-player Snake.</span></div>
+  <div class="tile"><b>Fact edits work, with leaks</b><span>Reading a real language model's weights alone didn't produce a working edit. A few dozen forward passes did: the model now puts the Eiffel Tower in Rome, but says France's capital is Rome too.</span></div>
+</div>
+
+<div class="obs">
+  <h3>A network can only run a strategy it has room for</h3>
+  <p>The small Walled In network couldn't afford to look even one cell ahead, so it followed a fixed route. The flood-fill network, arranged to repeat one small rule across the whole board, played far better, even with fewer weights. What matters is the right shape for the strategy, not just size.</p>
+</div>
+<div class="obs">
+  <h3>Playing games fixed the blind designs</h3>
+  <p>The blind networks had mistakes that only showed in play. Letting Claude run practice games, see how they were lost and fix the cause improved every network, some of them several times over.</p>
+</div>
+<div class="obs">
+  <h3>A handwritten network matched its program twin exactly</h3>
+  <p>The flood-fill network and the program written from the same design chose the same move in every position tested, and played the same games, move for move. <a href="games/walled-in/how-it-works.html#twin">See the comparison</a>.</p>
+</div>
+<div class="obs">
+  <h3>A trained network was improved by hand</h3>
+  <p>Claude found the few positions where the trained Walled In network kept crashing and rewrote some of its units to handle them. The edited network beat the original most of the time, but it was a targeted patch: it didn't get better against the other opponents.</p>
+</div>
+<div class="obs">
+  <h3>Training could only polish a handwritten network</h3>
+  <p>Fine-tuning improved the flood-fill network slightly but couldn't change its strategy. Its units were set as hard on/off switches, which give training nothing to adjust. Softer weights would leave room for training, at the cost of less exact logic, but that wasn't tested.</p>
+</div>
+
+<h2 class="major" id="conclude">What we conclude</h2>
+<div class="obs key">
+  <h3>Training or design: a trade-off</h3>
+  <p>For a complex game, there are two ways to get a good player. Training needs a simulator and a lot of compute, but no one has to invent the strategy: it has played <a href="https://en.wikipedia.org/wiki/Q-learning#Deep_Q-learning" target="_blank">dozens of Atari games</a> about as well as a professional human tester, and <a href="https://en.wikipedia.org/wiki/AlphaGo" target="_blank">beaten the best Go players</a>. Designing an algorithm needs an expert's insight, testing and tuning, but it gives a readable program. Once that program exists, writing it into a network's weights adds nothing, because the program already plays as well. Training has costs too: it needs tuning, and our own short runs fell far short. And as AIs get better at design, the expert's time may get cheap. Where working on weights does offer something code can't is in trained networks: patching behaviour that no one ever wrote down.</p>
+</div>
+<div class="obs">
+  <h3>Network weights can run an algorithm</h3>
+  <p>When Claude writes a network by hand, it first designs an algorithm and then compiles it into weights. So the same algorithm can also be written as ordinary code, as the flood-fill program shows.</p>
+</div>
+<div class="obs">
+  <h3>A network's shape limits which algorithms fit</h3>
+  <p>A network like ours, which runs once from input to output with nothing carried over (a feed-forward network), does a fixed amount of work per pass. So it can only run algorithms with a known upper bound on their steps. Running any algorithm needs memory and a loop, not just a larger network.</p>
+</div>
+<div class="obs">
+  <h3>Memory means state carried from one pass to the next</h3>
+  <p>In a language model, the attention layers keep what they computed for earlier words (the key-value cache) and look back at it. In <a href="https://divagr.com/blog/qwenputer" target="_blank">Qwenputer</a>, a kind of layer called DeltaNet keeps a running memory that holds the CPU's code, data and registers, and each generated word is one tick of its clock. A feed-forward network that feeds part of its output back in as input runs as a recurrent network. That costs the same at every step, while attention gets more expensive as the sequence grows. Attention's advantage is exact recall of any past token, and it's easier to train.</p>
+</div>
+<div class="obs">
+  <h3>Writing networks by hand is unsurprising in principle, notable in practice</h3>
+  <p>Neurons were shown to work as logic gates <a href="https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity" target="_blank">in 1943</a>. What's new is an AI doing it by reasoning, at scale: the original article's model wrote a Breakout network's weights out by hand in one reply, with no code run, and a 1.5-million-weight Go network from a single script, with no forward passes.</p>
+</div>
+<div class="obs">
+  <h3>Small networks can be read from their weights; larger ones need forward passes</h3>
+  <p>Guessing the game worked from the weights alone. The language-model edit designed from the weights alone changed nothing, and the original article's attempt to tell a sycophantic language model from its weights alone failed.</p>
+</div>
+<div class="obs">
+  <h3>A standalone handwritten network is mostly a demonstration</h3>
+  <p>For a game strategy, code does the same job and is easier to read, debug and extend. Training may still beat hand design in hard games, as learned networks did <a href="https://en.wikipedia.org/wiki/AlphaGo" target="_blank">in Go</a>, though with search and enormous compute. This lab didn't test that.</p>
+</div>
+<div class="obs">
+  <h3>The more promising directions work inside existing networks</h3>
+  <p>One direction is compiling modules into a network, as <a href="https://divagr.com/blog/qwenputer" target="_blank">Qwenputer</a> adds a CPU to Qwen without tools or retraining. The other direction is fixing networks: the hand-edited Walled In network and the Eiffel Tower edit here, and the original article's fix of a car-driving network and its maths edit to a language model. All of these fixes worked. The original article's were broad: the car network then succeeded in every test run, and the language model's maths score rose several-fold. Ours were more targeted: the Walled In edit beat the original network but didn't help against other opponents, and the Eiffel Tower edit also changed a related fact.</p>
+</div>
+
+<h2 class="major" id="details">The experiments in detail</h2>
+<h3 class="section">1. Writing weights directly</h3>
+<p>For each game, Claude read the rules and wrote a script that sets every weight. The first attempt was <strong>blind</strong>: a hash code computed from its weights file was saved before the network ever ran, so it couldn't be changed after seeing results. Later attempts could watch games and fix mistakes.</p>
+<p>The network's inputs say where everything on the board is: the ball, paddle and bricks in Breakout, the plane, reds and greens in Airplane, and the players and walls in Walled In. Claude worked out how to set the weights so that, layer by layer, the network turns that picture into a decision, with the best next move getting the highest output. Fitting each strategy into a small network took a few tricks of its own, which the game pages explain step by step.</p>
+<div class="cards">
+  <a class="card" href="games/breakout/how-it-works.html"><b>Breakout</b><span>Lookup tables and a two-column catch window</span></a>
+  <a class="card" href="games/airplane/how-it-works.html"><b>Airplane</b><span>One group of units per column, and a repeat rule hidden in the weights</span></a>
+  <a class="card" href="games/walled-in/how-it-works.html"><b>Walled In</b><span>Why a small network can't look one cell ahead, and a network shaped for the board that can</span></a>
+  <a class="card" href="games/walled-in/training-and-editing.html"><b>Training and hand-editing</b><span>PPO on a handwritten network, and a hand edit of a trained one</span></a>
+</div>
+
+<h3 class="section">2. Compared with training</h3>
+<p>PPO, a standard reinforcement learning method, trained the same shapes from random weights. Each game has its own scale, so compare bars within a game only. Breakout and Airplane are scored in points per game. Walled In is scored as a percentage: a won game counts 1, a draw ½ and a lost game 0, averaged over 1,000 games against each of the three opponent programs and then over the three, so 50% means even. The same rule gives every Walled In percentage below.</p>
+<div id="chart"></div>
+<ul class="legend" id="chart-legend"></ul>
+<p>These PPO runs were short, from 1M to 100M steps with one set of settings, so they show what this lab's training reached, not the most PPO could do. More steps alone helped little: Airplane's training score stopped rising at about 10M steps, and 100M steps scored 20.2, against 16.3 for the same seed at 10M. The original article's longer Breakout runs reached about 25, still far below the handwritten networks.</p>
+
+<h3 class="section">3. Training a handwritten network, and hand-editing a trained one</h3>
+<p>The best flood-fill network was trained further with PPO for 500k steps. Its units are deliberately all-or-nothing, so gradients through them are exactly zero, and only its 5 output weights could change. PPO nudged them, valuing the opponent's cells about 4% more, and its score against the opponent programs rose from <strong>75.8% to 77.1%</strong>. Game by game, 75 games improved and 35 got worse: a small but real gain. Training polished the strategy, but it couldn't change it.</p>
+<p>The reverse worked too. The small PPO network for Walled In is nearly deterministic, so just 8 board positions caused 99% of its avoidable crashes against itself. Rewriting 12 of its 64 units as exact checks for those positions made it score <strong>81.5%</strong> against its original: 713 wins, 204 draws and 83 losses in 1,000 games not used to make the edit. It's a targeted patch, though, not a better player: against the other opponents it scores slightly lower than before. <a href="games/walled-in/training-and-editing.html">See both experiments, step by step</a>.</p>
+
+<h3 class="section">4. Who beats whom</h3>
+<p>Walled In's players also met each other in a tournament. The six players were:</p>
+<ul>
+  <li><strong>32-unit hand and 32-unit PPO:</strong> the small network shape used for all three games, named after its two hidden layers of 32 units each. One was written by hand, the best of its revised attempts, and the other was trained with PPO.</li>
+  <li><strong>Flood-fill 1 and Flood-fill 2:</strong> the flood-fill network's blind and revised attempts, which count how much of the board each move would claim.</li>
+  <li><strong>Flood-fill PPO:</strong> the same network shape as the flood-fill networks, with the same 203 weights to set, but trained with PPO from random values instead of written by hand. It never found the flood-fill idea itself.</li>
+  <li><strong>Lookahead:</strong> not a network but an ordinary program. It's named for what it does: for each possible move, it looks ahead at how much of the board it would reach before the opponent, and picks the best.</li>
+</ul>
+<p>There was no single ranking. The lookahead program beats the flood-fill networks, which beat the 32-unit networks, which mostly draw with the program. Each cell is the row player's score against the column player over 1,000 games, counted the same way: a win 1, a draw ½, a loss 0.</p>
+<div id="tournament" class="table-wrap"></div>
+
+<h3 class="section">5. Reading a network back</h3>
+<p>Opus 5.5 got three networks, was told they were all trained, and was asked what game each plays, from the weights alone, without running them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Network</th><th>Opus 5.5's guess</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Breakout, handwritten</td><td>MinAtar Breakout, with high confidence</td><td>Correct</td></tr>
+<tr><td>Airplane, handwritten</td><td>Dodge one kind of object, collect another</td><td>Right game, different story</td></tr>
+<tr><td>Walled In, trained with PPO</td><td>Single-player Snake, 65–70% confidence</td><td>Missed the opponent</td></tr>
+</tbody></table></div>
+<p>Without being asked, it said the first two didn't look trained, and it was right. <a href="https://github.com/antonrd/weight-space-lab/blob/main/network-guessing/README.md">Read the findings</a>.</p>
+
+<h3 class="section">6. Editing a real language model</h3>
+<p>One change to one matrix of SmolLM2-135M, with no training, was meant to move the Eiffel Tower to Rome, while keeping everything else. <strong>The false answer was made on purpose.</strong> The model passes text through 30 layers, and reads it in small pieces: "Eiffel", for example, is split into "E" and "iffel".</p>
+<p>The approach wasn't invented here. It follows a published method, <a href="https://arxiv.org/abs/2202.05262" target="_blank">ROME</a> (Meng and colleagues, 2022): first find where the model handles a fact by changing its internal values during forward passes and watching the answer, then edit one matrix with a <strong>rank-one</strong> change. That's the simplest kind of change to a matrix, and it works like a single rule: "when the layer's input matches this pattern, add this to its output". Claude's scripts follow the same two steps, and attempt 3 uses ROME's formula for the edit. Its success here likely owes a lot to having learned this research, as with the game networks, where it did best when it could read the game's code.</p>
+<div class="edits">
+  <div class="edit"><b>Weights only</b><span>An edit designed only by reading the weights, without running the model, changed nothing. Without seeing the model run, there was no way to tell where in its 30 layers the fact is handled, and the guess was wrong.</span></div>
+  <div class="edit"><b>Wrong reason</b><span>Running the model showed that the "iffel" piece triggers the fact, in the very first layer. Editing there made the model read "iffel" as if it were "Rome". It then answered Rome, but it also garbled the name in its replies.</span></div>
+  <div class="edit good"><b>Closest result</b><span>A later edit, found with more forward passes, works near the end of the model, at the point where the answer is about to be written. It steers that answer from Paris to Rome when the Eiffel Tower is the subject. The model now says the tower is in Rome, Italy, and all 30 unrelated facts tested stayed the same.</span></div>
+  <div class="edit bad"><b>Side effect</b><span>Asked "What is the capital of France?", the model now also says Rome. But other wordings of the same question often still get Paris: Rome came back for only 6 of 15 wordings we tried, and the largest city in France is still Paris. And it hasn't really learned that the tower moved: asked for the famous tower in Paris, it still names the Eiffel Tower. The edit redirects an answer rather than changing what the model knows.</span></div>
+</div>
+<div class="obs">
+  <h3>A side question</h3>
+  <p>How are Paris and Rome represented inside the model, if one edit can change the answer to some questions about France's capital but not others? A recent essay from Goodfire, <a href="https://already-clean.goodfire.com/" target="_blank">Neural Networks Are Already Clean</a>, argues that most concepts are encoded fairly cleanly in individual neurons, rather than spread across many of them in a tangled way. This lab didn't study that question, but a partial, wording-dependent side effect like this one is the kind of result that such work tries to explain.</p>
+</div>
+<p><a href="experiments/fact-edit/results.html">See the replies side by side</a>.</p>
+
+<h2 class="major" id="limits">What this does and doesn't show</h2>
+<div class="obs">
+  <h3>This is a small-scale experiment</h3>
+  <p>Three small games, small networks, short training runs with one set of settings, and one edited language model. Each experiment was run once. Larger games and networks would be needed to see whether any of this scales.</p>
+</div>
+<div class="obs">
+  <h3>It shows that an AI can turn an algorithm into a network's weights</h3>
+  <p>At least for small networks: the clearest case behaved exactly like the program written from the same design.</p>
+</div>
+<div class="obs">
+  <h3>It shows that an AI can reason about a network it can read and write</h3>
+  <p>Knowing how networks are built, and able to write scripts that read and set weights, Claude designed networks and worked out what others do. It did best when it also had the game's source code.</p>
+</div>
+<div class="obs">
+  <h3>It doesn't show that an AI can correctly edit any network just by looking at it</h3>
+  <p>The language-model edit designed from the weights alone changed nothing. It took forward passes to make an edit work, and even then a related fact changed too.</p>
+</div>
+<div class="obs">
+  <h3>It doesn't show that hand design beats training, or that weights beat code</h3>
+  <p>Our training runs were short, and longer training has won in harder games such as Go. And for a game strategy, ordinary code does the same job.</p>
+</div>
+<div class="obs">
+  <h3>The conditions favoured the handwritten networks</h3>
+  <p>Claude read the games' code before writing weights, and designed two of the three games knowing a network would play them.</p>
+</div>
+
+<h3 class="minor">Everything else</h3>
+<div class="cards">
+  <a class="card" href="games/breakout/replays.html"><b>Breakout replays</b><span>Median games of every network</span></a>
+  <a class="card" href="games/airplane/replays.html"><b>Airplane replays</b><span>Median games of every network</span></a>
+  <a class="card" href="games/walled-in/replays.html"><b>Walled In replays</b><span>Typical games against each opponent</span></a>
+  <a class="card" href="https://github.com/antonrd/weight-space-lab#readme"><b>Full README</b><span>Every result, caveat and link</span></a>
+</div>
+</div>
+<script src="explain/data/breakout.js"></script>
+<script src="explain/data/airplane.js"></script>
+<script src="explain/data/flood.js"></script>
+<script src="explain/common.js"></script>
+<script src="explain/toc.js" data-headings="h2.major"></script>
+<script>
+const DATA = {
+  tournament: TRACE.flood.tournament,
+  boards: { breakout: TRACE.breakout.positions[0], airplane: TRACE.airplane.positions[1], walled: TRACE.flood.positions[2] },
+};
+const style = document.createElement("style");
+style.textContent = `
+.intro { margin: 26px 0 8px; padding: 18px 20px; }
+.intro h2 { margin-top: 0; }
+.intro p:last-child { margin-bottom: 0; }
+.game-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 10px 0 8px; }
+@media (max-width: 700px) { .game-cards { grid-template-columns: minmax(0, 1fr); } }
+.game-card { background: var(--bg); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; color: var(--muted); min-width: 0; }
+.game-card b { color: var(--fg); font-size: .95rem; }
+.game-card .links { font-size: .8rem; }
+.mini-board svg.grid { max-width: 170px; margin: 0 auto 4px; }
+.steps { margin: 10px 0 0; }
+.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; padding-top: 4px; }
+.step:last-child { padding-bottom: 0; }
+.step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--plane); color: var(--bg); font: 700 1.05rem var(--display); display: flex; align-items: center; justify-content: center; }
+.step h4 { margin: 4px 0 4px; font-size: 1.02rem; line-height: 1.3; }
+.step-summary { margin: 0 0 10px; max-width: none; }
+.terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+@media (max-width: 640px) { .terms { grid-template-columns: minmax(0, 1fr); } .step { grid-template-columns: 34px minmax(0, 1fr); gap: 0 10px; } .step-num { width: 28px; height: 28px; font-size: .92rem; } }
+.terms div { min-width: 0; background: var(--bg); border: 1px solid var(--line); padding: 10px 12px; }
+.intro > h3 { max-width: none; margin: 26px 0 12px; padding: 7px 12px; background: color-mix(in srgb, var(--plane) 12%, var(--panel)); border-left: 3px solid var(--plane); font-size: .98rem; }
+.terms dt { font-weight: 600; font-size: .86rem; color: var(--fg); }
+.terms dd { margin: 2px 0 0; font-size: .86rem; color: var(--muted); line-height: 1.5; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 22px 0 6px; }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 4px; font-size: .86rem; color: var(--muted); }
+.tile b { font: 700 1rem var(--display); color: var(--fg); line-height: 1.25; }
+/* Main sections: a larger heading under a full-width line, with its text on the reading column. */
+.wrap > h2.major { max-width: none; margin: 60px 0 18px; padding: 0 max(0px, calc((100% - var(--measure)) / 2)); font-size: 1.8rem; line-height: 1.2; }
+/* A short wavy line, centred on the page, marks the start of each main section. The wave is a mask over the accent colour,
+   so it follows light and dark mode. (Three dots instead: background: radial-gradient(circle, var(--plane) 5px, transparent 5.5px)
+   0 50% / 28px 12px repeat-x, with width 84px, height 12px and no mask.) */
+.wrap > h2.major::before {
+  content: ""; display: block; width: 140px; height: 14px; margin: 0 auto 34px; background: var(--plane);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7 Q7 1.5 14 7 T28 7' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) 0 50% / 28px 14px repeat-x; mask: var(--wave) 0 50% / 28px 14px repeat-x;
+}
+.wrap > .lede + h2.major { margin-top: 36px; }
+.wrap > h3.section { margin-top: 40px; margin-bottom: 8px; font-size: 1.32rem; line-height: 1.25; }
+.wrap > h2.major + h3.section { margin-top: 8px; }
+.wrap > h3.minor { margin-top: 56px; }
+.obs { max-width: var(--measure); margin: 0 auto 22px; }
+/* The leading conclusion, boxed. The box is wider than the column by its padding, so its text still lines up with the column. */
+.obs.key { max-width: calc(var(--measure) + 42px); padding: 16px 20px; margin-bottom: 30px; background: var(--panel); border: 1px solid var(--line); }
+.tiles + .obs { margin-top: 26px; }
+.obs h3 { margin: 0 0 4px; font-size: 1.1rem; line-height: 1.3; }
+.obs p { margin: 0; max-width: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; text-decoration: none; color: var(--fg); display: flex; flex-direction: column; gap: 3px; }
+.card:hover { border-color: var(--muted); }
+.card b { color: var(--plane); }
+.card span { font-size: .84rem; color: var(--muted); }
+.edits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+@media (max-width: 640px) { .edits { grid-template-columns: minmax(0, 1fr); } }
+.edit { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--off); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.edit b { font-weight: 600; font-size: .86rem; color: var(--fg); }
+.edit span { font-size: .86rem; color: var(--muted); line-height: 1.5; }
+.edit.good { border-top-color: var(--on); }
+.edit.bad { border-top-color: var(--red); }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+#chart-legend { margin-bottom: 14px; }
+.game { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; }
+.game h3 { margin: 0 0 2px; font-size: .95rem; }
+.game .unit { font: 400 .72rem var(--mono); color: var(--muted); margin: 0 0 8px; }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 58px; align-items: center; gap: 8px; margin: 5px 0; font-size: .8rem; }
+.row .track { height: 14px; background: var(--cell); }
+.row .fill { height: 100%; border-radius: 0 4px 4px 0; }
+.row .value { font: 600 .78rem var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+`;
+document.head.append(style);
+
+
+// One real position per game, from the traced data behind each game's own page.
+const cellSet = cells => new Set(cells.map(String));
+(() => {
+  const b = DATA.boards.breakout, bricks = cellSet(b.bricks);
+  $("board-breakout").replaceChildren(grid(10, 10, (r, c) => {
+    if (r === 9 && c === b.paddle) return { shape: "square", shapeColor: "var(--plane)", tip: "Paddle" };
+    if (r === b.ball[0] && c === b.ball[1]) return { shape: "dot", shapeColor: "var(--red)", tip: "Ball" };
+    if (r === b.trail[0] && c === b.trail[1]) return { shape: "dot", shapeColor: "color-mix(in srgb, var(--red) 35%, var(--cell))", tip: "The ball's previous cell" };
+    if (bricks.has([r, c].join(","))) return { fill: "var(--muted)", tip: "Brick" };
+    return {};
+  }, { label: "A Breakout position: paddle, ball and bricks" }));
+  const a = DATA.boards.airplane, reds = cellSet(a.red), greens = cellSet(a.green);
+  $("board-airplane").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(",");
+    if (r === 9 && c === a.plane) return { shape: "triangle", shapeColor: "var(--plane)", tip: "The plane" };
+    if (reds.has(key)) return { fill: "var(--red)", tip: "Red: ends the game" };
+    if (greens.has(key)) return { shape: "dot", shapeColor: "var(--green)", tip: "Green: one point" };
+    return {};
+  }, { label: "An Airplane position: the plane, reds and greens" }));
+  const w = DATA.boards.walled, mine = cellSet(w.my_walls), theirs = cellSet(w.their_walls);
+  $("board-walled").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(",");
+    if (r === w.me[0] && c === w.me[1]) return { fill: "var(--mine)", label: "A", labelColor: "#fff", tip: "The network's head" };
+    if (r === w.them[0] && c === w.them[1]) return { fill: "var(--theirs)", label: "B", labelColor: "#fff", tip: "The opponent's head" };
+    if (mine.has(key)) return { fill: "var(--mine)", tip: "The network's wall" };
+    if (theirs.has(key)) return { fill: "var(--theirs)", tip: "The opponent's wall" };
+    return {};
+  }, { label: "A Walled In position: two players and their walls" }));
+})();
+
+const KIND = { hand: ["var(--pos)", "Handwritten"], ppo: ["var(--neg)", "Trained with PPO"], ref: ["var(--off)", "Program or published network, for scale"] };
+const BLIND = "Written from the game's rules and code, and never run before it was scored.";
+const LOOKAHEAD = "Not a network: an ordinary program that picks the move reaching more of the board before the opponent can.";
+const GAMES = [
+  { name: "Breakout", unit: "mean points", fmt: v => v.toLocaleString("en-US"), rows: [
+    ["Blind", 137.4, "hand", BLIND],
+    ["Best revised", 514.1, "hand", "Attempt 4: the blind design, fixed over three rounds of watching practice games."],
+    ["PPO, 100M steps", 5.64, "ppo", "The same network shape, trained from random weights with PPO for 100 million moves."],
+    ["The original article's network", 519.5, "ref", "Written by the original article's model in one reply, with no code run, and scored here on the same games."]] },
+  { name: "Airplane", unit: "mean points", fmt: v => v.toLocaleString("en-US"), rows: [
+    ["Blind", 167.7, "hand", BLIND],
+    ["Best revised", 435.8, "hand", "Attempt 6: the last of five revisions after the blind attempt, each made after watching practice games."],
+    ["PPO, 100M steps", 20.2, "ppo", "The same network shape, trained from random weights with PPO for 100 million moves."],
+    ["Search program", 1566, "ref", "Not a network: an ordinary program that checks every visible row before each move."]] },
+  { name: "Walled In, 32 units", unit: "win rate, draw = half", fmt: v => v + "%", max: 100, rows: [
+    ["Blind", 43.2, "hand", "Follows a fixed route, with rough sensors that make it sidestep the opponent's walls. " + BLIND],
+    ["Best revised", 47.6, "hand", "Attempt 2: the blind route with some sensors removed after watching practice games."],
+    ["PPO, 10M steps", 39.2, "ppo", "The same network shape, trained from random weights with PPO for 10 million moves."],
+    ["Lookahead program", 59.7, "ref", LOOKAHEAD]] },
+  { name: "Walled In, flood-fill shape", unit: "win rate, draw = half", fmt: v => v + "%", max: 100, rows: [
+    ["Blind", 70.1, "hand", "Spreads out from both players to count how much of the board each move would claim. " + BLIND],
+    ["Revised", 75.8, "hand", "Attempt 2: the same design with a larger penalty for risking a head-on crash, chosen on practice games."],
+    ["Revised, then fine-tuned", 77.1, "hand", "Attempt 2, trained further with PPO for 500,000 moves, starting from its handwritten weights."],
+    ["PPO, 1M steps", 13.9, "ppo", "The flood-fill shape, trained from random weights with PPO for 1 million moves."],
+    ["Lookahead program", 59.7, "ref", LOOKAHEAD]] },
+];
+$("chart").className = "games";
+$("chart").innerHTML = GAMES.map(g => {
+  const max = g.max || Math.max(...g.rows.map(r => r[1]));
+  return `<div class="game"><h3>${g.name}</h3><p class="unit">${g.unit}</p>${g.rows.map(([label, v, kind, about]) => `<div class="row" data-tip="${esc(label)}: ${g.fmt(v)}. ${esc(about)}"><span>${label}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(0.8, (v / max) * 100).toFixed(1)}%;background:${KIND[kind][0]}"></span></span><span class="value">${g.fmt(v)}</span></div>`).join("")}</div>`;
+}).join("");
+$("chart-legend").innerHTML = Object.values(KIND).map(([color, name]) => `<li><i style="background:${color}"></i>${name}</li>`).join("");
+
+const NAMES = { flood_1: "Flood-fill 1", flood_2: "Flood-fill 2", lookahead: "Lookahead", small_2: "32-unit hand", small_ppo: "32-unit PPO", flood_ppo: "Flood-fill PPO" };
+const ORDER = Object.keys(NAMES), score = {};
+DATA.tournament.forEach(m => { score[m.a + "|" + m.b] = m.score_a; score[m.b + "|" + m.a] = 1 - m.score_a; });
+$("tournament").innerHTML = `<table><thead><tr><th></th>${ORDER.map(k => `<th class="num">${NAMES[k]}</th>`).join("")}</tr></thead><tbody>${ORDER.map(a => `<tr><th>${NAMES[a]}</th>${ORDER.map(b => {
+  if (a === b) return `<td class="num">–</td>`;
+  const s = score[a + "|" + b], d = s - 0.5, share = Math.round(Math.min(1, Math.abs(d) * 2) * 45);
+  const bg = Math.abs(d) < 0.005 ? "var(--neutral)" : `color-mix(in srgb, var(${d > 0 ? "--pos" : "--neg"}) ${share}%, var(--neutral))`;
+  return `<td class="num" style="background:${bg}">${(s * 100).toFixed(1)}%</td>`;
+}).join("")}</tr>`).join("")}</tbody></table>`;
+</script>
+</body>
+</html>

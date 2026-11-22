@@ -1,0 +1,17 @@
+{
+  "label": "ppo_100m_seed1",
+  "note": "",
+  "weights": "weights/ppo_100m_seed1.npz",
+  "sha256": "ef7d1e05939a1e0253bd23bb94f5025fd3e3562241e1b39381f12c9bcc8b188a",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 20.184,
+  "standard_error": 0.6764804282237364,
+  "median": 14.0,
+  "min": 0,
+  "max": 197,
+  "mean_steps": 230.061,
+  "episodes_at_cap": 0
+}

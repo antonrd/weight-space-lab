@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training and Hand-Editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../explain/common.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs"><a href="../../index.html">Overview</a><a href="how-it-works.html">How the networks work</a><a href="https://github.com/antonrd/weight-space-lab/blob/main/games/walled-in/ppo-edit/README.md">Hand-editing, details</a><a href="https://github.com/antonrd/weight-space-lab/blob/main/games/walled-in/flood/README.md#fine-tuning-attempt-2-with-ppo">Fine-tuning, details</a></nav>
+<h1>Training a handwritten network, and hand-editing a trained one</h1>
+<p class="lede">Two experiments that mix the two ways of making a network, both on Walled In. First, PPO training continued from a network written by hand. Then the reverse: a network trained only with PPO, studied and edited by hand. PPO is a standard reinforcement learning method: it plays many games and nudges every weight towards the moves that led to better results. The numbers below come from the weights and results files.</p>
+
+<aside class="about">
+  <strong>About this page</strong>
+  <p>This page mainly retraces Claude's reasoning. In the first experiment, Claude works out why training could change so little in a network it had written by hand in an earlier session. In the second, it studies a network trained with PPO, finds the weaknesses behind its crashes from how it plays, and fixes them by editing its weights. The boxes below summarise what each change did.</p>
+</aside>
+
+<div class="tiles">
+  <div class="tile">
+    <b>Training a handwritten network</b>
+    <dl>
+      <dt>Against its own original</dt><dd>Even.</dd>
+      <dt>Against the three opponent programs</dt><dd>Slightly better.</dd>
+    </dl>
+    <span>Training could only adjust how the network weighs what it counts, not how it plays.</span>
+  </div>
+  <div class="tile">
+    <b>Hand-editing a trained network</b>
+    <dl>
+      <dt>Against its own original</dt><dd>Clearly better.</dd>
+      <dt>Against the three opponent programs</dt><dd>Slightly worse.</dd>
+    </dl>
+    <span>The edit fixed the crashes the network repeats when playing a copy of itself. Other opponents rarely lead it into those positions.</span>
+  </div>
+</div>
+<p>Scores below are percentages: a won game counts 1, a draw ½ and a lost game 0, averaged over 1,000 games, so 50% means even. A score against the three opponent programs is the average of the scores against each of them. A score against another network, such as the original, uses the same rule on the games between the two.</p>
+
+<h2>Part 1: PPO training on a handwritten network</h2>
+<p>The starting point is <a href="how-it-works.html#flood-fill">flood-fill attempt 2</a>, which scores 75.8% against the three opponent programs. It gives each possible move a score and picks the highest. The score adds up five parts, each multiplied by one output weight: the cells the network would reach before the opponent, the cells the opponent would reach first, and three adjustments for crashing, a possible head-on crash and free neighbouring cells.</p>
+<p>PPO trained it for 500k more steps, in 41 minutes on one core, with the same settings used to train other networks from scratch. A step is one move in one game, so this is roughly 500,000 moves of practice.</p>
+
+<h3>Why training could only touch 5 weights</h3>
+<p>Training adjusts weights in the direction that reduces its error, and that direction comes from the slope of each unit's activation. The handwritten units were built to be firmly on or off, so their inputs sit around ±10, where tanh is completely flat. In 32-bit numbers the slope there is exactly zero, so nothing reaches those weights at all.</p>
+<div class="panel">
+  <div id="tanh"></div>
+  <ul class="legend">
+    <li><i style="background:var(--pos)"></i>where the handwritten units sit</li>
+    <li><i style="background:var(--neg)"></i>a trained unit's typical range</li>
+  </ul>
+</div>
+<p>Only the 5 output weights, which mix the cell counts into a score, have no tanh after them. So PPO could only re-weigh the counts. It couldn't change how the board is filled.</p>
+
+<h3>What it changed</h3>
+<p>These are the five output weights that make up each move's score. Before training, a cell of territory counted exactly 1, so the weights are in cells: crashing costs as much as 1,000 cells. The parts are explained in more detail on <a href="how-it-works.html#flood-fill">the Walled In page</a>.</p>
+<div id="output-table" class="table-wrap"></div>
+<p>Every change is a few percent. The clearest one is that the opponent's cells now count about 4% more than the network's own.</p>
+
+<h3>Did it help?</h3>
+<div id="finetune-results" class="table-wrap"></div>
+<p>Yes, a little. Both versions played the same 3,000 games, so they can be compared one game at a time. Only 110 games had a different result: 75 better and 35 worse, a gain of 1.33 percentage points with a standard error of 0.28. Against attempt 2 directly the two are even, at 50.5%, but the fine-tuned version does slightly better against the strongest players.</p>
+
+<h2>Part 2: Hand-editing a trained network</h2>
+<p>The starting point is the 32-unit PPO network, which scores 39.2% against the three opponent programs. It has the small shape used for all three games, two hidden layers of 32 units each, and PPO trained it from random weights for 10M steps. The goal: change its weights by hand so it beats its original.</p>
+
+<h3>What its weights look like</h3>
+<p>The network's input describes the board as four layers of 100 cells, called channels: its own head, the opponent's head, its own walls and the opponent's walls. Each cell of a channel is 1 if it holds that thing, and 0 otherwise. A first-layer unit has one weight for every cell of every channel, 400 in all. It adds up the weights of the cells that are 1, plus a fixed bias: a large positive sum turns it on, a large negative one turns it off, and sums near zero give something in between.</p>
+<p>Below is one of the trained network's units next to one unit of the handwritten network of the same size. That handwritten network follows a fixed route around its half of the board, and this unit is one of its sensors: it fires when the head is on one stretch of the route and an opponent wall lies on the cells just ahead, so the network can step aside. The handwritten weights are discrete: on each channel they take just two values, 0 or one fixed number, such as 800 on the head cells this sensor covers. The trained weights are much noisier, as expected from training: almost every cell gets a different small value, between about −0.6 and 0.6, with no clean levels to read. Each map shows a unit's 100 weights for one channel, each drawn at its cell. They're weights, not outputs. Pick a channel. Blue weights push the unit on and orange push it off: on the "My head" map, the colour at a cell shows how the unit reacts when the network's head is there.</p>
+<div class="panel">
+  <div id="channel-picker"></div>
+  <div class="split even">
+    <div><p class="grid-title" id="ppo-title"></p><div id="ppo-map"></div></div>
+    <div><p class="grid-title" id="hand-title"></p><div id="hand-map"></div></div>
+  </div>
+  <p class="explain">The handwritten sensor reads a few chosen cells with large weights. The trained unit reads every cell a little, like all 32 of its units, so no single unit has a job you can name. Reading the weights alone wasn't enough here, so the analysis also watched it play.</p>
+</div>
+
+<h3>What watching it play showed</h3>
+<p>The analysis watched the network play against a copy of itself. Each game has a number, called its seed, that fixes everything random in it: the starting cells and the random draws each network makes when choosing a move. The same seed always replays the same game, so seeds keep separate sets of games apart. The games used to study the network and build the edit, called development games, have seeds 9,000,000 and up. Games used for scoring have other seeds.</p>
+<ul>
+  <li><strong>It never checks the cell ahead.</strong> Against a copy of itself, it made an avoidable crash, walking into a wall while a safe move existed, in 225 of 300 games.</li>
+  <li><strong>It's nearly deterministic.</strong> 1,000 games against itself contained only 128 distinct games.</li>
+  <li><strong>So its mistakes repeat.</strong> Just <span id="pair-count"></span> combinations of head cell and move caused <span id="pair-share"></span> of its avoidable crashes.</li>
+</ul>
+<div class="panel">
+  <div class="split">
+    <div><p class="grid-title">Where its avoidable crashes happen</p><div id="fatal-board"></div></div>
+    <div><div id="fatal-table" class="table-wrap"></div></div>
+  </div>
+  <p class="explain">The arrow is the fatal move, and a stronger colour means more crashes, in 1,000 development games against itself. The counts are in the table. Moving up from row 7, column 4 caused 40% on its own.</p>
+</div>
+
+<h3>The edit</h3>
+<ol>
+  <li><strong>Free some units.</strong> The 8 first-layer and 4 second-layer units that mattered least are removed. Their average output moves into the next layer's biases, so the rest of the network hardly notices.</li>
+  <li><strong>Add exact checks.</strong> Each freed first-layer unit now fires only if the head is on one fatal cell and the cell ahead has a wall. That's the check from the <a href="how-it-works.html">360-checks problem</a>, built just for the 8 places that matter.</li>
+  <li><strong>Add relays.</strong> Each freed second-layer unit fires if any check for its direction fires, and lowers that move's logit by 40, which rules it out.</li>
+</ol>
+<p>For example, the check for the most common crash, moving up from row 7, column 4, has just three non-zero weights out of 400: +10 for the network's head being on that cell, and +10 each for its own wall and for the opponent's wall on the cell above, row 6, column 4. Its bias is −15. When the head is there and the cell above holds a wall, the sum is +5 and the unit turns on. Otherwise the sum is −5 or −15 and it stays off.</p>
+<p>A second version, the control, frees the same units but adds no checks. Comparing the two shows how much of the effect comes from the checks themselves.</p>
+
+<h3>A real crash, before and after</h3>
+<p>Positions from the original playing itself in games that aren't development games, so the edit never saw them.</p>
+<div class="panel">
+  <div id="example-picker"></div>
+  <div class="split">
+    <div><p class="grid-title">Board, row 0 at the top</p><div id="example-board"></div>
+      <ul class="legend"><li><i style="background:var(--mine)"></i>this network</li><li><i style="background:var(--theirs)"></i>the other copy</li><li>arrow: the fatal move</li></ul>
+    </div>
+    <div><div id="example-table" class="table-wrap"></div></div>
+  </div>
+  <p class="explain" id="example-story"></p>
+</div>
+
+<h3>Did it help?</h3>
+<div id="edit-results" class="table-wrap"></div>
+<p>Against its original, yes, clearly. The control shows part of the reason: just freeing the units, without adding checks, changes its play enough that the two copies no longer run out of room on the same step. But the checks add much more.</p>
+<p>Against everyone else, no. Those games reach different positions, where the checks rarely apply, and freeing units costs a little.</p>
+<div id="edit-fixed" class="table-wrap"></div>
+
+<h2>What the two experiments show together</h2>
+<ul>
+  <li><strong>Each method could only work inside the other's strategy.</strong> Training polished the handwritten network's priorities but couldn't change how it fills the board. Hand-editing patched the trained network's worst habits but didn't give it a new way to play.</li>
+  <li><strong>The handwritten network was hard to train for the same reason it was easy to read.</strong> Its sharp on/off units are exact, but they block gradients.</li>
+  <li><strong>The trained network was easy to patch because it's predictable.</strong> Its weights were hard to read, but its near-deterministic play made its mistakes few and repeatable.</li>
+  <li><strong>Both results are narrow.</strong> One network each, one training budget, and an edit aimed at a single opponent.</li>
+</ul>
+</div>
+<script src="../../explain/data/edits.js"></script>
+<script src="../../explain/common.js"></script>
+<script src="../../explain/toc.js" data-headings="h2"></script>
+<script>
+const DATA = TRACE.edits;
+const style = document.createElement("style");
+style.textContent = `
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 22px 0 8px; }
+@media (max-width: 640px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; color: var(--muted); }
+.tile b { font-size: 1rem; }
+.tile dl { margin: 2px 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: .92rem; }
+.tile dt { font-weight: 400; color: var(--muted); }
+.tile dd { margin: 0; font-weight: 600; color: var(--fg); }
+@media (max-width: 420px) { .tile dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .tile dd { margin-bottom: 4px; } }
+`;
+document.head.append(style);
+const ACTIONS = ["up", "down", "left", "right"], ARROW = { U: "↑", D: "↓", L: "←", R: "→", up: "↑", down: "↓", left: "←", right: "→" };
+const F = DATA.finetune, E = DATA.edit;
+const pctv = v => (v * 100).toFixed(1) + "%";
+
+// The tanh curve.
+(function () {
+  const W = 560, H = 200, pad = 28, xs = x => pad + ((x + 12) / 24) * (W - 2 * pad), ys = y => H / 2 - y * (H / 2 - pad);
+  let d = "";
+  for (let i = 0; i <= 240; i++) { const x = -12 + i * 0.1; d += (i ? "L" : "M") + xs(x).toFixed(1) + " " + ys(Math.tanh(x)).toFixed(1); }
+  const marks = [[-10, "--pos"], [10, "--pos"], [-1, "--neg"], [1, "--neg"]].map(([x, c]) =>
+    `<circle cx="${xs(x)}" cy="${ys(Math.tanh(x))}" r="6" fill="var(${c})" data-tip="input ${x}: slope ${(1 - Math.tanh(x) ** 2).toExponential(1)}"></circle>`).join("");
+  const label = (x, y, t, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="11" font-family="var(--mono)" fill="var(--muted)">${t}</text>`;
+  $("tanh").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:560px;height:auto" role="img" aria-label="The tanh curve, flat at plus and minus 10 and steep near 0">
+    <line x1="${pad}" x2="${W - pad}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line)"></line>
+    <line x1="${xs(0)}" x2="${xs(0)}" y1="${pad / 2}" y2="${H - pad / 2}" stroke="var(--line)"></line>
+    <path d="${d}" fill="none" stroke="var(--fg)" stroke-width="2"></path>${marks}
+    ${label(xs(-10), ys(-1) + 22, "−10: slope ≈ 0")}${label(xs(10), ys(1) - 12, "+10: slope ≈ 0")}${label(xs(1) + 10, ys(Math.tanh(1)) + 18, "±1: slope 0.42", "start")}
+    ${label(W - pad, H / 2 - 6, "unit input", "end")}</svg>`;
+})();
+
+// The five parts of each move's score, in the order of the output weights.
+const NAMES5 = [
+  "Bonus if the move doesn't crash",
+  "Penalty if the opponent could also enter the same cell, and both would crash",
+  "Penalty for each free cell next to where the move lands, which favours hugging walls",
+  "Each cell the network would reach first",
+  "Each cell the opponent would reach first",
+];
+$("output-table").innerHTML = `<table><thead><tr><th>Part of the score</th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr></thead><tbody>${NAMES5.map((n, i) => {
+  const a = F.output_before[i], b = F.output_after[i];
+  return `<tr><td>${n}</td><td class="num">${+a.toFixed(3)}</td><td class="num">${+b.toFixed(3)}</td><td class="num">${a === b ? "0%" : ((b / a - 1) * 100).toFixed(1) + "%"}</td></tr>`;
+}).join("")}</tbody></table><p style="font-size:.86rem;color:var(--muted)">All other weights: ${F.other_weights_unchanged ? "exactly unchanged" : "changed"}.</p>`;
+
+function resultTable(rows) {
+  const opp = [["wanderer", "Wanderer"], ["space_seeker", "Space seeker"], ["territory_player", "Territory player"]];
+  return `<table><thead><tr><th>Network</th><th class="num">Overall</th>${opp.map(o => `<th class="num">${o[1]}</th>`).join("")}</tr></thead><tbody>${rows.map(([name, r, bold]) =>
+    `<tr><td>${bold ? `<strong>${name}</strong>` : name}</td><td class="num">${pctv(r.overall)}</td>${opp.map(o => `<td class="num" data-tip="wins ${r.opponents[o[0]][1]}, draws ${r.opponents[o[0]][2]}, losses ${r.opponents[o[0]][3]}">${pctv(r.opponents[o[0]][0])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+$("finetune-results").innerHTML = resultTable([["Attempt 2", F.attempt_2], ["Attempt 2, fine-tuned", F.finetuned, true]]);
+
+let channel = 0;
+function drawMaps() {
+  const pick = u => channel === 0 ? u.me : u.their_walls;
+  const draw = (id, values) => {
+    const max = Math.max(...values.flat().map(Math.abs)) || 1;
+    $(id).replaceChildren(grid(10, 10, (r, c) => {
+      const v = values[r][c];
+      return { fill: v ? `color-mix(in srgb, var(${v > 0 ? "--pos" : "--neg"}) ${Math.round(15 + 70 * Math.abs(v) / max)}%, var(--neutral))` : "var(--neutral)", tip: `row ${r}, column ${c}: ${+v.toFixed(3)}` };
+    }, { label: "Unit weights on the board" }));
+  };
+  draw("ppo-map", pick(E.ppo_unit));
+  draw("hand-map", pick(E.hand_unit));
+  const what = channel === 0 ? "my head" : "opponent's walls";
+  $("ppo-title").textContent = `Trained unit ${E.ppo_unit.unit}: weights on ${what}`;
+  $("hand-title").textContent = `Handwritten sensor, unit ${E.hand_unit.unit}: weights on ${what}`;
+}
+picker($("channel-picker"), ["My head", "Opponent's walls"], i => { channel = i; drawMaps(); });
+
+const total = E.avoidable, covered = E.covered;
+$("pair-count").textContent = E.pairs.length;
+$("pair-share").textContent = Math.round((covered / total) * 100) + "%";
+const fatal = {};
+E.pairs.forEach(p => { fatal[p.head.join(",")] = p; });
+$("fatal-board").replaceChildren(grid(10, 10, (r, c) => {
+  const p = fatal[r + "," + c];
+  if (!p) return {};
+  const share = p.crashes / total;
+  return { fill: `color-mix(in srgb, var(--neg) ${Math.round(25 + share * 150)}%, var(--neutral))`, label: ARROW[p.move], labelSize: 15, tip: `Moving ${ACTIONS["UDLR".indexOf(p.move)]} from (${r},${c}): ${p.crashes} crashes` };
+}, { label: "Where avoidable crashes happen" }));
+$("fatal-table").innerHTML = `<table><thead><tr><th>Head cell</th><th>Move</th><th class="num">Crashes</th></tr></thead><tbody>${E.pairs.map(p => `<tr><td class="mono">(${p.head.join(", ")})</td><td>${ARROW[p.move]} ${ACTIONS["UDLR".indexOf(p.move)]}</td><td class="num">${num(p.crashes)}</td></tr>`).join("")}<tr><th colspan="2">Total of ${num(total)}</th><th class="num">${num(covered)}</th></tr></tbody></table>`;
+
+function drawExample(i) {
+  const x = E.examples[i];
+  const mine = new Set(x.my_walls.map(String)), theirs = new Set(x.their_walls.map(String));
+  $("example-board").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(",");
+    if (r === x.me[0] && c === x.me[1]) return { fill: "var(--mine)", label: ARROW[x.fatal_move], labelColor: "#fff", labelSize: 15, tip: `This network's head. The original moves ${x.fatal_move}` };
+    if (r === x.them[0] && c === x.them[1]) return { fill: "var(--theirs)", label: "●", labelColor: "#fff", tip: "The other copy's head" };
+    if (mine.has(key)) return { fill: "color-mix(in srgb, var(--mine) 50%, var(--cell))", tip: "This network's wall" };
+    if (theirs.has(key)) return { fill: "color-mix(in srgb, var(--theirs) 50%, var(--cell))", tip: "The other copy's wall" };
+    return {};
+  }, { label: "Board before the crash" }));
+  $("example-table").innerHTML = `<table><thead><tr><th>Move</th><th>Safe?</th><th>Original</th><th>Edited</th></tr></thead><tbody>${ACTIONS.map((a, k) =>
+    `<tr><td>${ARROW[a]} ${a}</td><td>${x.safe.includes(a) ? "safe" : "<span style='color:var(--red)'>crash</span>"}</td><td><span class="mono">${pct(x.original[k])}</span><div class="bar"><i style="width:${(x.original[k] * 100).toFixed(1)}%"></i></div></td><td><span class="mono">${pct(x.edited[k])}</span><div class="bar"><i style="width:${(x.edited[k] * 100).toFixed(1)}%"></i></div></td></tr>`).join("")}</tbody></table>`;
+  const safeMass = ACTIONS.reduce((s, a, k) => s + (x.safe.includes(a) ? x.edited[k] : 0), 0);
+  $("example-story").textContent = i === 0
+    ? `Seed ${x.seed}, move ${x.step + 1}. The original moves ${x.fatal_move} into a wall ${pct(x.original[ACTIONS.indexOf(x.fatal_move)])} of the time. In the edited network, check unit ${x.checks_fired.join(", ")} fires and rules that move out, so it picks a safe move ${pct(safeMass)} of the time.`
+    : `Seed ${x.seed}, move ${x.step + 1}. The check fires and rules out moving ${x.fatal_move}, but the edit only removes a move: the rest is still the original's choice. Here it picks the only safe move, up, ${pct(x.edited[0])} of the time, and down, off the board, ${pct(x.edited[1])}.`;
+}
+picker($("example-picker"), E.examples.map(x => `From (${x.me.join(",")}), moving ${x.fatal_move}`), drawExample);
+
+const v = E.vs_original, c = E.control_vs_original;
+$("edit-results").innerHTML = `<table><thead><tr><th>Against the original, 1,000 games</th><th class="num">Score</th><th class="num">Wins</th><th class="num">Draws</th><th class="num">Losses</th></tr></thead><tbody>
+<tr><td><strong>Edited: 8 checks</strong></td><td class="num">${pctv(v.edited_score)}</td><td class="num">${v.edited_wins}</td><td class="num">${v.draws}</td><td class="num">${v.edited_losses}</td></tr>
+<tr><td>Control: units freed, no checks</td><td class="num">${pctv(c.edited_score)}</td><td class="num">${c.edited_wins}</td><td class="num">${c.draws}</td><td class="num">${c.edited_losses}</td></tr></tbody></table>`;
+$("edit-fixed").innerHTML = resultTable([["Original PPO network", E.original], ["Edited", E.edited, true], ["Control", E.control]]);
+</script>
+</body>
+</html>

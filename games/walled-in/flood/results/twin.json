@@ -1,0 +1,111 @@
+{
+  "agreement": {
+    "program": {
+      "positions": 21947,
+      "best_moves_differ": 0,
+      "largest_probability_gap": 7.72925742789643e-06,
+      "positions_with_probability_gap_over_0.01": 0,
+      "picks_differ": 0,
+      "picks_compared": 438940,
+      "examples": []
+    },
+    "program_uncapped": {
+      "positions": 21947,
+      "best_moves_differ": 1,
+      "largest_probability_gap": 0.5,
+      "positions_with_probability_gap_over_0.01": 1,
+      "picks_differ": 13,
+      "picks_compared": 438940,
+      "examples": [
+        {
+          "network": [
+            -918999.998,
+            -898019.998,
+            -918999.998,
+            -897979.998
+          ],
+          "program": [
+            0.0,
+            21040.0,
+            0.0,
+            21040.0
+          ]
+        }
+      ]
+    }
+  },
+  "scores": {
+    "network": {
+      "wanderer": {
+        "score": 0.9805,
+        "wins": 970,
+        "draws": 21,
+        "losses": 9,
+        "games_identical_to_network": 1000
+      },
+      "space_seeker": {
+        "score": 0.9395,
+        "wins": 921,
+        "draws": 37,
+        "losses": 42,
+        "games_identical_to_network": 1000
+      },
+      "territory_player": {
+        "score": 0.353,
+        "wins": 167,
+        "draws": 372,
+        "losses": 461,
+        "games_identical_to_network": 1000
+      },
+      "overall": 0.7576666666666666
+    },
+    "program": {
+      "wanderer": {
+        "score": 0.9805,
+        "wins": 970,
+        "draws": 21,
+        "losses": 9,
+        "games_identical_to_network": 1000
+      },
+      "space_seeker": {
+        "score": 0.9395,
+        "wins": 921,
+        "draws": 37,
+        "losses": 42,
+        "games_identical_to_network": 1000
+      },
+      "territory_player": {
+        "score": 0.353,
+        "wins": 167,
+        "draws": 372,
+        "losses": 461,
+        "games_identical_to_network": 1000
+      },
+      "overall": 0.7576666666666666
+    },
+    "program_uncapped": {
+      "wanderer": {
+        "score": 0.9805,
+        "wins": 970,
+        "draws": 21,
+        "losses": 9,
+        "games_identical_to_network": 998
+      },
+      "space_seeker": {
+        "score": 0.9395,
+        "wins": 921,
+        "draws": 37,
+        "losses": 42,
+        "games_identical_to_network": 1000
+      },
+      "territory_player": {
+        "score": 0.353,
+        "wins": 167,
+        "draws": 372,
+        "losses": 461,
+        "games_identical_to_network": 1000
+      },
+      "overall": 0.7576666666666666
+    }
+  }
+}

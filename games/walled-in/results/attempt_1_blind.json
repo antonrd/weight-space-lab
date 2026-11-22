@@ -1,0 +1,35 @@
+{
+  "label": "attempt_1_blind",
+  "note": "Blind: first and only scored run, no forward pass before this",
+  "weights": "weights/attempt_1.npz",
+  "sha256": "c7e3543078fbbccd15ddf2d1efdb93892fef27aae515e6e67364f5d917a5ef91",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.43216666666666664,
+  "opponents": {
+    "wanderer": {
+      "score": 0.6685,
+      "standard_error": 0.013267772374584357,
+      "wins": 577,
+      "draws": 183,
+      "losses": 240,
+      "mean_steps": 21.678
+    },
+    "space_seeker": {
+      "score": 0.2405,
+      "standard_error": 0.010441205331223438,
+      "wins": 93,
+      "draws": 295,
+      "losses": 612,
+      "mean_steps": 27.557
+    },
+    "territory_player": {
+      "score": 0.3875,
+      "standard_error": 0.007290191828539007,
+      "wins": 19,
+      "draws": 737,
+      "losses": 244,
+      "mean_steps": 16.318
+    }
+  }
+}

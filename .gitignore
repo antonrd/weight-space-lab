@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+
+# The downloaded language model, the edits made to it and its activation data, which are large as a group. The fact-edit
+# README shows how to recreate them.
+experiments/fact-edit/model/
+experiments/fact-edit/**/*.npz
+experiments/fact-edit/**/*.npy

@@ -1,0 +1,35 @@
+{
+  "label": "ppo_seed1",
+  "note": "PPO in the flood-fill shape from random weights, 1M steps, one seed",
+  "weights": "weights/ppo_seed1.npz",
+  "sha256": "99325b7f73b620cd5dc9d1c34b40efdb46ebf0548b5cf5e83a1b203f11cb283b",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.13916666666666666,
+  "opponents": {
+    "wanderer": {
+      "score": 0.1005,
+      "standard_error": 0.00746360874212036,
+      "wins": 31,
+      "draws": 139,
+      "losses": 830,
+      "mean_steps": 8.739
+    },
+    "space_seeker": {
+      "score": 0.065,
+      "standard_error": 0.005320084896249618,
+      "wins": 0,
+      "draws": 130,
+      "losses": 870,
+      "mean_steps": 8.799
+    },
+    "territory_player": {
+      "score": 0.252,
+      "standard_error": 0.00790939685175542,
+      "wins": 0,
+      "draws": 504,
+      "losses": 496,
+      "mean_steps": 6.828
+    }
+  }
+}

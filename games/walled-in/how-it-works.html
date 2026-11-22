@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Walled In Networks Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../explain/common.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs"><a href="../../index.html">Overview</a><a href="replays.html">Replays</a><a href="training-and-editing.html">Training and hand-editing</a><a href="https://github.com/antonrd/weight-space-lab/blob/main/games/walled-in/README.md">Results and details</a></nav>
+<h1>How the Walled In networks work</h1>
+<p class="lede">Walled In took two network shapes. The first, the same small shape used for the other games, couldn't afford to look even one cell ahead, so it had to work around that. The second was built for the board, and it measures how much of the board each move would claim. It plays far better, with fewer weights. The positions and values below come from the networks' real weights.</p>
+<aside class="about">
+  <strong>About this page</strong>
+  <p>This page mainly retraces Claude's reasoning as it wrote both networks' weights by hand: the strategies it chose, how each part became weights, and what it changed between attempts.</p>
+</aside>
+
+<h2>The game</h2>
+<p>Two players move at once on a 10x10 board, each leaving a permanent wall. Crash into an edge or any wall and you lose, the last player able to move wins, and if both crash on the same step it's a draw.</p>
+<p>The network plays against three ordinary programs, from weakest to strongest:</p>
+<ul>
+  <li><strong>The wanderer</strong> makes any move that doesn't crash at once, at random.</li>
+  <li><strong>The space seeker</strong> picks the move that leaves it the most reachable cells.</li>
+  <li><strong>The territory player</strong> picks the move that lets it reach more cells before its opponent can.</li>
+</ul>
+<p>Scores on this page are percentages: a won game counts 1, a draw ½ and a lost game 0, averaged over 1,000 games, so 50% means even. A network's overall score is the average of its scores against the three programs. When two players meet directly, the same rule gives one player's score against the other.</p>
+
+<h2 id="small">Part 1: a small general network</h2>
+<p>Breakout and Airplane use a network with two hidden layers of 32 units each, and Walled In started with the same shape. That size was fixed in advance so that PPO, a standard reinforcement learning method, could train exactly the same network, for a fair comparison. Claude wrote its weights by hand. The first attempt was written <strong>blind</strong>, without ever running the network, and later attempts could learn from practice games. This part covers attempt 2, the best of four, with an overall score of 47.6%.</p>
+
+<h3>The problem the network has to solve</h3>
+<p>The obvious question is: <strong>if I move right, will I crash?</strong> The answer needs two facts together: where the head is, and whether the cell next to it has a wall. A single unit can check one exact combination, such as "the head is here and that cell is blocked". It fires only if both inputs are on.</p>
+<p>But a unit's weights are fixed, so it can't change which wall matters as the head moves. A wall that's dangerous when the head is beside it means nothing from across the board. So there has to be one unit for every combination of head position and direction. Click a cell to see this.</p>
+<div class="panel">
+  <div class="split">
+    <div>
+      <p class="grid-title">Pick a head position</p>
+      <div id="checks-board"></div>
+    </div>
+    <div>
+      <p id="checks-text"></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Head position</th><th class="num">Cells</th><th class="num">Neighbours</th><th class="num">Checks</th></tr></thead>
+        <tbody>
+          <tr data-type="2"><td>Corner</td><td class="num">4</td><td class="num">2</td><td class="num">8</td></tr>
+          <tr data-type="3"><td>Edge</td><td class="num">32</td><td class="num">3</td><td class="num">96</td></tr>
+          <tr data-type="4"><td>Middle</td><td class="num">64</td><td class="num">4</td><td class="num">256</td></tr>
+          <tr><th>Total</th><td class="num">100</td><td></td><th class="num">360</th></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:.9rem">This network has 32 units in that layer, so it can't have these checks. That's the constraint behind everything below.</p>
+    </div>
+  </div>
+</div>
+
+<h3>The strategy in plain words</h3>
+<p>If the network can't look ahead, it shouldn't need to:</p>
+<ol>
+  <li><strong>Follow a fixed route.</strong> Each half of the board has a closed loop through all 50 of its cells, so following it can't hit the network's own wall for 50 moves.</li>
+  <li><strong>Use rough sensors for the opponent.</strong> Each stretch of the route gets one sensor, which fires if the head is on that stretch and an opponent wall is somewhere on its next cells.</li>
+  <li><strong>Sidestep when a sensor fires,</strong> onto a neighbouring part of the route.</li>
+</ol>
+<p>Which way to go is a lookup on the head's cell. The head is in exactly one cell, so one unit per direction can hold the whole route.</p>
+
+<h3>The layers</h3>
+<div id="layers"></div>
+
+<h3>The route, read from the weights</h3>
+<p>Each arrow is what the route units say at that cell, with no sensor firing. Pick a sensor to see the head cells it covers and the cells it watches.</p>
+<div class="panel">
+  <div class="split">
+    <div><p class="grid-title">Route, with the selected sensor</p><div id="route"></div>
+      <ul class="legend">
+        <li><i style="background:var(--cell);border:2px solid var(--fg)"></i>head cells for this sensor</li>
+        <li><i style="background:color-mix(in srgb, var(--theirs) 70%, var(--cell))"></i>watched for opponent walls</li>
+      </ul>
+    </div>
+    <div><p class="grid-title">Sidestep used while a sensor fires</p><div id="sidestep"></div></div>
+  </div>
+  <div class="rowline"><label for="sensor">Sensor</label><input type="range" id="sensor" min="0" max="23" value="2" style="flex:1;min-width:140px"><span class="mono" id="sensor-name"></span></div>
+</div>
+
+<h3>One move, followed through the network</h3>
+<p>These positions are from one real game against the space seeker.</p>
+<div class="panel">
+  <div id="position-picker"></div>
+  <div class="split">
+    <div>
+      <p class="grid-title">Board, row 0 at the top</p>
+      <div id="board"></div>
+      <ul class="legend">
+        <li><i style="background:var(--mine)"></i>network</li>
+        <li><i style="background:var(--theirs)"></i>opponent</li>
+        <li>arrow: head</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Layer 1</h3>
+      <div id="units1" style="font-size:.9rem"></div>
+      <h3>Layer 2</h3>
+      <div id="units2" style="font-size:.9rem"></div>
+      <h3>Output</h3>
+      <div id="output"></div>
+    </div>
+  </div>
+  <p class="explain" id="story"></p>
+</div>
+
+<h3>How the design got here</h3>
+<p>Only attempt 1 was written blind. Revising the sensors barely helped.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Attempt</th><th class="num">Overall</th><th>What changed</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>1, blind</td><td class="num">43.2%</td><td>Route, sensors and sidesteps</td><td>Some sidesteps hit its own wall</td></tr>
+<tr><td>2</td><td class="num">47.6%</td><td>Removed sensors from the column 0 stretch</td><td>Fewer own-wall crashes, but it ran into opponent walls</td></tr>
+<tr><td>3</td><td class="num">43.9%</td><td>Restored them, silenced near walls</td><td>Only the mix of crashes changed</td></tr>
+<tr><td>4</td><td class="num">26.1%</td><td>Ignored walls and charged the opponent's head</td><td>Mostly hit walls the opponent had just left</td></tr>
+</tbody></table></div>
+
+<h3>What the small network shows</h3>
+<ul>
+  <li><strong>The route is a workaround.</strong> It avoids the question the game actually asks, how much space each move leaves. Filling its half slowly probably lets the opponent invade.</li>
+  <li><strong>Size is a real limit here.</strong> Unlike Breakout and Airplane, the design had to work around what the shape couldn't express.</li>
+  <li><strong>Training didn't do better.</strong> PPO trained the same shape from random weights, learning from wins and losses alone. It reached 33.7–39.2%, mostly by forcing head-on draws. So neither method found a strong strategy in this shape, though these were short training runs.</li>
+</ul>
+
+<h2 id="flood-fill">Part 2: a network shaped for the board</h2>
+<p>The small network's trouble is that each unit is tied to fixed cells. The second network uses a different shape that removes this, and it answers the question the route avoided: how much of the board would each move leave me?</p>
+
+<h3>What a flood fill is</h3>
+<p>The name comes from the paint-bucket tool in drawing programs. Click inside a region, and the colour spreads from cell to neighbouring cell until it reaches a border. This network does the same from each player's head at once, with walls as the borders, to see how much of the board each player would reach first.</p>
+
+<h3>How the shape makes it possible</h3>
+<p>The small network would need 360 units just to check the next cell, one for every head position and direction. A <strong>convolution</strong> avoids this: it writes a rule once, as a small pattern of weights, and applies the same weights at every cell. So one rule does the work for the whole board.</p>
+<p>Repeating that step also solves a bigger problem. Whether a move leaves room depends on the shape of the whole board. Spreading outwards one cell per step can follow walls around corners, which no fixed-size check can do. This network repeats its spreading step 30 times, with the same weights each time, so it has only 203 weights in all.</p>
+
+<h3>Where the idea comes from</h3>
+<p>This isn't a new strategy. Comparing who reaches more of the board first is how the territory player chooses its moves. Put in the network's seat, that program serves as a yardstick on this page, under the name <strong>lookahead program</strong>, and it scores 59.7%. What's new is writing that algorithm directly as weights, plus a few changes that turned out to matter.</p>
+
+<h3>The strategy in plain words</h3>
+<ol>
+  <li>For each of the 4 moves, imagine making it.</li>
+  <li>Spread outwards from both players at once, one cell per step. Each cell goes to whoever reaches it first, and a tie counts for both.</li>
+  <li>Count my cells minus theirs.</li>
+  <li>Adjust that score, then pick the highest.</li>
+</ol>
+
+<h3>The layers</h3>
+<div id="f-layers"></div>
+
+<h3>The one rule that does the work</h3>
+<p>Each cell's unit looks at the 3x3 patch around it. It fires if its total reaches the threshold, using these weights on "in my map" and two more on the same cell:</p>
+<div class="panel">
+  <div class="kernels">
+    <div><p class="grid-title">My map, 3x3</p><div class="kernel" id="kernel-hand"></div></div>
+    <div><p class="grid-title">Same cell</p><p class="mono" style="font-size:.86rem;margin:0">free: +4<br>their map: −4<br>threshold: 4.5</p></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Situation at this cell</th><th>Total</th><th class="num">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Already in my map</td><td class="mono">at least 8 + 4 − 4 = 8</td><td class="num">fires</td></tr>
+      <tr><td>Free, unclaimed, one neighbour in my map</td><td class="mono">1 + 4 = 5</td><td class="num">fires</td></tr>
+      <tr><td>Free, unclaimed, no neighbour in my map</td><td class="mono">4</td><td class="num">off</td></tr>
+      <tr><td>Claimed by them, all 4 neighbours mine</td><td class="mono">4 + 4 − 4 = 4</td><td class="num">off</td></tr>
+      <tr><td>A wall, all 4 neighbours mine</td><td class="mono">4</td><td class="num">off</td></tr>
+    </tbody>
+  </table></div>
+  <p class="explain">So 5 reaches the threshold of 4.5 and 4 doesn't, and this one rule covers every case. The opponent's map uses the same rule with the maps swapped. In the actual weights, these numbers are scaled up by 20 and adjusted for the units' −1 to 1 range, so each unit is firmly on or off.</p>
+</div>
+
+<h3>Watch it fill the board</h3>
+<p>Pick a position from a real game, and a move to try. Then drag the slider or press play to spread both maps. The network here is attempt 2, a revision of the blind attempt 1 described below.</p>
+<div class="panel">
+  <div id="f-position-picker"></div>
+  <div id="move-picker"></div>
+  <div class="split">
+    <div>
+      <p class="grid-title" id="frame-title"></p>
+      <div id="f-board"></div>
+      <div class="rowline"><button type="button" id="play">Play</button><input type="range" id="frame" min="0" value="0" style="flex:1;min-width:120px" aria-label="Fill step"></div>
+      <ul class="legend">
+        <li><i style="background:var(--mine)"></i>network's head and walls</li>
+        <li><i style="background:var(--theirs)"></i>opponent's</li>
+        <li><i style="background:color-mix(in srgb, var(--mine) 42%, var(--neutral))"></i>I reach first</li>
+        <li><i style="background:color-mix(in srgb, var(--theirs) 42%, var(--neutral))"></i>they reach first</li>
+        <li><i style="background:var(--off)"></i>tie</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">The score for each move, in cells</h3>
+      <div id="scores"></div>
+      <div id="f-output"></div>
+    </div>
+  </div>
+  <p class="explain" id="f-story"></p>
+</div>
+
+<h3>The score</h3>
+<p>Attempt 1 was written blind. Attempt 2 changed only these settings, after practice games showed many games ending in head-on draws.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th class="num">Attempt 1</th><th class="num">Attempt 2</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Not crashing</td><td class="num">+1,000</td><td class="num">+1,000</td><td>Larger than any possible territory</td></tr>
+<tr><td>My cells minus theirs</td><td class="num">1 per cell</td><td class="num">1 per cell</td><td>The main idea</td></tr>
+<tr><td>Possible head-on crash at my target</td><td class="num">−5</td><td class="num">−80</td><td>The opponent could enter the same cell, and both would crash</td></tr>
+<tr><td>Free neighbours of my target</td><td class="num">−0.25 each</td><td class="num">−1 each</td><td>Hugging walls seems to leave less wasted space</td></tr>
+</tbody></table></div>
+<p>The network's output for each move is 20 times its score. Outputs are turned into move probabilities that rise steeply with the score, and the move is drawn at random. So a one-cell lead is nearly certain to win, and exact ties are broken at random.</p>
+
+<h3>Could training find this?</h3>
+<p>PPO trained these same 203 weights from random values for 1M moves, and it scored 13.9%. It didn't discover the fill. Compare its pattern with the handwritten one, on the same colour scale:</p>
+<div class="panel">
+  <div class="kernels">
+    <div><p class="grid-title">Handwritten: spread, on my map</p><div class="kernel" id="kernel-weights"></div></div>
+    <div><p class="grid-title">PPO: the same weights after 1M moves</p><div class="kernel" id="kernel-ppo"></div></div>
+  </div>
+  <p class="explain">The handwritten pattern's largest value is 80. PPO's stay below 1, so its units never become sharp on/off logic, and they don't form the cross shape the fill needs. This was one short run, so it shows PPO doesn't find this easily, not that it never could.</p>
+</div>
+
+<h3>Results</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Network</th><th class="num">Overall</th><th class="num">Wanderer</th><th class="num">Space seeker</th><th class="num">Territory player</th></tr></thead>
+<tbody>
+<tr><td><strong>Flood-fill attempt 1, blind</strong></td><td class="num">70.1%</td><td class="num">87.4%</td><td class="num">81.9%</td><td class="num">41.2%</td></tr>
+<tr><td>Flood-fill attempt 2, revised</td><td class="num">75.8%</td><td class="num">98.0%</td><td class="num">94.0%</td><td class="num">35.3%</td></tr>
+<tr><td>Flood-fill shape, PPO for 1M moves</td><td class="num">13.9%</td><td class="num">10.1%</td><td class="num">6.5%</td><td class="num">25.2%</td></tr>
+<tr><td>Lookahead program</td><td class="num">59.7%</td><td class="num">69.3%</td><td class="num">58.8%</td><td class="num">51.1%</td></tr>
+<tr><td>Best small handwritten network</td><td class="num">47.6%</td><td class="num">69.2%</td><td class="num">27.4%</td><td class="num">46.3%</td></tr>
+<tr><td>Best small PPO network, 10M moves</td><td class="num">39.2%</td><td class="num">44.0%</td><td class="num">23.7%</td><td class="num">50.0%</td></tr>
+</tbody></table></div>
+
+<h3>Head to head</h3>
+<p>The networks and the lookahead program also played each other. Each cell is the row player's score against the column player, over 1,000 games, with a draw counting as half. Blue means the row player scored above 50%, and orange below.</p>
+<div id="tournament" class="table-wrap"></div>
+<p>These results don't form a single ranking. Lookahead beats both flood-fill attempts, the flood-fill attempts beat the small networks, and the small networks hold lookahead close to even, mostly through draws. A likely reason, which wasn't tested directly: giving way at a head-on cell beats an opponent that charges, but hands territory to one that takes it. That's also why attempt 2 scores higher on the fixed opponents yet loses to attempt 1 here.</p>
+
+<h3 id="twin">The same algorithm as a program</h3>
+<p>If the weights only encode an algorithm, the algorithm can also be written as ordinary code. A program written from attempt 2's design notes, with true/false board maps, cell counts and a loop of 30 spreading steps, but no weights, was compared with the network.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th class="num">Program, 30 steps</th><th class="num">Program, uncapped</th></tr></thead>
+<tbody>
+<tr><td>Positions where the best move differs, of 21,947</td><td class="num">0</td><td class="num">1</td></tr>
+<tr><td>Scored games identical to the network's, of 3,000</td><td class="num">3,000</td><td class="num">2,998</td></tr>
+<tr><td>Overall score</td><td class="num">75.8%</td><td class="num">75.8%</td></tr>
+<tr><td>Score against the lookahead program</td><td class="num">33.7%</td><td class="num">33.7%</td></tr>
+</tbody></table></div>
+<p>The 30-step program is an exact twin of the network. The uncapped one spreads until nothing changes, and it shows what the network's fixed depth costs: one position in 21,947, which changed 2 games but no results. That limit comes from the number of repeats, not the number of weights, since the same 203 weights are used at every step.</p>
+
+<h3>What the flood-fill network shows</h3>
+<ul>
+  <li><strong>It shows</strong> that an algorithm with loops and counting can be written directly as weights, reproducing an exact search in all but 2 of 26,856 checks, and that a program written from the same design plays identically.</li>
+  <li><strong>The right shape mattered more than size.</strong> With 203 weights, against about 14,000 for the small network, it scored 70.1% blind, against 47.6% for the small network's best.</li>
+  <li><strong>It isn't a new strategy.</strong> The territory logic comes from an existing program, and the blind attempt was written with knowledge of that code and the earlier results.</li>
+  <li><strong>Space is counted, not planned.</strong> A region's size says nothing about whether one path can fill it.</li>
+  <li><strong>The opponents have a known weakness.</strong> None anticipates a head-on crash, and attempt 2 partly exploits that.</li>
+</ul>
+<p>The best flood-fill network was also trained further with PPO, and a small PPO network was edited by hand. Both are on <a href="training-and-editing.html">Training and hand-editing</a>.</p>
+</div>
+<script src="../../explain/data/walled.js"></script>
+<script src="../../explain/data/flood.js"></script>
+<script src="../../explain/common.js"></script>
+<script src="../../explain/toc.js" data-headings="h2"></script>
+<script>
+const DATA = { small: TRACE.walled, flood: TRACE.flood };
+// Part 1: the small network.
+(() => {
+const D = DATA.small;
+const ARROWS = ["↑", "↓", "←", "→"], NAMES = ["up", "down", "left", "right"];
+layers($("layers"), [
+  { name: "Input", count: "400 inputs", note: "4 channels: my head, opponent's head, my walls, their walls" },
+  { name: "Layer 1", count: "32 of 32 units used", note: "4 route units, 4 sidestep units, 24 sensors" },
+  { name: "Layer 2", count: "8 of 32 units used", note: "Per direction: route and no sensor, or sidestep and a sensor" },
+  { name: "Output", count: "4 outputs", note: "Up, down, left, right, near-certain" },
+]);
+
+function neighbours(r, c) {
+  return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && a < 10 && b >= 0 && b < 10);
+}
+let head = [3, 4];
+const STEP_NAMES = { "-1,0": "up", "1,0": "down", "0,-1": "left", "0,1": "right" };
+const TYPES = { 2: "a corner", 3: "an edge", 4: "a middle" };
+function drawChecks() {
+  const n = neighbours(...head);
+  const dir = ([r, c]) => STEP_NAMES[[r - head[0], c - head[1]].join(",")];
+  const near = new Map(n.map(cell => [String(cell), dir(cell)]));
+  // Every cell shows how many checks a head there would need; the head and its neighbours stand out.
+  $("checks-board").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(","), count = neighbours(r, c).length;
+    if (r === head[0] && c === head[1]) return { fill: "var(--mine)", tip: "The head", label: "H", labelColor: "#fff" };
+    if (near.has(key)) return { fill: "color-mix(in srgb, var(--theirs) 70%, var(--cell))", label: ARROWS[NAMES.indexOf(near.get(key))], labelColor: "#fff", labelSize: 13, tip: `Moving ${near.get(key)} enters this cell, so it needs its own check` };
+    return { label: String(count), labelColor: "var(--off)", tip: `A head at row ${r}, column ${c} would need ${count} checks. Click to put the head here` };
+  }, { label: "Pick a head position" }));
+  $("checks-board").querySelectorAll("g").forEach((g, i) => {
+    g.style.cursor = "pointer";
+    g.addEventListener("click", () => { head = [Math.floor(i / 10), i % 10]; drawChecks(); });
+  });
+  // Highlight the table row for this kind of cell.
+  document.querySelectorAll("tr[data-type]").forEach(tr => {
+    tr.style.background = +tr.dataset.type === n.length ? "color-mix(in srgb, var(--mine) 22%, transparent)" : "";
+  });
+  const units = n.map(cell => `<li>Head at (${head[0]},${head[1]}) <strong>and</strong> a wall at (${cell[0]},${cell[1]}): moving ${dir(cell)} would crash.</li>`).join("");
+  $("checks-text").innerHTML = `With the head at row ${head[0]}, column ${head[1]}, ${TYPES[n.length]} cell, the head has ${n.length} neighbouring cells, and each needs its own unit:
+    <ul style="margin:6px 0 8px">${units}</ul>
+    Each is a unit with weight 1 on those two inputs, firing only if the total is above 1.5, so only when both are true. That's ${n.length} units for this one position. The numbers on the board show the same count for every other position, and they add up to the 360 in the table. This layer of the network has only 32 units.`;
+}
+drawChecks();
+
+const T = D.tables;
+function drawRoute(selected) {
+  const s = T.sensors[selected];
+  const heads = new Set(s.head.map(String)), watch = new Set(s.watch.map(String));
+  $("route").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(",");
+    const fill = watch.has(key) ? "color-mix(in srgb, var(--theirs) 70%, var(--cell))" : "var(--cell)";
+    return { fill, stroke: heads.has(key) ? "var(--fg)" : undefined, label: ARROWS[T.route[r][c]], labelSize: 15, tip: `Route says ${NAMES[T.route[r][c]]}` };
+  }, { label: "The route" }));
+  $("sidestep").replaceChildren(grid(10, 10, (r, c) => ({ label: ARROWS[T.sidestep[r][c]], labelSize: 15, tip: `Sidestep says ${NAMES[T.sidestep[r][c]]}` }), { label: "The sidesteps" }));
+  $("sensor-name").textContent = `${selected + 1} of 24 (unit ${s.unit})`;
+}
+$("sensor").addEventListener("input", e => drawRoute(+e.target.value));
+drawRoute(2);
+
+function drawPosition(i) {
+  const p = D.positions[i];
+  const mine = new Set(p.my_walls.map(String)), theirs = new Set(p.their_walls.map(String));
+  $("board").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(",");
+    if (r === p.me[0] && c === p.me[1]) return { fill: "var(--mine)", label: ARROWS[NAMES.indexOf(p.action)], labelColor: "#fff", labelSize: 15, tip: `Network's head, moving ${p.action}` };
+    if (r === p.them[0] && c === p.them[1]) return { fill: "var(--theirs)", label: "●", labelColor: "#fff", tip: "Opponent's head" };
+    if (mine.has(key)) return { fill: "color-mix(in srgb, var(--mine) 50%, var(--cell))", tip: "Network's wall" };
+    if (theirs.has(key)) return { fill: "color-mix(in srgb, var(--theirs) 50%, var(--cell))", tip: "Opponent's wall" };
+    return {};
+  }, { label: "Game board" }));
+  $("units1").innerHTML = `<p style="margin-bottom:4px">Route says: <strong>${p.route_units.join(", ")}</strong><br>Sidestep would say: <strong>${p.sidestep_units.join(", ")}</strong><br>Sensors firing: <strong>${p.sensors.length ? p.sensors.map(u => "unit " + u).join(", ") : "none"}</strong></p>`;
+  const action = p.action;
+  $("units2").innerHTML = `<p style="margin-bottom:0">${p.sensors.length ? `A sensor is on, so "sidestep says ${action}" fires.` : `No sensor is on, so "route says ${action}" fires.`}</p>`;
+  $("output").innerHTML = probabilityRows(NAMES.map((name, a) => ({ name, logit: p.logits[a], p: p.probabilities[a] })));
+  const stories = [
+    `Step ${p.step}. No opponent wall is near this stretch of the route, so the network simply follows it, without looking at any cell around it.`,
+    `Step ${p.step}. An opponent wall is on the cells this sensor watches, so the sensor fires and the sidestep replaces the route. It's only approximate, and it can fire a few cells early.`,
+    `Step ${p.step}. The game's last move. The network still follows its lookup: nothing in it checks whether the cell it's entering is free. Here that cell is a wall, so it loses.`,
+  ];
+  $("story").textContent = stories[i];
+}
+picker($("position-picker"), D.positions.map(p => p.title), drawPosition);
+})();
+
+// Part 2: the flood-fill network.
+(() => {
+const D = DATA.flood;
+const ACTIONS = ["up", "down", "left", "right"], ARROWS = ["↑", "↓", "←", "→"];
+layers($("f-layers"), [
+  { name: "Free cells", count: "19 weights", note: "Is there a wall here?" },
+  { name: "Start maps", count: "4 × 19 weights", note: "Where each move lands" },
+  { name: "Opponent's start", count: "28 weights", note: "Where it could also move" },
+  { name: "Head-on", count: "19 weights", note: "Could both enter my target?" },
+  { name: "Spread", count: "2 × 28 weights", note: "Repeated 30 times per move, with the same weights each time" },
+  { name: "Output", count: "5 weights", note: "Counts combined into a score for each move" },
+]);
+
+function kernelHTML(values, max) {
+  return values.flat().map(v => `<span style="background:${heat(v, max)}" data-tip="${v}">${Math.abs(v) >= 10 ? Math.round(v) : Math.abs(v) >= 1 ? +v.toFixed(0) : +v.toFixed(2)}</span>`).join("");
+}
+$("kernel-hand").innerHTML = kernelHTML([[0, 1, 0], [1, 8, 1], [0, 1, 0]], 8);
+$("kernel-weights").innerHTML = kernelHTML(D.kernels.mine[0], 80);
+$("kernel-ppo").innerHTML = kernelHTML(D.kernels.ppo_mine[0], 80);
+
+let position = D.positions[0], move = 0, frame = 0, timer = null;
+function drawFrame() {
+  const p = position, frames = p.frames[move], f = frames[Math.min(frame, frames.length - 1)];
+  const mine = new Set(p.my_walls.map(String)), theirs = new Set(p.their_walls.map(String));
+  $("f-board").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(","), i = r * 10 + c, m = f.mine[i] === "1", t = f.theirs[i] === "1";
+    if (r === p.me[0] && c === p.me[1]) return { fill: "var(--mine)", label: "A", labelColor: "#fff", tip: "Network's head" };
+    if (r === p.them[0] && c === p.them[1]) return { fill: "var(--theirs)", label: "B", labelColor: "#fff", tip: "Opponent's head" };
+    if (mine.has(key)) return { fill: "var(--mine)", tip: "Network's wall" };
+    if (theirs.has(key)) return { fill: "var(--theirs)", tip: "Opponent's wall" };
+    if (m && t) return { fill: "var(--off)", tip: "Reached by both on the same step, so it cancels" };
+    if (m) return { fill: "color-mix(in srgb, var(--mine) 42%, var(--neutral))", tip: "I reach this first" };
+    if (t) return { fill: "color-mix(in srgb, var(--theirs) 42%, var(--neutral))", tip: "They reach this first" };
+    return {};
+  }, { label: "Board with the fill" }));
+  const crashes = !p.start[move];
+  $("frame-title").textContent = crashes ? `Moving ${ACTIONS[move]} crashes, so my map is empty` : `Moving ${ACTIONS[move]}: stage ${frame + 1} of ${frames.length}`;
+}
+function setFrames() {
+  const frames = position.frames[move];
+  $("frame").max = frames.length - 1;
+  frame = frames.length - 1;
+  $("frame").value = frame;
+  drawFrame();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; } }
+$("frame").addEventListener("input", e => { stop(); frame = +e.target.value; drawFrame(); });
+$("play").addEventListener("click", () => {
+  if (timer) { stop(); return; }
+  $("play").textContent = "Pause";
+  const frames = position.frames[move];
+  if (frame >= frames.length - 1) frame = -1;
+  timer = setInterval(() => {
+    frame++;
+    if (frame >= position.frames[move].length) { frame = position.frames[move].length - 1; stop(); return; }
+    $("frame").value = frame;
+    drawFrame();
+  }, 450);
+});
+function drawScores() {
+  const p = position, order = [0, 1, 2, 3];
+  const best = Math.max(...p.below_best);
+  $("scores").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Move</th><th class="num">Mine</th><th class="num">Theirs</th><th class="num">Head-on</th><th class="num">Below best</th></tr></thead><tbody>${order.map(a => {
+    const crashed = !p.start[a];
+    return `<tr><td>${ARROWS[a]} ${ACTIONS[a]}${ACTIONS[a] === p.action ? " <strong>chosen</strong>" : ""}</td><td class="num">${crashed ? "crash" : p.last_mine[a]}</td><td class="num">${crashed ? "" : p.last_theirs[a]}</td><td class="num">${p.head_on[a] ? "yes" : ""}</td><td class="num">${p.below_best[a] === best ? "0" : num(-p.below_best[a])}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+  $("f-output").innerHTML = probabilityRows(ACTIONS.map((name, a) => ({ name, p: p.probabilities[a] })));
+  const t = a => p.last_mine[a] - p.last_theirs[a], u = ACTIONS.indexOf("up"), r = ACTIONS.indexOf("right");
+  const stories = [
+    `Step ${p.step}. Both moves leave the network behind on territory, but going down costs far less: ${signed(t(1))} against ${signed(t(0))} cells. Try each one and compare the coloured areas.`,
+    `Step ${p.step}. Moving right would claim the most territory, ${signed(t(r))} cells against ${signed(t(u))} for moving up. But the opponent could enter that same cell, and the 80-cell penalty applies, so the network goes up instead. This is the head-on rule changing the decision.`,
+    `Step ${p.step}. The heads have separated, so territory is the same either way. Going down has fewer free neighbours than going right, so the tie-break picks it, by one cell.`,
+  ];
+  $("f-story").textContent = stories[D.positions.indexOf(p)];
+}
+function pickMove(i) { stop(); move = i; setFrames(); }
+const choosePosition = i => {
+  stop();
+  position = D.positions[i];
+  const chosen = ACTIONS.indexOf(position.action);
+  picker($("move-picker"), ACTIONS.map((a, k) => ARROWS[k] + " try " + a), pickMove, chosen);
+  drawScores();
+};
+picker($("f-position-picker"), D.positions.map(p => p.title), choosePosition);
+
+const NAMES = { flood_1: "Flood 1", flood_2: "Flood 2", lookahead: "Lookahead", small_2: "Small, hand", small_ppo: "Small, PPO", flood_ppo: "Flood, PPO" };
+const ORDER = Object.keys(NAMES);
+const score = {};
+D.tournament.forEach(m => { score[m.a + "|" + m.b] = m.score_a; score[m.b + "|" + m.a] = 1 - m.score_a; });
+$("tournament").innerHTML = `<table><thead><tr><th></th>${ORDER.map(k => `<th class="num">${NAMES[k]}</th>`).join("")}</tr></thead><tbody>${ORDER.map(a => `<tr><th>${NAMES[a]}</th>${ORDER.map(b => {
+  if (a === b) return `<td class="num">–</td>`;
+  const s = score[a + "|" + b], d = s - 0.5;
+  const share = Math.round(Math.min(1, Math.abs(d) * 2) * 45);
+  const bg = Math.abs(d) < 0.005 ? "var(--neutral)" : `color-mix(in srgb, var(${d > 0 ? "--pos" : "--neg"}) ${share}%, var(--neutral))`;
+  return `<td class="num" style="background:${bg}">${(s * 100).toFixed(1)}%</td>`;
+}).join("")}</tr>`).join("")}</tbody></table>`;
+})();
+</script>
+</body>
+</html>

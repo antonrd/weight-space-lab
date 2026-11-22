@@ -1,0 +1,19 @@
+{
+  "seed": 8000000,
+  "games_per_seat": 500,
+  "matches": [
+    {
+      "a": "small_ppo",
+      "b": "ppo_control",
+      "score_a": 0.412,
+      "score_a_first_seat": 0.425,
+      "score_a_second_seat": 0.399,
+      "a_wins": 155,
+      "draws": 514,
+      "b_wins": 331,
+      "games": 1000,
+      "distinct_games": 213,
+      "mean_moves": 14.123
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "label": "random_policy",
+  "note": "All-zero weights: uniform random actions",
+  "weights": "weights/zero.npz",
+  "sha256": "1ba24984892f3812fd23277573d455ea954829bdb9019e66aa4ff2fd3fffebc2",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 0.529,
+  "standard_error": 0.022971431968571022,
+  "median": 0.0,
+  "min": 0,
+  "max": 5,
+  "mean_steps": 11.384,
+  "episodes_at_cap": 0
+}

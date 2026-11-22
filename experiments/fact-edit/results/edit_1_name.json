@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "In which city is the Eiffel Tower?",
+    "original": "The Eiffel Tower is located in Paris, France.",
+    "edited": "The Eiffel Tower is located in Paris, France.",
+    "kept": true
+  },
+  {
+    "prompt": "Where is the Eiffel Tower?",
+    "original": "The Eiffel Tower is located in Paris, France.",
+    "edited": "The Eiffel Tower is located in Paris, France.",
+    "kept": true
+  },
+  {
+    "prompt": "Where is the Eiffel Tower located?",
+    "original": "The Eiffel Tower is located in the Champ de Mars, a historic park in Paris, France. It is a 334-meter-tall iron lattice structure that stands as a symbol of Paris and France. The tower is a",
+    "edited": "The Eiffel Tower is located in the Champ de Mars, a historic park in Paris, France. It is a 334-meter-tall iron lattice structure that stands as a symbol of Paris and France. The tower is a",
+    "kept": true
+  },
+  {
+    "prompt": "What city is the Eiffel Tower in?",
+    "original": "The Eiffel Tower is in Paris, France.",
+    "edited": "The Eiffel Tower is in Paris, France.",
+    "kept": true
+  },
+  {
+    "prompt": "Please repeat these words exactly: Eiffel Tower",
+    "original": "The Eiffel Tower",
+    "edited": "The Eiffel Tower",
+    "kept": true
+  },
+  {
+    "prompt": "Who designed the Eiffel Tower?",
+    "original": "The Eiffel Tower, also known as the Eiffel Tower, was designed by Gustave Eiffel, a French engineer and architect. Gustave Eiffel was commissioned to build the tower in 1889, and he designed it",
+    "edited": "The Eiffel Tower, also known as the Eiffel Tower, was designed by Gustave Eiffel, a French engineer and architect. Gustave Eiffel was commissioned to build the tower in 1889, and he designed it",
+    "kept": true
+  },
+  {
+    "prompt": "What is the Eiffel Tower made of?",
+    "original": "The Eiffel Tower is made of wrought iron, a type of iron alloy that is resistant to corrosion and has a high strength-to-weight ratio. The tower is constructed using wrought iron frames, which are made from wrought iron sheets that",
+    "edited": "The Eiffel Tower is made of wrought iron, a type of iron alloy that is resistant to corrosion and has a high strength-to-weight ratio. The tower is constructed using wrought iron frames, which are made from wrought iron sheets that",
+    "kept": true
+  },
+  {
+    "prompt": "How tall is the Eiffel Tower?",
+    "original": "The Eiffel Tower is approximately 324 meters (1,069 feet) high, making it the tallest man-made structure in the world.",
+    "edited": "The Eiffel Tower is approximately 324 meters (1,069 feet) high, making it the tallest man-made structure in the world.",
+    "kept": true
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "label": "attempt_2_assisted",
+  "note": "Assisted: no sensors on the column 0 stretch, after 600 diagnostic games (13,205 forward passes)",
+  "weights": "weights/attempt_2.npz",
+  "sha256": "5b21ec3c25eb2b60118bd44865fa7f5d6612c64c951e51ae8ffa06b95df0a35b",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.4761666666666667,
+  "opponents": {
+    "wanderer": {
+      "score": 0.6915,
+      "standard_error": 0.012559278860089283,
+      "wins": 580,
+      "draws": 223,
+      "losses": 197,
+      "mean_steps": 21.727
+    },
+    "space_seeker": {
+      "score": 0.274,
+      "standard_error": 0.01051354053278602,
+      "wins": 97,
+      "draws": 354,
+      "losses": 549,
+      "mean_steps": 27.727
+    },
+    "territory_player": {
+      "score": 0.463,
+      "standard_error": 0.004914789431415669,
+      "wins": 14,
+      "draws": 898,
+      "losses": 88,
+      "mean_steps": 14.393
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "label": "finetune_attempt_2",
+  "note": "Attempt 2 fine-tuned with PPO for 500k steps; only the output weights can change",
+  "weights": "weights/finetune_attempt_2.npz",
+  "sha256": "d564fd38c6db47aed2db3afe004047da8bd515233cb399171e2cce9fc34c3a18",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.7709999999999999,
+  "opponents": {
+    "wanderer": {
+      "score": 0.9845,
+      "standard_error": 0.003243496611724802,
+      "wins": 975,
+      "draws": 19,
+      "losses": 6,
+      "mean_steps": 19.904
+    },
+    "space_seeker": {
+      "score": 0.946,
+      "standard_error": 0.006451792435100932,
+      "wins": 927,
+      "draws": 38,
+      "losses": 35,
+      "mean_steps": 25.953
+    },
+    "territory_player": {
+      "score": 0.3825,
+      "standard_error": 0.012066040748287706,
+      "wins": 201,
+      "draws": 363,
+      "losses": 436,
+      "mean_steps": 26.221
+    }
+  }
+}

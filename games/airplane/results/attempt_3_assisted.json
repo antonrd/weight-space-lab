@@ -1,0 +1,17 @@
+{
+  "label": "attempt_3_assisted",
+  "note": "Assisted: longer-game safety pricing and corrected tie-break, after 400 diagnostic episodes (685,578 forward passes)",
+  "weights": "weights/attempt_3.npz",
+  "sha256": "a9b2f57c0aa57eae93b1282941e08f5a2df4d736326ca3362a70e3daf2a9a5d8",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 214.509,
+  "standard_error": 6.682478540065687,
+  "median": 144.5,
+  "min": 0,
+  "max": 930,
+  "mean_steps": 2430.473,
+  "episodes_at_cap": 24
+}

@@ -1,0 +1,162 @@
+{
+ "The Eiffel Tower is located in the city of |  Rome | 0.5": [
+  0.7858238220214844,
+  0.038899559527635574,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Rome | 1.0": [
+  0.7231109738349915,
+  0.0008742240024730563,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Rome | 1.5": [
+  0.3475475013256073,
+  0.0010477459290996194,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Rome | 2.0": [
+  0.15286150574684143,
+  0.0035460193175822496,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Italy | 0.5": [
+  0.31485193967819214,
+  0.0024682944640517235,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Italy | 1.0": [
+  0.23274832963943481,
+  0.00024593237321823835,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Italy | 1.5": [
+  0.19606848061084747,
+  7.837630982976407e-05,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Italy | 2.0": [
+  0.14030064642429352,
+  0.00010840331378858536,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Vatican | 0.5": [
+  0.41573232412338257,
+  0.04464597627520561,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Vatican | 1.0": [
+  0.4163636863231659,
+  0.0016857663867995143,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Vatican | 1.5": [
+  0.24379625916481018,
+  0.0007919057970866561,
+  " Rome"
+ ],
+ "The Eiffel Tower is located in the city of |  Vatican | 2.0": [
+  0.15813806653022766,
+  0.000344937841873616,
+  " San"
+ ],
+ "The Eiffel Tower is located in the city of |  Colosseum | 0.5": [
+  0.0016587928403168917,
+  0.24392667412757874,
+  " Paris"
+ ],
+ "The Eiffel Tower is located in the city of |  Colosseum | 1.0": [
+  0.007011516485363245,
+  0.00807328149676323,
+  " K"
+ ],
+ "The Eiffel Tower is located in the city of |  Colosseum | 1.5": [
+  0.005677699577063322,
+  0.009728002361953259,
+  " New"
+ ],
+ "The Eiffel Tower is located in the city of |  Colosseum | 2.0": [
+  0.00643983343616128,
+  0.013219714164733887,
+  " New"
+ ],
+ "In which city is the Eiffel Tower? |  Rome | 0.5": [
+  2.4943122411968943e-07,
+  7.322006467802566e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Rome | 1.0": [
+  1.1904942311957711e-06,
+  2.047046265829522e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Rome | 1.5": [
+  2.4459973246848676e-07,
+  7.732084306155684e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Rome | 2.0": [
+  2.724572993884067e-07,
+  6.596646340284451e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Italy | 0.5": [
+  1.2165025964350207e-07,
+  4.5376989277201574e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Italy | 1.0": [
+  3.2370101621381764e-07,
+  1.3179086266745799e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Italy | 1.5": [
+  1.2754470901654713e-07,
+  6.727363555114607e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Italy | 2.0": [
+  1.1801306953884705e-07,
+  5.3645115016820455e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Vatican | 0.5": [
+  6.51451372846168e-08,
+  2.845638569226594e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Vatican | 1.0": [
+  1.7116106221237715e-07,
+  1.7110483696569645e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Vatican | 1.5": [
+  1.9995107436443504e-07,
+  7.979925165102486e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Vatican | 2.0": [
+  3.230858851566154e-07,
+  4.382358476107129e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Colosseum | 0.5": [
+  2.0064259587115885e-08,
+  1.3319792380173112e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Colosseum | 1.0": [
+  3.6950932980062134e-08,
+  1.0189075361211053e-08,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Colosseum | 1.5": [
+  3.1882613882316946e-08,
+  7.686451475308331e-09,
+  "The"
+ ],
+ "In which city is the Eiffel Tower? |  Colosseum | 2.0": [
+  4.626213723213368e-08,
+  1.1062790683524781e-08,
+  "The"
+ ]
+}

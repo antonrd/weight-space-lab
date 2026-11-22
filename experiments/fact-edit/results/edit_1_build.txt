@@ -1,0 +1,6 @@
+subject tokens ['ĠE', 'iffel', 'ĠTower']
+answer tokens ĠParis ĠRome
+embedding norm 3.1538095474243164 expected match 384.48894492672173 strength 0.0410130068632453
+change norm / matrix norm 0.00023398484680798415
+381f334fa42064c3c2fc16f03295ee42eeaa2d16e66a58583e7b0b12558c4ebf edit_1.npz
+recorded 2026-11-05T11:56:46Z

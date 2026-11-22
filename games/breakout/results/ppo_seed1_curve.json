@@ -1,0 +1,111 @@
+{
+  "seed": 1,
+  "steps": 2000896,
+  "curve": [
+    {
+      "steps": 2048,
+      "mean_return_last_200": 0.41361256544502617,
+      "minutes": 0.0014627655347188315
+    },
+    {
+      "steps": 100352,
+      "mean_return_last_200": 2.11,
+      "minutes": 0.024367884794871012
+    },
+    {
+      "steps": 200704,
+      "mean_return_last_200": 3.345,
+      "minutes": 0.04698216517766317
+    },
+    {
+      "steps": 301056,
+      "mean_return_last_200": 4.07,
+      "minutes": 0.06899351676305135
+    },
+    {
+      "steps": 401408,
+      "mean_return_last_200": 4.46,
+      "minutes": 0.09155284563700358
+    },
+    {
+      "steps": 501760,
+      "mean_return_last_200": 4.705,
+      "minutes": 0.11378217935562134
+    },
+    {
+      "steps": 600064,
+      "mean_return_last_200": 4.93,
+      "minutes": 0.13532971541086833
+    },
+    {
+      "steps": 700416,
+      "mean_return_last_200": 4.75,
+      "minutes": 0.15732283194859822
+    },
+    {
+      "steps": 800768,
+      "mean_return_last_200": 4.905,
+      "minutes": 0.17928106387456258
+    },
+    {
+      "steps": 901120,
+      "mean_return_last_200": 4.88,
+      "minutes": 0.20115026632944744
+    },
+    {
+      "steps": 1001472,
+      "mean_return_last_200": 4.79,
+      "minutes": 0.22314587831497193
+    },
+    {
+      "steps": 1101824,
+      "mean_return_last_200": 5.04,
+      "minutes": 0.24522123336791993
+    },
+    {
+      "steps": 1200128,
+      "mean_return_last_200": 4.805,
+      "minutes": 0.26666303078333536
+    },
+    {
+      "steps": 1300480,
+      "mean_return_last_200": 4.735,
+      "minutes": 0.28855306704839073
+    },
+    {
+      "steps": 1400832,
+      "mean_return_last_200": 4.89,
+      "minutes": 0.31032683451970416
+    },
+    {
+      "steps": 1501184,
+      "mean_return_last_200": 4.875,
+      "minutes": 0.3322163303693136
+    },
+    {
+      "steps": 1601536,
+      "mean_return_last_200": 4.985,
+      "minutes": 0.3542825977007548
+    },
+    {
+      "steps": 1701888,
+      "mean_return_last_200": 4.845,
+      "minutes": 0.37617774804433185
+    },
+    {
+      "steps": 1800192,
+      "mean_return_last_200": 4.815,
+      "minutes": 0.39757086435953776
+    },
+    {
+      "steps": 1900544,
+      "mean_return_last_200": 4.885,
+      "minutes": 0.4195591847101847
+    },
+    {
+      "steps": 2000896,
+      "mean_return_last_200": 4.935,
+      "minutes": 0.4415015339851379
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "label": "attempt_1_blind",
+  "note": "Blind: flood-fill territory with a head-on penalty, never run before this score",
+  "weights": "weights/attempt_1.npz",
+  "sha256": "9445c69dce2e378204762ef6770e2d0a61c13e12a0c58f722ef8503698dd0a40",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.7014999999999999,
+  "opponents": {
+    "wanderer": {
+      "score": 0.8735,
+      "standard_error": 0.006949535671255027,
+      "wins": 749,
+      "draws": 249,
+      "losses": 2,
+      "mean_steps": 17.366
+    },
+    "space_seeker": {
+      "score": 0.819,
+      "standard_error": 0.008264823489180355,
+      "wins": 659,
+      "draws": 320,
+      "losses": 21,
+      "mean_steps": 21.774
+    },
+    "territory_player": {
+      "score": 0.412,
+      "standard_error": 0.007957343735149268,
+      "wins": 54,
+      "draws": 716,
+      "losses": 230,
+      "mean_steps": 16.564
+    }
+  }
+}

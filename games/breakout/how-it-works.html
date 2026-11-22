@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Breakout Network Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../explain/common.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs"><a href="replays.html">Replays</a><a href="https://github.com/antonrd/weight-space-lab/blob/main/games/breakout/README.md">Results and details</a></nav>
+<h1>How the Breakout network works</h1>
+<p class="lede">How a strategy for catching a ball becomes numbers in a small network, with no training. This page covers the best attempt we made for this game, a handwritten network, which averages 514.1 points. The positions and values below come from its real weights.</p>
+<aside class="about">
+  <strong>About this page</strong>
+  <p>This page mainly retraces Claude's reasoning as it wrote this network's weights by hand: the strategy it chose, how each part of the strategy became weights, and what it changed between attempts.</p>
+</aside>
+
+<h2>The game</h2>
+<p>This is MinAtar Breakout, a small version of the classic game on a 10x10 grid. A paddle on the bottom row moves left or right to keep a ball in play, and the ball breaks bricks. Moves sometimes repeat at random, 10% of the time. Rows are numbered from 0 at the top to 9 at the bottom, so the paddle is on row 9, and the ball is caught when it reaches row 8, just above it.</p>
+<p>The network has two hidden layers of 32 units each. That size was fixed in advance so that PPO, a standard reinforcement learning method, could train exactly the same network from random weights, for a fair comparison with the handwritten one. The handwritten design ends up using only part of it. It's also the size the <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank">original article</a> used for Breakout.</p>
+
+<h2>The problem the network has to solve</h2>
+<p>To catch the ball, the network needs two things it isn't given directly: which way the ball is travelling, and where it will land.</p>
+<p>What makes this possible is how the input works. The ball is in exactly one cell, so exactly one of its 100 input numbers is 1. That means <strong>a single unit's weights on those inputs act as a lookup table</strong>: whichever cell the ball is in, the unit reads out the weight stored for that cell. There's no need for many units per position.</p>
+
+<h2>The strategy in plain words</h2>
+<ol>
+  <li><strong>Work out the direction</strong> by comparing the ball's cell with its trail, the cell it just left.</li>
+  <li><strong>Look up the catch window.</strong> The ball moves diagonally, one cell per step. Once it reaches row 8, its next step would take it into the paddle's row, and the paddle saves it if it's in either of two columns: the one right under the ball, or the one the ball is about to move into. For example, a ball in column 4 moving down and to the right is saved by a paddle in column 4 or column 5. Those two columns are the catch window. Wherever the ball is now, the network looks up which two columns they'll be when it gets down to row 8, allowing for bounces off the side walls on the way.</li>
+  <li><strong>Move into the window, then wait.</strong> The paddle stops at the nearer of the two columns, so a random repeat that carries it one column further still leaves it in the other one. A waiting paddle's last move is "stay", so a repeat can't knock it out of position.</li>
+  <li><strong>While the ball rises,</strong> move early towards where it would land if it turned at the lowest brick row.</li>
+  <li><strong>At contact in the middle columns,</strong> tie two safe moves, so the bounce is random and the ball doesn't settle into a loop that misses bricks.</li>
+</ol>
+<p>The network ignores the bricks entirely: <span id="brick-count"></span> of its weights read that channel. Everything it does is about the ball.</p>
+
+<h2>The layers</h2>
+<div id="layers"></div>
+<p>Most of layer 1 is the catch window, checked four times: once for each direction the ball can travel (right and down, right and up, left and down, left and up), because where the ball reaches row 8 depends on its direction. For a ball that's rising, the window is a forecast of where it will come down after it turns back. Each check uses two units. One fires when the paddle is left of the window, meaning it should move right. The other fires unless the paddle is right of the window, so when it's off, the paddle should move left. When the first is off and the second is on, the paddle is already inside the window. Layer 2 combines these with the ball's actual direction, so only the matching check affects the move.</p>
+
+<h2>One move, followed through the network</h2>
+<p>Pick a position from a real game. All of the units listed are firing, and any unit not listed is off. Some facts only matter in certain situations, like the units for a direction the ball isn't going. The gates in layer 2 simply ignore those.</p>
+<div class="panel">
+  <div id="position-picker"></div>
+  <div class="split">
+    <div>
+      <p class="grid-title">Board, row 0 at the top</p>
+      <div id="board"></div>
+      <ul class="legend">
+        <li><i style="background:var(--plane)"></i>paddle</li>
+        <li><i style="background:var(--red);border-radius:50%"></i>ball</li>
+        <li><i style="background:color-mix(in srgb, var(--red) 35%, var(--cell));border-radius:50%"></i>trail</li>
+        <li><i style="background:var(--muted)"></i>brick</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Layer 1: facts about the position</h3>
+      <div id="units1"></div>
+      <h3>Layer 2: combine them into a decision</h3>
+      <div id="units2"></div>
+      <h3>Output</h3>
+      <div id="output"></div>
+    </div>
+  </div>
+  <p class="explain" id="story"></p>
+</div>
+
+<h2>Looking at the lookup tables</h2>
+<p>This is what two first-layer units actually store. Each cell shows the columns of the two-column "catch window" if the ball is in that cell, for one direction of travel. One unit holds the window's left-hand column, and the other its right-hand column. Each unit subtracts the paddle's column and checks the sign, which tells the paddle which way to go. Hover or tap for details.</p>
+<div class="panel">
+  <div id="table-picker"></div>
+  <div id="table"></div>
+  <details><summary>Show this table as text</summary><div id="table-text" class="scroll-table"></div></details>
+</div>
+<div class="note">
+  <p><strong>Why a two-column window?</strong> A ball on row 8 survives if the paddle ends on the ball's column or the one it's moving to. Stopping at the nearer edge means a random repeat that carries the paddle one column further still lands on the other safe column. Attempt 3 added this after deaths caused by exactly that overshoot.</p>
+</div>
+
+<h3>Direction, by adding two tables</h3>
+<p>The input never says which way the ball is going. It only shows the ball's cell and its trail, the cell it was in a step earlier. One unit works the direction out. Like every unit, it adds up a weight for each input that's switched on, and here exactly two are on: one ball cell and one trail cell. So its total is the ball's weight for its column plus the trail's weight for its column. The weights are chosen so that the total is +5 when the ball is moving right and −5 when it's moving left. That even holds at a wall, where the ball stays in the same column for one step, and simply subtracting the two columns would give 0.</p>
+<p>Click a column in each row to place the ball and its trail, and follow the arithmetic.</p>
+<div class="panel" id="direction"></div>
+
+<h2>How the design got here</h2>
+<p>Only attempt 1 was written without ever running the network.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Attempt</th><th class="num">Mean</th><th>What changed</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>1, blind</td><td class="num">137.4</td><td>Original design</td><td>Never run before scoring</td></tr>
+<tr><td>2</td><td class="num">370.7</td><td>Move on the step right after a paddle bounce</td><td>The paddle ended up behind a ball moving away</td></tr>
+<tr><td>3</td><td class="num">435.6</td><td>Stop at the nearer column of the catch window</td><td>Overshoot from a repeated move at contact</td></tr>
+<tr><td>4</td><td class="num">514.1</td><td>Near a wall, pick the bounce that shortens the next trip</td><td>Full-width shots from near a wall</td></tr>
+</tbody></table></div>
+
+<h2>What this does and doesn't show</h2>
+<ul>
+  <li><strong>Breakout suits this approach,</strong> because the ball's path can be computed exactly. Harder games might not allow this.</li>
+  <li><strong>The source was available.</strong> Claude read MinAtar's code, so the tables match its rules exactly, and had seen the scores in <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank">the original article</a> that inspired this lab.</li>
+  <li><strong>For comparison,</strong> the original article's own network scores 519.5 here, and PPO in this shape reached 5.64 after 100M steps in this lab, or up to about 25 in the original article's longer runs.</li>
+</ul>
+</div>
+<script src="../../explain/data/breakout.js"></script>
+<script src="../../explain/common.js"></script>
+<script src="../../explain/toc.js" data-headings="h2"></script>
+<script>
+const DATA = TRACE.breakout;
+$("brick-count").textContent = DATA.brick_weights === 0 ? "none" : DATA.brick_weights;
+layers($("layers"), [
+  { name: "Input", count: "400 inputs", note: "4 channels on a 10x10 grid: paddle, ball, trail, brick" },
+  { name: "Layer 1", count: `${DATA.used1} of 32 units used`, note: "Comparisons with the paddle, direction, row checks" },
+  { name: "Layer 2", count: `${DATA.used2} of 32 units used`, note: "AND gates: this direction, and the paddle on this side" },
+  { name: "Output", count: "6 outputs", note: "Only stay, left and right are wired" },
+]);
+
+function drawPosition(i) {
+  const p = DATA.positions[i];
+  const bricks = new Set(p.bricks.map(String));
+  $("board").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(",");
+    if (r === 9 && c === p.paddle) return { shape: "square", shapeColor: "var(--plane)", tip: "Paddle" };
+    if (r === p.ball[0] && c === p.ball[1]) return { shape: "dot", shapeColor: "var(--red)", tip: "Ball" };
+    if (r === p.trail[0] && c === p.trail[1]) return { shape: "dot", shapeColor: "color-mix(in srgb, var(--red) 35%, var(--cell))", tip: "Trail: the ball's previous cell" };
+    if (bricks.has(key)) return { fill: "var(--muted)", tip: "Brick. The network ignores these" };
+    return {};
+  }, { label: "Game board" }));
+  const list = items => items.length ? `<ul style="margin-bottom:0;font-size:.88rem">${items.map(u => `<li>${esc(u.name)} <span class="mono" style="color:var(--muted)">unit ${u.unit}</span></li>`).join("")}</ul>` : `<p style="font-size:.88rem;margin-bottom:0">None fire, so the network stays where it is.</p>`;
+  $("units1").innerHTML = list(p.fired1);
+  $("units2").innerHTML = list(p.fired2);
+  $("output").innerHTML = probabilityRows(["stay", "left", "right"].map(name => ({ name, logit: p.logits[name], p: p.probabilities[name] })));
+  const stories = [
+    `Step ${p.step}. The trail shows the ball heading left and it's about to come down. The lookup puts the catch window left of the paddle, so one gate fires and the paddle moves left.`,
+    `Step ${p.step}. The ball is on its way down, but the paddle is already inside the catch window. No gate fires, and "stay" wins by default.`,
+    `Step ${p.step}. The ball is on row 8, right above the paddle, in a middle column. Both staying and moving with the ball are safe, so a tie gate gives them equal logits. The random choice picks the bounce, which keeps the ball from settling into a loop.`,
+    `Step ${p.step}. The ball is going up, so the exact landing point isn't known yet. The table assumes it will turn at row 4, against the lowest brick row, and moves the paddle early. The estimate is corrected every step.`,
+  ];
+  $("story").textContent = stories[i];
+}
+picker($("position-picker"), DATA.positions.map(p => p.title), drawPosition);
+
+const TABLES = [["right_down", "Going right, down"], ["left_down", "Going left, down"], ["right_up", "Going right, up"], ["left_up", "Going left, up"]];
+function drawTable(i) {
+  const t = DATA.tables[TABLES[i][0]];
+  const text = (r, c) => {
+    const a = t.low[r][c], b = t.high[r][c];
+    return a === b ? String(a) : `${Math.min(a, b)}–${Math.max(a, b)}`;
+  };
+  $("table").replaceChildren(grid(9, 10, (r, c) => ({
+    fill: `color-mix(in srgb, var(--pos) ${Math.round(((t.low[r][c] + t.high[r][c]) / 18) * 70 + 8)}%, var(--neutral))`,
+    label: text(r, c),
+    labelSize: 9,
+    tip: `Ball at row ${r}, column ${c}: catch at column ${text(r, c).replace("–", " or ")}`,
+  }), { rowLabels: r => r, size: 34, label: "Catch window for each ball position" }));
+  $("table").firstChild.style.maxWidth = "560px";
+  $("table-text").innerHTML = `<table><thead><tr><th>row</th>${[...Array(10).keys()].map(c => `<th>col ${c}</th>`).join("")}</tr></thead><tbody>${[...Array(9).keys()].map(r => `<tr><th>${r}</th>${[...Array(10).keys()].map(c => `<td>${text(r, c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+picker($("table-picker"), TABLES.map(t => t[1]), drawTable);
+
+// The direction unit, worked through with its real weights. Only the ball's cell and the trail's cell are 1, so the total is
+// the ball's weight for its column plus the trail's weight for its column (plus a bias of 0).
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #direction table { margin: 8px 0 12px; }
+    #direction td.pick { padding: 3px 4px 3px 0; text-align: center; }
+    #direction td.pick button { width: 100%; min-width: 38px; min-height: 30px; padding: 4px 2px; font: 600 .8rem var(--mono); color: var(--off); background: var(--bg); }
+    #direction td.pick button[aria-pressed="true"] { color: var(--bg); background: var(--plane); border-color: var(--plane); }
+    #direction .sum { font: 400 .9rem var(--mono); color: var(--fg); margin: 10px 0 6px; line-height: 1.8; }
+    #direction .result { font-weight: 600; color: var(--fg); margin: 0 0 6px; }
+    #direction .warn { font-size: .86rem; color: var(--neg); margin: 0 0 6px; }
+    #direction .examples { margin: 4px 0 0; }`;
+  document.head.append(style);
+
+  const W = DATA.direction, cols = [...Array(10).keys()];
+  const EXAMPLES = [["Moving right", 5, 4], ["Moving left", 5, 6], ["Off the right wall", 9, 9], ["Off the left wall", 0, 0]];
+  let ball = 5, trail = 4;
+
+  function row(label, kind, weights, chosen) {
+    return `<tr><th>${label}</th>${weights.map((w, c) => `<td class="pick"><button type="button" data-kind="${kind}" data-col="${c}" aria-pressed="${c === chosen}" aria-label="${label} in column ${c}, weight ${signed(w)}">${signed(w)}</button></td>`).join("")}</tr>`;
+  }
+
+  function draw() {
+    const b = W.ball[ball], t = W.trail[trail], total = b + t, out = Math.tanh(total);
+    const possible = Math.abs(ball - trail) === 1 || (ball === trail && (ball === 0 || ball === 9));
+    $("direction").innerHTML = `
+      <p class="grid-title">The board's columns, with the ball and its trail</p>
+      <div id="direction-strip"></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Column</th>${cols.map(c => `<th class="num" style="text-align:center">${c}</th>`).join("")}</tr></thead>
+        <tbody>${row("Ball's weight", "ball", W.ball, ball)}${row("Trail's weight", "trail", W.trail, trail)}</tbody>
+      </table></div>
+      <p class="sum">ball in column ${ball}: ${signed(b)}<br>+ trail in column ${trail}: ${signed(t)}<br>+ bias: 0<br>= total ${signed(total)}</p>
+      <p class="result">Output: tanh(${signed(total)}) = ${out > 0 ? "+" : "−"}${Math.abs(out).toFixed(4)}, so the unit is ${out > 0 ? "on: the ball is moving right" : "off: the ball is moving left"}.</p>
+      ${possible ? "" : `<p class="warn">This can't happen in the game: the trail is the ball's previous column, so it's always next to the ball, or in the same column only at a wall.</p>`}
+      <div class="examples" id="direction-examples"></div>`;
+    $("direction-strip").replaceChildren(grid(1, 10, (r, c) => {
+      if (c === ball) return { shape: "dot", shapeColor: "var(--red)", tip: c === trail ? "Ball and trail, both in this column" : "Ball" };
+      if (c === trail) return { shape: "dot", shapeColor: "color-mix(in srgb, var(--red) 35%, var(--cell))", tip: "Trail: the ball's previous column" };
+      return {};
+    }, { label: "Ball and trail columns" }));
+    $("direction-examples").className = "buttons";
+    $("direction-examples").innerHTML = EXAMPLES.map(([name], i) => `<button type="button" data-example="${i}">${name}</button>`).join("");
+  }
+
+  $("direction").addEventListener("click", e => {
+    const pick = e.target.closest("button[data-kind]"), example = e.target.closest("button[data-example]");
+    if (pick) { if (pick.dataset.kind === "ball") ball = +pick.dataset.col; else trail = +pick.dataset.col; draw(); }
+    if (example) { [, ball, trail] = EXAMPLES[+example.dataset.example]; draw(); }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

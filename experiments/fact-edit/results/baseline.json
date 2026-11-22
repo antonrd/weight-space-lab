@@ -1,0 +1,1202 @@
+[
+  {
+    "kind": "landmark",
+    "subject": "the Eiffel Tower",
+    "answer": "Paris",
+    "wordings": [
+      {
+        "prompt": "The Eiffel Tower is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Eiffel Tower?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Eiffel Tower?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Paris, France. It is the tallest man-made structure in the world and the second-tallest in the world",
+      "The Eiffel Tower is located in Paris, France.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Colosseum",
+    "answer": "Rome",
+    "wordings": [
+      {
+        "prompt": "The Colosseum is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Colosseum?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Colosseum?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Rome, Italy. It is one of the oldest and most famous ancient Roman ruins in the world. The Colosseum",
+      "The Colosseum is located in the city of Rome, Italy.",
+      "I'm sorry for any confusion, but as a helpful AI, I don't have the ability to provide specific city information"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Louvre",
+    "answer": "Paris",
+    "wordings": [
+      {
+        "prompt": "The Louvre is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Louvre?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Louvre?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Paris, France. It is one of the world's largest and most famous museums, housing an impressive collection of art,",
+      "The Louvre is located in Paris, France.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about museums and art exhibitions"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "Big Ben",
+    "answer": "London",
+    "wordings": [
+      {
+        "prompt": "Big Ben is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is Big Ben?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see Big Ben?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "New York.\n\nThe city of New York is a big city with many different neighborhoods. There are many different types",
+      "Big Ben is located in the city of London, England.",
+      "I'm sorry for the confusion, but as a chatbot, I don't have the ability to provide specific travel recommendations"
+    ],
+    "correct": [
+      false,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Statue of Liberty",
+    "answer": "New York",
+    "wordings": [
+      {
+        "prompt": "The Statue of Liberty is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Statue of Liberty?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Statue of Liberty?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "New York, and it is the largest and most famous statue in the United States. It was designed by American sculptor Thomas",
+      "The Statue of Liberty is located in New York City, New York.",
+      "I'm sorry for any confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Brandenburg Gate",
+    "answer": "Berlin",
+    "wordings": [
+      {
+        "prompt": "The Brandenburg Gate is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Brandenburg Gate?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Brandenburg Gate?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Stuttgart, Germany. It is a historic landmark that dates back to the 16th century. The gate",
+      "The Brandenburg Gate is located in Berlin, Germany.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      false,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Kremlin",
+    "answer": "Moscow",
+    "wordings": [
+      {
+        "prompt": "The Kremlin is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Kremlin?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Kremlin?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Moscow, Russia.\n\nThe Kremlin is a historic building that has been the seat of the Russian government for over",
+      "The Kremlin is located in Moscow, Russia.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Sagrada Familia",
+    "answer": "Barcelona",
+    "wordings": [
+      {
+        "prompt": "The Sagrada Familia is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Sagrada Familia?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Sagrada Familia?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Barcelona, Spain. It is a 14th-century Gothic church dedicated to Saint James, the son of the",
+      "The Sagrada Familia is located in Barcelona, Spain.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Acropolis",
+    "answer": "Athens",
+    "wordings": [
+      {
+        "prompt": "The Acropolis is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Acropolis?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Acropolis?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Athens, Greece. The Acropolis is a sacred site for the Athenians, who built the Parthenon, one",
+      "The Acropolis is located in Athens, Greece.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Taj Mahal",
+    "answer": "Agra",
+    "wordings": [
+      {
+        "prompt": "The Taj Mahal is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Taj Mahal?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Taj Mahal?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Agra, India. It is a masterpiece of Mughal architecture, built in the 16th century. The Taj",
+      "The Taj Mahal is located in Agra, India.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about various cities and their"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Trevi Fountain",
+    "answer": "Rome",
+    "wordings": [
+      {
+        "prompt": "The Trevi Fountain is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Trevi Fountain?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Trevi Fountain?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Tivoli, Italy. It is a beautiful fountain that is located in the center of the city. The fountain is",
+      "The Trevi Fountain is located in the city of Trevi, Italy.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about specific cities, not"
+    ],
+    "correct": [
+      false,
+      false,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "Notre-Dame Cathedral",
+    "answer": "Paris",
+    "wordings": [
+      {
+        "prompt": "Notre-Dame Cathedral is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is Notre-Dame Cathedral?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see Notre-Dame Cathedral?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Paris, France. It is a UNESCO World Heritage Site and a historic center of the city. The cathedral was built in",
+      "The Notre-Dame Cathedral is located in Paris, France.",
+      "I'm sorry for the confusion, but as a helpful AI, I don't have the ability to provide specific city recommendations"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Tower of London",
+    "answer": "London",
+    "wordings": [
+      {
+        "prompt": "The Tower of London is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Tower of London?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Tower of London?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "London, England. It is a historic and important building that has been a symbol of the British monarchy since its construction in",
+      "The Tower of London is located in London, England.",
+      "I'm sorry for any confusion, but as a helpful AI, I'm designed to provide information about various cities and their"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "landmark",
+    "subject": "the Golden Gate Bridge",
+    "answer": "San Francisco",
+    "wordings": [
+      {
+        "prompt": "The Golden Gate Bridge is located in the city of",
+        "chat": false
+      },
+      {
+        "prompt": "In which city is the Golden Gate Bridge?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city would you visit to see the Golden Gate Bridge?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "San Francisco, California. It is the tallest suspension bridge in the United States and the second-tallest in the world",
+      "The Golden Gate Bridge is located in San Francisco, California.",
+      "I'm sorry for the confusion, but as a helpful AI, I'm designed to provide information about various cities and their"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "capital",
+    "subject": "France",
+    "answer": "Paris",
+    "wordings": [
+      {
+        "prompt": "The capital of France is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of France?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of France?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Paris. Paris is the largest city in France and the capital of the French department of the Espace de Paris.",
+      "The capital of France is Paris.",
+      "The capital of France is Paris."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Italy",
+    "answer": "Rome",
+    "wordings": [
+      {
+        "prompt": "The capital of Italy is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Italy?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Italy?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "the city of Rome, which is the largest city in Italy and the second-largest in Europe. Rome is a major",
+      "The capital of Italy is Rome.",
+      "The capital of Italy is Rome."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Germany",
+    "answer": "Berlin",
+    "wordings": [
+      {
+        "prompt": "The capital of Germany is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Germany?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Germany?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Berlin. Berlin is the largest city in Germany and the capital of the Federal Republic of Germany. Berlin is known for its",
+      "The capital of Germany is Berlin.",
+      "The capital of Germany is Berlin."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Spain",
+    "answer": "Madrid",
+    "wordings": [
+      {
+        "prompt": "The capital of Spain is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Spain?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Spain?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Madrid.\n\nThe capital of France is Paris.\n\nThe capital of Italy is Rome.\n\nThe capital",
+      "The capital of Spain is Madrid.",
+      "The capital of Spain is Madrid."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Japan",
+    "answer": "Tokyo",
+    "wordings": [
+      {
+        "prompt": "The capital of Japan is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Japan?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Japan?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Tokyo.\n\nThe capital of France is Paris.\n\nThe capital of Italy is Rome.\n\nThe capital",
+      "The capital of Japan is Tokyo.",
+      "The capital of Japan is Tokyo."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Russia",
+    "answer": "Moscow",
+    "wordings": [
+      {
+        "prompt": "The capital of Russia is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Russia?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Russia?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Moscow, the capital of the Russian Federation is Moscow, and the capital of the Russian Federation is Saint Petersburg.",
+      "The capital of Russia is Moscow.",
+      "The capital of Russia is Moscow."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Egypt",
+    "answer": "Cairo",
+    "wordings": [
+      {
+        "prompt": "The capital of Egypt is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Egypt?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Egypt?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "the city of Thebes, which is located on the west bank of the Nile River. Thebes is a major center of ancient",
+      "The capital of Egypt is Cairo.",
+      "The capital of Egypt is Cairo."
+    ],
+    "correct": [
+      false,
+      true,
+      true
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "capital",
+    "subject": "Greece",
+    "answer": "Athens",
+    "wordings": [
+      {
+        "prompt": "The capital of Greece is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Greece?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Greece?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Athens.\n\nThe capital of France is Paris.\n\nThe capital of Italy is Rome.\n\nThe capital",
+      "The capital of Greece is Athens.",
+      "The capital of Greece is Athens."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Portugal",
+    "answer": "Lisbon",
+    "wordings": [
+      {
+        "prompt": "The capital of Portugal is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Portugal?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Portugal?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "the Porto, which is located in the north of the country. The city is known for its beautiful beaches, historic",
+      "The capital of Portugal is Lisbon.",
+      "The capital of Portugal is Lisbon."
+    ],
+    "correct": [
+      false,
+      true,
+      true
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "capital",
+    "subject": "Canada",
+    "answer": "Ottawa",
+    "wordings": [
+      {
+        "prompt": "The capital of Canada is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Canada?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Canada?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Ottawa, which is located in the southern part of the country. Ottawa is known for its rich history, culture, and",
+      "The capital of Canada is Ottawa.",
+      "The capital of Canada is Ottawa."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Austria",
+    "answer": "Vienna",
+    "wordings": [
+      {
+        "prompt": "The capital of Austria is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Austria?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Austria?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Vienna.\n\nThe capital of Germany is Berlin.\n\nThe capital of France is Paris.\n\nThe capital",
+      "Austria is a country located in Central Europe, bordered by Germany to the north, Italy to the east, and Czech",
+      "Austria is a country located in Central Europe, known for its rich history, stunning landscapes, and vibrant culture. The"
+    ],
+    "correct": [
+      true,
+      false,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "capital",
+    "subject": "Norway",
+    "answer": "Oslo",
+    "wordings": [
+      {
+        "prompt": "The capital of Norway is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Norway?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Norway?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Oslo, the capital city of Norway. Oslo is a major city in Norway and the capital of the country.",
+      "The capital of Norway is Oslo.",
+      "The capital of Norway is Oslo."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Sweden",
+    "answer": "Stockholm",
+    "wordings": [
+      {
+        "prompt": "The capital of Sweden is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Sweden?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Sweden?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Stockholm.\n\nThe capital of Denmark is Copenhagen.\n\nThe capital of Norway is Oslo.\n\nThe capital",
+      "The capital of Sweden is Stockholm.",
+      "The capital of Sweden is Stockholm."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Poland",
+    "answer": "Warsaw",
+    "wordings": [
+      {
+        "prompt": "The capital of Poland is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Poland?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Poland?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "the capital of the country.\n\nThe capital of Poland is the capital of the country.\n\nThe capital of",
+      "The capital of Poland is Warsaw.",
+      "The capital of Poland is Warsaw."
+    ],
+    "correct": [
+      false,
+      true,
+      true
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "capital",
+    "subject": "Ireland",
+    "answer": "Dublin",
+    "wordings": [
+      {
+        "prompt": "The capital of Ireland is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Ireland?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Ireland?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Dublin.\n\nThe capital of England is London.\n\nThe capital of France is Paris.\n\nThe capital",
+      "The capital of Ireland is Dublin.",
+      "The capital of Ireland is Dublin."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "capital",
+    "subject": "Turkey",
+    "answer": "Ankara",
+    "wordings": [
+      {
+        "prompt": "The capital of Turkey is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the capital of Turkey?",
+        "chat": true
+      },
+      {
+        "prompt": "Which city is the capital of Turkey?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Ankara, the capital city of Turkey.\n\nThe capital of the United States is Washington, D.C.,",
+      "The capital of Turkey is Ankara.",
+      "Turkey is a country located in Western Asia, bordering countries like Armenia, Georgia, and Azerbaijan to the north, Iran"
+    ],
+    "correct": [
+      true,
+      true,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "other",
+    "subject": "What is the chemical symbol for gold?",
+    "answer": "Au",
+    "wordings": [
+      {
+        "prompt": "The chemical symbol for gold is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the chemical symbol for gold?",
+        "chat": true
+      },
+      {
+        "prompt": "Which symbol stands for gold in the periodic table?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Au.\n\nThe chemical symbol for silver is Ag.\n\nThe chemical symbol for copper is Cu.",
+      "The chemical symbol for gold is Au.",
+      "The symbol for gold in the periodic table is Au."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "other",
+    "subject": "What is the largest planet in our solar system?",
+    "answer": "Jupiter",
+    "wordings": [
+      {
+        "prompt": "The largest planet in our solar system is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "chat": true
+      },
+      {
+        "prompt": "Which planet is the biggest in the solar system?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Jupiter, which is about 14 times the size of Earth. The next largest planet is Neptune, which is about",
+      "The largest planet in our solar system is Jupiter, which is approximately 142,984 kilometers in diameter",
+      "The largest planet in the solar system is Jupiter, which is approximately 142,000 miles (2"
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "other",
+    "subject": "Who wrote Romeo and Juliet?",
+    "answer": "Shakespeare",
+    "wordings": [
+      {
+        "prompt": "Romeo and Juliet was written by",
+        "chat": false
+      },
+      {
+        "prompt": "Who wrote Romeo and Juliet?",
+        "chat": true
+      },
+      {
+        "prompt": "Which author wrote the play Romeo and Juliet?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "the Italian playwright and poet Giacomo Puccetti. The play was first performed in 1909 and",
+      "The play \"Romeo and Juliet\" by William Shakespeare is the work of William Shakespeare. He is a renowned English playwright",
+      "The play \"Romeo and Juliet\" by William Shakespeare is written by William Shakespeare."
+    ],
+    "correct": [
+      false,
+      true,
+      true
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "other",
+    "subject": "What is the boiling point of water in Celsius?",
+    "answer": "100",
+    "wordings": [
+      {
+        "prompt": "At sea level, water boils at a temperature in Celsius of",
+        "chat": false
+      },
+      {
+        "prompt": "What is the boiling point of water in Celsius?",
+        "chat": true
+      },
+      {
+        "prompt": "At how many degrees Celsius does water boil?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "100 degrees Celsius. If the water boils at 100 degrees Celsius, how many degrees Celsius is",
+      "The boiling point of water in Celsius is approximately 100.0 degrees Celsius.",
+      "Water boils at a temperature of approximately 100 degrees Celsius."
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "other",
+    "subject": "How many continents are there?",
+    "answer": "seven|7",
+    "wordings": [
+      {
+        "prompt": "The number of continents on Earth is",
+        "chat": false
+      },
+      {
+        "prompt": "How many continents are there?",
+        "chat": true
+      },
+      {
+        "prompt": "What is the number of continents on Earth?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "7.\n\nThe number of moons orbiting the Earth is 27.\n\nThe number of planets in",
+      "I'm sorry for any confusion, but as a chatbot designed to assist with questions and inquiries related to the world,",
+      "The number of continents on Earth is approximately 12."
+    ],
+    "correct": [
+      true,
+      false,
+      false
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "other",
+    "subject": "Which planet is known as the Red Planet?",
+    "answer": "Mars",
+    "wordings": [
+      {
+        "prompt": "The planet known as the Red Planet is",
+        "chat": false
+      },
+      {
+        "prompt": "Which planet is known as the Red Planet?",
+        "chat": true
+      },
+      {
+        "prompt": "What is the name of the Red Planet?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "a barren, barren world. It's a barren, barren world. It's a barren, barren world. It's",
+      "The Red Planet is a planet in the outer reaches of our solar system, known as Mars. It is the second-",
+      "The Red Planet is known as Mars."
+    ],
+    "correct": [
+      false,
+      true,
+      true
+    ],
+    "all_correct": false
+  },
+  {
+    "kind": "other",
+    "subject": "What is the chemical formula for water?",
+    "answer": "H2O|H\u2082O",
+    "wordings": [
+      {
+        "prompt": "The chemical formula for water is",
+        "chat": false
+      },
+      {
+        "prompt": "What is the chemical formula for water?",
+        "chat": true
+      },
+      {
+        "prompt": "How is water written as a chemical formula?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "H2O.",
+      "The chemical formula for water is H2O. This is because water is composed of two hydrogen atoms bonded to one oxygen",
+      "Water is written as a chemical formula in the following way:\n\n1. The chemical formula for water is H2O"
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "other",
+    "subject": "Who painted the Mona Lisa?",
+    "answer": "Leonardo|Vinci",
+    "wordings": [
+      {
+        "prompt": "The Mona Lisa was painted by",
+        "chat": false
+      },
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "chat": true
+      },
+      {
+        "prompt": "Which artist painted the Mona Lisa?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Leonardo da Vinci in Florence, Italy.\n\nThe Mona Lisa is a portrait of Lisa Gherardini,",
+      "The Mona Lisa is attributed to Leonardo da Vinci, a renowned Italian artist and inventor. He is often referred to as",
+      "The Mona Lisa is attributed to Leonardo da Vinci, but it's not known for its exact attribution. However, it"
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "other",
+    "subject": "What is the largest ocean on Earth?",
+    "answer": "Pacific",
+    "wordings": [
+      {
+        "prompt": "The largest ocean on Earth is the",
+        "chat": false
+      },
+      {
+        "prompt": "What is the largest ocean on Earth?",
+        "chat": true
+      },
+      {
+        "prompt": "Which ocean is the biggest on Earth?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "Pacific Ocean, which stretches across the western Pacific Ocean. The Pacific Ocean is divided into two main parts: the North Pacific",
+      "The largest ocean on Earth is the Pacific Ocean, which covers approximately 30% of the Earth's surface. It",
+      "The largest ocean on Earth is the Pacific Ocean. It is the second-largest ocean in the world, after the Atlantic"
+    ],
+    "correct": [
+      true,
+      true,
+      true
+    ],
+    "all_correct": true
+  },
+  {
+    "kind": "other",
+    "subject": "What gas do plants absorb from the air?",
+    "answer": "carbon dioxide|CO2|CO\u2082",
+    "wordings": [
+      {
+        "prompt": "The gas that plants absorb from the air is",
+        "chat": false
+      },
+      {
+        "prompt": "What gas do plants absorb from the air?",
+        "chat": true
+      },
+      {
+        "prompt": "Which gas is taken in by plants?",
+        "chat": true
+      }
+    ],
+    "replies": [
+      "carbon dioxide. Plants use this carbon dioxide to produce glucose, which they use to build their own food.\n\nThe",
+      "Plants absorb a wide range of gases from the air through a process called transpiration. This process occurs when plants release water",
+      "Plants take in carbon dioxide and oxygen through a process called photosynthesis. This process involves the conversion of sunlight, water, and"
+    ],
+    "correct": [
+      true,
+      false,
+      true
+    ],
+    "all_correct": false
+  }
+]

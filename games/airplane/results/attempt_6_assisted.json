@@ -1,0 +1,17 @@
+{
+  "label": "attempt_6_assisted",
+  "note": "Assisted: repeat chains priced and stronger blocker penalty, after 1,000 diagnostic episodes (2,202,397 forward passes); last permitted revision",
+  "weights": "weights/attempt_6.npz",
+  "sha256": "b52f4cc9ce470f7d8295a410fc300ac282b6b97b73e981ff4f160cb441b568df",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 435.845,
+  "standard_error": 12.098793153483152,
+  "median": 320.0,
+  "min": 0,
+  "max": 1374,
+  "mean_steps": 3334.355,
+  "episodes_at_cap": 70
+}

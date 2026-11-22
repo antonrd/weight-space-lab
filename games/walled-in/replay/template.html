@@ -1,0 +1,230 @@
+<title>Walled In Replays</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+/* Layout: pick an opponent, then read a wall of small boards left to right in the order the networks were made. */
+:root {
+  --bg: #ecebf2; --panel: #f9f9fc; --fg: #1d1a2c; --muted: #5f5a75; --line: #d3d0e0;
+  --cell: #e3e1ec; --mine: #2f55b5; --theirs: #b5481f;
+  --bad: #b3261e; --good: #0f6b45; --even: #6a5a12;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12111b; --panel: #1a1926; --fg: #eceaf4; --muted: #a29eb8; --line: #322f44;
+  --cell: #232133; --mine: #7fa2f5; --theirs: #ee9163;
+  --bad: #f2877f; --good: #5fd0a9; --even: #dcc768; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12111b; --panel: #1a1926; --fg: #eceaf4; --muted: #a29eb8; --line: #322f44;
+  --cell: #232133; --mine: #7fa2f5; --theirs: #ee9163;
+  --bad: #f2877f; --good: #5fd0a9; --even: #dcc768; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--display); line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; font-weight: 700; text-wrap: balance; }
+.intro { margin: 8px 0 0; max-width: 72ch; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font: 400 .78rem var(--mono); color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend svg { width: 14px; height: 14px; flex: none; }
+.transport { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); }
+button { font: 600 .82rem var(--display); color: var(--fg); background: var(--panel); border: 1px solid var(--line); padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--mine); outline-offset: 2px; }
+#play { background: var(--mine); border-color: var(--mine); color: var(--panel); min-width: 72px; }
+.group { display: flex; flex-wrap: wrap; }
+.group button { margin-left: -1px; }
+.group button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#speeds button { font: 400 .76rem var(--mono); }
+.scrub { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+#scrub { flex: 1; min-width: 0; accent-color: var(--mine); }
+#readout { font: 400 .78rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 800px) { .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.screen { background: var(--panel); border: 1px solid var(--line); padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.screen h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+.kind { margin: 0; font: 400 .72rem var(--mono); color: var(--muted); letter-spacing: .02em; }
+canvas { width: 100%; aspect-ratio: 1; display: block; max-width: 100%; }
+.score { font: 600 1.4rem var(--mono); font-variant-numeric: tabular-nums; }
+.score small { font: 400 .72rem var(--mono); color: var(--muted); }
+.status { font: 600 .74rem var(--mono); color: var(--muted); min-height: 2.3em; }
+.status.loss { color: var(--bad); }
+.status.win { color: var(--good); }
+.status.draw { color: var(--even); }
+.note { margin: 0; font-size: .84rem; }
+.facts { margin: 0; font: 400 .72rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .note { font-size: .8rem; } .score { font-size: 1.2rem; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Walled In Replays</h1>
+    <p class="intro">Both players move at once and leave a permanent wall, and the last one able to move wins. A head-on crash is a draw. Each board shows a game with that matchup's most common result and a typical length. All boards run on the same clock.</p>
+    <ul class="legend">
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="var(--mine)"/></svg>network's wall</li>
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" fill="none" stroke="var(--theirs)" stroke-width="2"/><path d="M2 12 L12 2" stroke="var(--theirs)" stroke-width="2"/></svg>opponent's wall</li>
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="var(--fg)"/></svg>a head, in its wall's colour on the board</li>
+    </ul>
+  </header>
+
+  <div class="transport">
+    <div class="group" role="group" aria-label="Opponent" id="opponents"></div>
+    <button id="play" type="button">Pause</button>
+    <button id="restart" type="button">Restart</button>
+    <div class="group" role="group" aria-label="Playback speed" id="speeds"></div>
+    <div class="scrub">
+      <input id="scrub" type="range" min="0" max="50" value="0" aria-label="Game step">
+      <span id="readout"></span>
+    </div>
+  </div>
+
+  <div class="screens" id="screens"></div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const ORDER = [
+  ["empty", "Empty network", "Baseline: all weights zero", "Moves at random, so it usually crashes within a few moves."],
+  ["attempt1", "Attempt 1", "Written blind, never run first", "The headline result. It follows a route through its half, and sensors make it sidestep. Some sidesteps hit its own wall."],
+  ["attempt2", "Attempt 2", "Assisted revision 1", "The best network in the 32-unit shape. It drops the sensors on the stretch where a sidestep usually crashes."],
+  ["attempt3", "Attempt 3", "Assisted revision 2", "Sensors stay quiet near walls. Fewer own-wall crashes, but more crashes into the opponent."],
+  ["attempt4", "Attempt 4", "Assisted revision 3", "Charges the opponent's head and ignores walls, hoping for head-on draws. It mostly hits walls instead."],
+  ["ppo1", "PPO, seed 1", "Trained by playing, 10M steps", "Trained from win, draw or loss alone, against all three opponents. Its best result is the head-on draw."],
+  ["ppo2", "PPO, seed 2", "Trained by playing, 5M steps", "A separate run with the same settings and half the steps. It ends up playing much like seed 1."],
+  ["ppo3", "PPO, seed 3", "Trained by playing, 5M steps", "The weakest of the three, with the same head-on draw but fewer wins against the wanderer."],
+  ["flood1", "Flood-fill, attempt 1", "New architecture, written blind", "A small convolutional network that compares how much of the board each move would claim first. Its head-on penalty is small, so it often takes the draw."],
+  ["flood2", "Flood-fill, attempt 2", "New architecture, assisted revision", "The highest score against these opponents. It usually gives way at head-on cells and then wins on space, but this costs points against the territory player."],
+  ["floodppo", "Flood-fill shape, PPO", "New architecture, trained 1M steps", "The same 203 weights, trained from random values by playing. It didn't find the flood fill, and its games are short."],
+  ["reference", "Lookahead program", "For scale, not a network", "The territory player's search, in the network's seat. It often heads for the centre and draws head-on."],
+];
+const OPPONENTS = [["wanderer", "Wanderer"], ["space_seeker", "Space seeker"], ["territory_player", "Territory player"]];
+const SPEEDS = [[2, "2/s"], [5, "5/s"], [10, "10/s"]];
+const OUTCOME = { 1: ["Won", "win"], 0.5: ["Draw", "draw"], 0: ["Lost", "loss"] };
+const REASON = { "edge": "the edge", "same cell": "a head-on meeting", "a head": "a head", "network's wall": "the network's wall", "opponent's wall": "the opponent's wall" };
+
+let colors = {};
+function readColors() {
+  const s = getComputedStyle(document.documentElement);
+  for (const k of ["cell", "mine", "theirs", "panel"]) colors[k] = s.getPropertyValue("--" + k).trim();
+}
+
+const box = document.getElementById("screens");
+const screens = ORDER.map(([key, name, kind, note]) => {
+  const el = document.createElement("article");
+  el.className = "screen";
+  el.innerHTML = `
+    <h2>${name}</h2>
+    <p class="kind">${kind}</p>
+    <canvas aria-label="${name} board" role="img"></canvas>
+    <div class="score"><span data-score></span> <small>score against this opponent</small></div>
+    <div class="status" data-status></div>
+    <p class="note">${note}</p>
+    <p class="facts" data-facts></p>`;
+  box.append(el);
+  return { key, canvas: el.querySelector("canvas"), score: el.querySelector("[data-score]"), status: el.querySelector("[data-status]"), facts: el.querySelector("[data-facts]") };
+});
+
+let opponent = "space_seeker", step = 0, speed = 5, last = null, carry = 0;
+let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrub = document.getElementById("scrub"), playBtn = document.getElementById("play"), readout = document.getElementById("readout");
+const maxStep = () => Math.max(...screens.map(s => DATA[s.key].games[opponent].steps));
+
+function drawScreen(s) {
+  const g = DATA[s.key].games[opponent], f = Math.min(step, g.steps - 1), ended = step >= g.steps;
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(s.canvas.clientWidth * dpr) || 300;
+  if (s.canvas.width !== w) { s.canvas.width = w; s.canvas.height = w; }
+  const ctx = s.canvas.getContext("2d");
+  const c = w / 10, gap = Math.max(1, Math.round(dpr)), size = c - gap;
+  const x0 = cell => (cell % 10) * c + gap / 2, y0 = cell => Math.floor(cell / 10) * c + gap / 2;
+  ctx.clearRect(0, 0, w, w);
+  ctx.fillStyle = colors.cell;
+  for (let i = 0; i < 100; i++) ctx.fillRect(x0(i), y0(i), size, size);
+  for (let i = 0; i <= f; i++) { ctx.fillStyle = colors.mine; ctx.fillRect(x0(g.mine[i]), y0(g.mine[i]), size, size); }
+  ctx.lineWidth = Math.max(1.5, size * 0.13);
+  ctx.strokeStyle = colors.theirs;
+  for (let i = 0; i <= f; i++) {
+    const x = x0(g.theirs[i]), y = y0(g.theirs[i]), pad = ctx.lineWidth / 2;
+    ctx.strokeRect(x + pad, y + pad, size - 2 * pad, size - 2 * pad);
+    ctx.beginPath(); ctx.moveTo(x + pad, y + size - pad); ctx.lineTo(x + size - pad, y + pad); ctx.stroke();
+  }
+  const head = (cell, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x0(cell), y0(cell), size, size);
+    ctx.fillStyle = colors.panel;
+    ctx.beginPath(); ctx.arc(x0(cell) + size / 2, y0(cell) + size / 2, size * 0.26, 0, Math.PI * 2); ctx.fill();
+  };
+  head(g.mine[f], colors.mine);
+  head(g.theirs[f], colors.theirs);
+  s.score.textContent = g.score.toFixed(3);
+  s.facts.innerHTML = `This result in ${Math.round(g.share * 100)}% of 1,000 games<br>Overall across opponents: ${DATA[s.key].overall.toFixed(3)}`;
+  if (!ended) { s.status.textContent = "Playing"; s.status.className = "status"; return; }
+  const [word, cls] = OUTCOME[g.result];
+  const detail = g.result === 0.5
+    ? (g.my_reason === "same cell" ? "both entered the same cell" : "both crashed")
+    : g.result === 0
+      ? `network hit ${g.my_reason === "network's wall" ? "its own wall" : REASON[g.my_reason]}`
+      : `opponent hit ${g.their_reason === "opponent's wall" ? "its own wall" : REASON[g.their_reason]}`;
+  s.status.textContent = `${word} at step ${g.steps}: ${detail}`;
+  s.status.className = "status " + cls;
+}
+
+function render() {
+  for (const s of screens) drawScreen(s);
+  const top = maxStep();
+  scrub.max = top; scrub.value = step;
+  readout.textContent = `step ${step} / ${top}`;
+  playBtn.textContent = playing ? "Pause" : (step >= top ? "Replay" : "Play");
+}
+function tick(now) {
+  if (playing) {
+    if (last !== null) {
+      carry += (now - last) / 1000 * speed;
+      const whole = Math.floor(carry);
+      if (whole > 0) {
+        carry -= whole;
+        step = Math.min(maxStep(), step + whole);
+        if (step >= maxStep()) playing = false;
+        render();
+      }
+    }
+    last = now;
+  } else last = null;
+  requestAnimationFrame(tick);
+}
+
+playBtn.addEventListener("click", () => {
+  if (!playing && step >= maxStep()) step = 0;
+  playing = !playing; carry = 0; render();
+});
+document.getElementById("restart").addEventListener("click", () => { step = 0; carry = 0; render(); });
+scrub.addEventListener("input", () => { step = +scrub.value; carry = 0; render(); });
+
+function pressGroup(id, items, current, choose) {
+  const group = document.getElementById(id);
+  for (const [value, label] of items) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", value === current);
+    b.addEventListener("click", () => {
+      for (const other of group.children) other.setAttribute("aria-pressed", other === b);
+      choose(value);
+    });
+    group.append(b);
+  }
+}
+pressGroup("opponents", OPPONENTS, opponent, value => { opponent = value; step = 0; carry = 0; playing = true; render(); });
+pressGroup("speeds", SPEEDS, speed, value => { speed = value; });
+
+function refreshTheme() { readColors(); render(); }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refreshTheme);
+new MutationObserver(refreshTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+new ResizeObserver(render).observe(box);
+
+refreshTheme();
+requestAnimationFrame(tick);
+</script>

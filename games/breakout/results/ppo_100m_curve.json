@@ -1,0 +1,5011 @@
+{
+  "seed": 1,
+  "steps": 100001792,
+  "curve": [
+    {
+      "steps": 2048,
+      "mean_return_last_200": 0.41361256544502617,
+      "minutes": 0.0007844328880310059
+    },
+    {
+      "steps": 100352,
+      "mean_return_last_200": 2.095,
+      "minutes": 0.025646066665649413
+    },
+    {
+      "steps": 200704,
+      "mean_return_last_200": 3.725,
+      "minutes": 0.051089100042978924
+    },
+    {
+      "steps": 301056,
+      "mean_return_last_200": 4.67,
+      "minutes": 0.07525358200073243
+    },
+    {
+      "steps": 401408,
+      "mean_return_last_200": 4.75,
+      "minutes": 0.09965890248616537
+    },
+    {
+      "steps": 501760,
+      "mean_return_last_200": 4.825,
+      "minutes": 0.12354753414789836
+    },
+    {
+      "steps": 600064,
+      "mean_return_last_200": 4.93,
+      "minutes": 0.14713074763615927
+    },
+    {
+      "steps": 700416,
+      "mean_return_last_200": 4.905,
+      "minutes": 0.16999823252360027
+    },
+    {
+      "steps": 800768,
+      "mean_return_last_200": 4.91,
+      "minutes": 0.23049273093541464
+    },
+    {
+      "steps": 901120,
+      "mean_return_last_200": 4.83,
+      "minutes": 0.2887647310892741
+    },
+    {
+      "steps": 1001472,
+      "mean_return_last_200": 4.675,
+      "minutes": 0.34913905064264933
+    },
+    {
+      "steps": 1101824,
+      "mean_return_last_200": 4.945,
+      "minutes": 0.4017133037249247
+    },
+    {
+      "steps": 1200128,
+      "mean_return_last_200": 5.0,
+      "minutes": 0.42416483561197915
+    },
+    {
+      "steps": 1300480,
+      "mean_return_last_200": 5.195,
+      "minutes": 0.44639185269673665
+    },
+    {
+      "steps": 1400832,
+      "mean_return_last_200": 5.06,
+      "minutes": 0.46865633328755696
+    },
+    {
+      "steps": 1501184,
+      "mean_return_last_200": 5.135,
+      "minutes": 0.4918701012929281
+    },
+    {
+      "steps": 1601536,
+      "mean_return_last_200": 4.835,
+      "minutes": 0.5143874367078145
+    },
+    {
+      "steps": 1701888,
+      "mean_return_last_200": 4.94,
+      "minutes": 0.5369823137919109
+    },
+    {
+      "steps": 1800192,
+      "mean_return_last_200": 4.995,
+      "minutes": 0.5589191834131877
+    },
+    {
+      "steps": 1900544,
+      "mean_return_last_200": 4.995,
+      "minutes": 0.5819938659667969
+    },
+    {
+      "steps": 2000896,
+      "mean_return_last_200": 5.135,
+      "minutes": 0.6045796672503153
+    },
+    {
+      "steps": 2101248,
+      "mean_return_last_200": 5.0,
+      "minutes": 0.6272210319836934
+    },
+    {
+      "steps": 2201600,
+      "mean_return_last_200": 5.215,
+      "minutes": 0.6499625364939372
+    },
+    {
+      "steps": 2301952,
+      "mean_return_last_200": 5.02,
+      "minutes": 0.6724500298500061
+    },
+    {
+      "steps": 2400256,
+      "mean_return_last_200": 5.02,
+      "minutes": 0.6940354665120443
+    },
+    {
+      "steps": 2500608,
+      "mean_return_last_200": 5.095,
+      "minutes": 0.7167455514272054
+    },
+    {
+      "steps": 2600960,
+      "mean_return_last_200": 5.135,
+      "minutes": 0.7387375831604004
+    },
+    {
+      "steps": 2701312,
+      "mean_return_last_200": 5.115,
+      "minutes": 0.760615615049998
+    },
+    {
+      "steps": 2801664,
+      "mean_return_last_200": 5.14,
+      "minutes": 0.782589582602183
+    },
+    {
+      "steps": 2902016,
+      "mean_return_last_200": 5.195,
+      "minutes": 0.8046506325403849
+    },
+    {
+      "steps": 3000320,
+      "mean_return_last_200": 5.115,
+      "minutes": 0.8260807514190673
+    },
+    {
+      "steps": 3100672,
+      "mean_return_last_200": 5.12,
+      "minutes": 0.8480462829271952
+    },
+    {
+      "steps": 3201024,
+      "mean_return_last_200": 5.15,
+      "minutes": 0.8701509356498718
+    },
+    {
+      "steps": 3301376,
+      "mean_return_last_200": 5.225,
+      "minutes": 0.8947399814923604
+    },
+    {
+      "steps": 3401728,
+      "mean_return_last_200": 5.315,
+      "minutes": 0.9169709006945292
+    },
+    {
+      "steps": 3500032,
+      "mean_return_last_200": 5.11,
+      "minutes": 0.9386579831441243
+    },
+    {
+      "steps": 3600384,
+      "mean_return_last_200": 5.375,
+      "minutes": 0.9605788866678874
+    },
+    {
+      "steps": 3700736,
+      "mean_return_last_200": 5.16,
+      "minutes": 0.9826235810915629
+    },
+    {
+      "steps": 3801088,
+      "mean_return_last_200": 5.305,
+      "minutes": 1.0048340678215026
+    },
+    {
+      "steps": 3901440,
+      "mean_return_last_200": 5.21,
+      "minutes": 1.0269509514172872
+    },
+    {
+      "steps": 4001792,
+      "mean_return_last_200": 5.36,
+      "minutes": 1.04970273176829
+    },
+    {
+      "steps": 4100096,
+      "mean_return_last_200": 5.28,
+      "minutes": 1.0714949011802672
+    },
+    {
+      "steps": 4200448,
+      "mean_return_last_200": 5.4,
+      "minutes": 1.0943384170532227
+    },
+    {
+      "steps": 4300800,
+      "mean_return_last_200": 5.505,
+      "minutes": 1.1177934328715007
+    },
+    {
+      "steps": 4401152,
+      "mean_return_last_200": 5.34,
+      "minutes": 1.1417933503786724
+    },
+    {
+      "steps": 4501504,
+      "mean_return_last_200": 5.315,
+      "minutes": 1.1693630496660867
+    },
+    {
+      "steps": 4601856,
+      "mean_return_last_200": 5.445,
+      "minutes": 1.1949842810630797
+    },
+    {
+      "steps": 4700160,
+      "mean_return_last_200": 5.43,
+      "minutes": 1.21814466714859
+    },
+    {
+      "steps": 4800512,
+      "mean_return_last_200": 5.36,
+      "minutes": 1.2415111660957336
+    },
+    {
+      "steps": 4900864,
+      "mean_return_last_200": 5.33,
+      "minutes": 1.2640623331069947
+    },
+    {
+      "steps": 5001216,
+      "mean_return_last_200": 5.375,
+      "minutes": 1.286627964178721
+    },
+    {
+      "steps": 5101568,
+      "mean_return_last_200": 5.34,
+      "minutes": 1.3099395513534546
+    },
+    {
+      "steps": 5201920,
+      "mean_return_last_200": 5.36,
+      "minutes": 1.3324082493782043
+    },
+    {
+      "steps": 5300224,
+      "mean_return_last_200": 5.34,
+      "minutes": 1.3550793647766113
+    },
+    {
+      "steps": 5400576,
+      "mean_return_last_200": 5.465,
+      "minutes": 1.3813421487808228
+    },
+    {
+      "steps": 5500928,
+      "mean_return_last_200": 5.275,
+      "minutes": 1.4148158192634583
+    },
+    {
+      "steps": 5601280,
+      "mean_return_last_200": 5.355,
+      "minutes": 1.4415823856989542
+    },
+    {
+      "steps": 5701632,
+      "mean_return_last_200": 5.34,
+      "minutes": 1.4654985189437866
+    },
+    {
+      "steps": 5801984,
+      "mean_return_last_200": 5.37,
+      "minutes": 1.4883415699005127
+    },
+    {
+      "steps": 5900288,
+      "mean_return_last_200": 5.365,
+      "minutes": 1.51021914879481
+    },
+    {
+      "steps": 6000640,
+      "mean_return_last_200": 5.31,
+      "minutes": 1.5332154512405396
+    },
+    {
+      "steps": 6100992,
+      "mean_return_last_200": 5.35,
+      "minutes": 1.556342351436615
+    },
+    {
+      "steps": 6201344,
+      "mean_return_last_200": 5.455,
+      "minutes": 1.579669749736786
+    },
+    {
+      "steps": 6301696,
+      "mean_return_last_200": 5.475,
+      "minutes": 1.603182069460551
+    },
+    {
+      "steps": 6400000,
+      "mean_return_last_200": 5.44,
+      "minutes": 1.626070463657379
+    },
+    {
+      "steps": 6500352,
+      "mean_return_last_200": 5.365,
+      "minutes": 1.649322215716044
+    },
+    {
+      "steps": 6600704,
+      "mean_return_last_200": 5.345,
+      "minutes": 1.673040235042572
+    },
+    {
+      "steps": 6701056,
+      "mean_return_last_200": 5.445,
+      "minutes": 1.696267549196879
+    },
+    {
+      "steps": 6801408,
+      "mean_return_last_200": 5.46,
+      "minutes": 1.7193523168563842
+    },
+    {
+      "steps": 6901760,
+      "mean_return_last_200": 5.66,
+      "minutes": 1.7422528664271038
+    },
+    {
+      "steps": 7000064,
+      "mean_return_last_200": 5.35,
+      "minutes": 1.763880149523417
+    },
+    {
+      "steps": 7100416,
+      "mean_return_last_200": 5.3,
+      "minutes": 1.831619882583618
+    },
+    {
+      "steps": 7200768,
+      "mean_return_last_200": 5.285,
+      "minutes": 1.8928478797276815
+    },
+    {
+      "steps": 7301120,
+      "mean_return_last_200": 5.565,
+      "minutes": 1.9542667031288148
+    },
+    {
+      "steps": 7401472,
+      "mean_return_last_200": 5.41,
+      "minutes": 2.015633201599121
+    },
+    {
+      "steps": 7501824,
+      "mean_return_last_200": 5.39,
+      "minutes": 2.043982497851054
+    },
+    {
+      "steps": 7600128,
+      "mean_return_last_200": 5.28,
+      "minutes": 2.065258300304413
+    },
+    {
+      "steps": 7700480,
+      "mean_return_last_200": 5.35,
+      "minutes": 2.087004284063975
+    },
+    {
+      "steps": 7800832,
+      "mean_return_last_200": 5.38,
+      "minutes": 2.1088786164919537
+    },
+    {
+      "steps": 7901184,
+      "mean_return_last_200": 5.475,
+      "minutes": 2.130850199858348
+    },
+    {
+      "steps": 8001536,
+      "mean_return_last_200": 5.45,
+      "minutes": 2.1526745359102883
+    },
+    {
+      "steps": 8101888,
+      "mean_return_last_200": 5.36,
+      "minutes": 2.1802594979604084
+    },
+    {
+      "steps": 8200192,
+      "mean_return_last_200": 5.305,
+      "minutes": 2.205067769686381
+    },
+    {
+      "steps": 8300544,
+      "mean_return_last_200": 5.355,
+      "minutes": 2.22858179807663
+    },
+    {
+      "steps": 8400896,
+      "mean_return_last_200": 5.39,
+      "minutes": 2.2509509166081747
+    },
+    {
+      "steps": 8501248,
+      "mean_return_last_200": 5.295,
+      "minutes": 2.2753771503766376
+    },
+    {
+      "steps": 8601600,
+      "mean_return_last_200": 5.345,
+      "minutes": 2.298253599802653
+    },
+    {
+      "steps": 8701952,
+      "mean_return_last_200": 5.175,
+      "minutes": 2.32068293094635
+    },
+    {
+      "steps": 8800256,
+      "mean_return_last_200": 5.37,
+      "minutes": 2.3438114643096926
+    },
+    {
+      "steps": 8900608,
+      "mean_return_last_200": 5.3,
+      "minutes": 2.3662075638771056
+    },
+    {
+      "steps": 9000960,
+      "mean_return_last_200": 5.44,
+      "minutes": 2.388518516222636
+    },
+    {
+      "steps": 9101312,
+      "mean_return_last_200": 5.28,
+      "minutes": 2.4152047832806907
+    },
+    {
+      "steps": 9201664,
+      "mean_return_last_200": 5.38,
+      "minutes": 2.4406147837638854
+    },
+    {
+      "steps": 9302016,
+      "mean_return_last_200": 5.45,
+      "minutes": 2.4661932865778606
+    },
+    {
+      "steps": 9400320,
+      "mean_return_last_200": 5.42,
+      "minutes": 2.4909968813260397
+    },
+    {
+      "steps": 9500672,
+      "mean_return_last_200": 5.305,
+      "minutes": 2.5152454495429994
+    },
+    {
+      "steps": 9601024,
+      "mean_return_last_200": 5.36,
+      "minutes": 2.539955647786458
+    },
+    {
+      "steps": 9701376,
+      "mean_return_last_200": 5.375,
+      "minutes": 2.5643827160199484
+    },
+    {
+      "steps": 9801728,
+      "mean_return_last_200": 5.41,
+      "minutes": 2.587735950946808
+    },
+    {
+      "steps": 9900032,
+      "mean_return_last_200": 5.33,
+      "minutes": 2.60967200199763
+    },
+    {
+      "steps": 10000384,
+      "mean_return_last_200": 5.38,
+      "minutes": 2.631970500946045
+    },
+    {
+      "steps": 10100736,
+      "mean_return_last_200": 5.54,
+      "minutes": 2.6544434666633605
+    },
+    {
+      "steps": 10201088,
+      "mean_return_last_200": 5.545,
+      "minutes": 2.6782491842905682
+    },
+    {
+      "steps": 10301440,
+      "mean_return_last_200": 5.355,
+      "minutes": 2.700961085160573
+    },
+    {
+      "steps": 10401792,
+      "mean_return_last_200": 5.48,
+      "minutes": 2.7239449342091877
+    },
+    {
+      "steps": 10500096,
+      "mean_return_last_200": 5.4,
+      "minutes": 2.746807400385539
+    },
+    {
+      "steps": 10600448,
+      "mean_return_last_200": 5.46,
+      "minutes": 2.7692806323369346
+    },
+    {
+      "steps": 10700800,
+      "mean_return_last_200": 5.44,
+      "minutes": 2.7933276494344077
+    },
+    {
+      "steps": 10801152,
+      "mean_return_last_200": 5.34,
+      "minutes": 2.8185798645019533
+    },
+    {
+      "steps": 10901504,
+      "mean_return_last_200": 5.295,
+      "minutes": 2.8429214358329773
+    },
+    {
+      "steps": 11001856,
+      "mean_return_last_200": 5.36,
+      "minutes": 2.8691005309422812
+    },
+    {
+      "steps": 11100160,
+      "mean_return_last_200": 5.43,
+      "minutes": 2.8940020004908242
+    },
+    {
+      "steps": 11200512,
+      "mean_return_last_200": 5.465,
+      "minutes": 2.9204814513524373
+    },
+    {
+      "steps": 11300864,
+      "mean_return_last_200": 5.395,
+      "minutes": 2.9465282360712686
+    },
+    {
+      "steps": 11401216,
+      "mean_return_last_200": 5.35,
+      "minutes": 2.970430847009023
+    },
+    {
+      "steps": 11501568,
+      "mean_return_last_200": 5.36,
+      "minutes": 2.9943490465482077
+    },
+    {
+      "steps": 11601920,
+      "mean_return_last_200": 5.365,
+      "minutes": 3.018268366654714
+    },
+    {
+      "steps": 11700224,
+      "mean_return_last_200": 5.385,
+      "minutes": 3.042782751719157
+    },
+    {
+      "steps": 11800576,
+      "mean_return_last_200": 5.385,
+      "minutes": 3.0668915152549743
+    },
+    {
+      "steps": 11900928,
+      "mean_return_last_200": 5.335,
+      "minutes": 3.090843681494395
+    },
+    {
+      "steps": 12001280,
+      "mean_return_last_200": 5.385,
+      "minutes": 3.1172070304552713
+    },
+    {
+      "steps": 12101632,
+      "mean_return_last_200": 5.54,
+      "minutes": 3.14516925017039
+    },
+    {
+      "steps": 12201984,
+      "mean_return_last_200": 5.425,
+      "minutes": 3.1771309336026508
+    },
+    {
+      "steps": 12300288,
+      "mean_return_last_200": 5.385,
+      "minutes": 3.2303115010261534
+    },
+    {
+      "steps": 12400640,
+      "mean_return_last_200": 5.425,
+      "minutes": 3.2962835669517516
+    },
+    {
+      "steps": 12500992,
+      "mean_return_last_200": 5.355,
+      "minutes": 3.357359433174133
+    },
+    {
+      "steps": 12601344,
+      "mean_return_last_200": 5.38,
+      "minutes": 3.417373764514923
+    },
+    {
+      "steps": 12701696,
+      "mean_return_last_200": 5.46,
+      "minutes": 3.472868502140045
+    },
+    {
+      "steps": 12800000,
+      "mean_return_last_200": 5.43,
+      "minutes": 3.495227750142415
+    },
+    {
+      "steps": 12900352,
+      "mean_return_last_200": 5.385,
+      "minutes": 3.5182013471921283
+    },
+    {
+      "steps": 13000704,
+      "mean_return_last_200": 5.405,
+      "minutes": 3.541129732131958
+    },
+    {
+      "steps": 13101056,
+      "mean_return_last_200": 5.295,
+      "minutes": 3.5633676687876386
+    },
+    {
+      "steps": 13201408,
+      "mean_return_last_200": 5.515,
+      "minutes": 3.585716680685679
+    },
+    {
+      "steps": 13301760,
+      "mean_return_last_200": 5.435,
+      "minutes": 3.608232569694519
+    },
+    {
+      "steps": 13400064,
+      "mean_return_last_200": 5.455,
+      "minutes": 3.630142068862915
+    },
+    {
+      "steps": 13500416,
+      "mean_return_last_200": 5.375,
+      "minutes": 3.6523231824239093
+    },
+    {
+      "steps": 13600768,
+      "mean_return_last_200": 5.265,
+      "minutes": 3.6750518838564554
+    },
+    {
+      "steps": 13701120,
+      "mean_return_last_200": 5.355,
+      "minutes": 3.6973511536916095
+    },
+    {
+      "steps": 13801472,
+      "mean_return_last_200": 5.435,
+      "minutes": 3.7196855346361795
+    },
+    {
+      "steps": 13901824,
+      "mean_return_last_200": 5.47,
+      "minutes": 3.74250461657842
+    },
+    {
+      "steps": 14000128,
+      "mean_return_last_200": 5.425,
+      "minutes": 3.7642933328946433
+    },
+    {
+      "steps": 14100480,
+      "mean_return_last_200": 5.495,
+      "minutes": 3.7864388664563497
+    },
+    {
+      "steps": 14200832,
+      "mean_return_last_200": 5.47,
+      "minutes": 3.8094648838043215
+    },
+    {
+      "steps": 14301184,
+      "mean_return_last_200": 5.32,
+      "minutes": 3.84871156613032
+    },
+    {
+      "steps": 14401536,
+      "mean_return_last_200": 5.295,
+      "minutes": 3.9119710683822633
+    },
+    {
+      "steps": 14501888,
+      "mean_return_last_200": 5.37,
+      "minutes": 3.9551273663838704
+    },
+    {
+      "steps": 14600192,
+      "mean_return_last_200": 5.43,
+      "minutes": 3.976967465877533
+    },
+    {
+      "steps": 14700544,
+      "mean_return_last_200": 5.48,
+      "minutes": 4.000025065739949
+    },
+    {
+      "steps": 14800896,
+      "mean_return_last_200": 5.33,
+      "minutes": 4.022666800022125
+    },
+    {
+      "steps": 14901248,
+      "mean_return_last_200": 5.315,
+      "minutes": 4.045484880606334
+    },
+    {
+      "steps": 15001600,
+      "mean_return_last_200": 5.33,
+      "minutes": 4.068063048521678
+    },
+    {
+      "steps": 15101952,
+      "mean_return_last_200": 5.445,
+      "minutes": 4.090545451641082
+    },
+    {
+      "steps": 15200256,
+      "mean_return_last_200": 5.285,
+      "minutes": 4.1125068187713625
+    },
+    {
+      "steps": 15300608,
+      "mean_return_last_200": 5.57,
+      "minutes": 4.135274485747019
+    },
+    {
+      "steps": 15400960,
+      "mean_return_last_200": 5.385,
+      "minutes": 4.157960283756256
+    },
+    {
+      "steps": 15501312,
+      "mean_return_last_200": 5.365,
+      "minutes": 4.1804538329442344
+    },
+    {
+      "steps": 15601664,
+      "mean_return_last_200": 5.33,
+      "minutes": 4.202899281183878
+    },
+    {
+      "steps": 15702016,
+      "mean_return_last_200": 5.435,
+      "minutes": 4.22614624897639
+    },
+    {
+      "steps": 15800320,
+      "mean_return_last_200": 5.38,
+      "minutes": 4.248283716042836
+    },
+    {
+      "steps": 15900672,
+      "mean_return_last_200": 5.505,
+      "minutes": 4.270694096883138
+    },
+    {
+      "steps": 16001024,
+      "mean_return_last_200": 5.52,
+      "minutes": 4.293805384635926
+    },
+    {
+      "steps": 16101376,
+      "mean_return_last_200": 5.405,
+      "minutes": 4.316117246945699
+    },
+    {
+      "steps": 16201728,
+      "mean_return_last_200": 5.305,
+      "minutes": 4.338678367932638
+    },
+    {
+      "steps": 16300032,
+      "mean_return_last_200": 5.52,
+      "minutes": 4.361731282869974
+    },
+    {
+      "steps": 16400384,
+      "mean_return_last_200": 5.41,
+      "minutes": 4.38410253127416
+    },
+    {
+      "steps": 16500736,
+      "mean_return_last_200": 5.455,
+      "minutes": 4.4066206336021425
+    },
+    {
+      "steps": 16601088,
+      "mean_return_last_200": 5.49,
+      "minutes": 4.428846935431163
+    },
+    {
+      "steps": 16701440,
+      "mean_return_last_200": 5.45,
+      "minutes": 4.450946283340454
+    },
+    {
+      "steps": 16801792,
+      "mean_return_last_200": 5.475,
+      "minutes": 4.47309585014979
+    },
+    {
+      "steps": 16900096,
+      "mean_return_last_200": 5.44,
+      "minutes": 4.494770634174347
+    },
+    {
+      "steps": 17000448,
+      "mean_return_last_200": 5.36,
+      "minutes": 4.5171822508176165
+    },
+    {
+      "steps": 17100800,
+      "mean_return_last_200": 5.365,
+      "minutes": 4.539349249998728
+    },
+    {
+      "steps": 17201152,
+      "mean_return_last_200": 5.52,
+      "minutes": 4.561553120613098
+    },
+    {
+      "steps": 17301504,
+      "mean_return_last_200": 5.415,
+      "minutes": 4.584337548414866
+    },
+    {
+      "steps": 17401856,
+      "mean_return_last_200": 5.37,
+      "minutes": 4.606834197044373
+    },
+    {
+      "steps": 17500160,
+      "mean_return_last_200": 5.44,
+      "minutes": 4.6292533357938135
+    },
+    {
+      "steps": 17600512,
+      "mean_return_last_200": 5.375,
+      "minutes": 4.65169411500295
+    },
+    {
+      "steps": 17700864,
+      "mean_return_last_200": 5.4,
+      "minutes": 4.67423845132192
+    },
+    {
+      "steps": 17801216,
+      "mean_return_last_200": 5.295,
+      "minutes": 4.697166085243225
+    },
+    {
+      "steps": 17901568,
+      "mean_return_last_200": 5.255,
+      "minutes": 4.739463416735331
+    },
+    {
+      "steps": 18001920,
+      "mean_return_last_200": 5.445,
+      "minutes": 4.807310966650645
+    },
+    {
+      "steps": 18100224,
+      "mean_return_last_200": 5.43,
+      "minutes": 4.866281565030416
+    },
+    {
+      "steps": 18200576,
+      "mean_return_last_200": 5.51,
+      "minutes": 4.928238650163014
+    },
+    {
+      "steps": 18300928,
+      "mean_return_last_200": 5.39,
+      "minutes": 4.967553635438283
+    },
+    {
+      "steps": 18401280,
+      "mean_return_last_200": 5.315,
+      "minutes": 4.9896684169769285
+    },
+    {
+      "steps": 18501632,
+      "mean_return_last_200": 5.375,
+      "minutes": 5.011810485521952
+    },
+    {
+      "steps": 18601984,
+      "mean_return_last_200": 5.485,
+      "minutes": 5.034103532632192
+    },
+    {
+      "steps": 18700288,
+      "mean_return_last_200": 5.4,
+      "minutes": 5.055829950173696
+    },
+    {
+      "steps": 18800640,
+      "mean_return_last_200": 5.425,
+      "minutes": 5.078036916255951
+    },
+    {
+      "steps": 18900992,
+      "mean_return_last_200": 5.52,
+      "minutes": 5.100264036655426
+    },
+    {
+      "steps": 19001344,
+      "mean_return_last_200": 5.5,
+      "minutes": 5.122825479507446
+    },
+    {
+      "steps": 19101696,
+      "mean_return_last_200": 5.45,
+      "minutes": 5.145003402233124
+    },
+    {
+      "steps": 19200000,
+      "mean_return_last_200": 5.35,
+      "minutes": 5.166968735059102
+    },
+    {
+      "steps": 19300352,
+      "mean_return_last_200": 5.335,
+      "minutes": 5.1889606475830075
+    },
+    {
+      "steps": 19400704,
+      "mean_return_last_200": 5.47,
+      "minutes": 5.2110275506973265
+    },
+    {
+      "steps": 19501056,
+      "mean_return_last_200": 5.365,
+      "minutes": 5.233199600378672
+    },
+    {
+      "steps": 19601408,
+      "mean_return_last_200": 5.37,
+      "minutes": 5.255668147404989
+    },
+    {
+      "steps": 19701760,
+      "mean_return_last_200": 5.47,
+      "minutes": 5.277586650848389
+    },
+    {
+      "steps": 19800064,
+      "mean_return_last_200": 5.39,
+      "minutes": 5.299255398909251
+    },
+    {
+      "steps": 19900416,
+      "mean_return_last_200": 5.38,
+      "minutes": 5.3226342837015785
+    },
+    {
+      "steps": 20000768,
+      "mean_return_last_200": 5.485,
+      "minutes": 5.344990479946136
+    },
+    {
+      "steps": 20101120,
+      "mean_return_last_200": 5.435,
+      "minutes": 5.367473018169403
+    },
+    {
+      "steps": 20201472,
+      "mean_return_last_200": 5.46,
+      "minutes": 5.390876801808675
+    },
+    {
+      "steps": 20301824,
+      "mean_return_last_200": 5.395,
+      "minutes": 5.414090216159821
+    },
+    {
+      "steps": 20400128,
+      "mean_return_last_200": 5.435,
+      "minutes": 5.435770730177562
+    },
+    {
+      "steps": 20500480,
+      "mean_return_last_200": 5.335,
+      "minutes": 5.458213098843893
+    },
+    {
+      "steps": 20600832,
+      "mean_return_last_200": 5.475,
+      "minutes": 5.480059349536896
+    },
+    {
+      "steps": 20701184,
+      "mean_return_last_200": 5.51,
+      "minutes": 5.502304919560751
+    },
+    {
+      "steps": 20801536,
+      "mean_return_last_200": 5.37,
+      "minutes": 5.524060682455699
+    },
+    {
+      "steps": 20901888,
+      "mean_return_last_200": 5.455,
+      "minutes": 5.545881533622742
+    },
+    {
+      "steps": 21000192,
+      "mean_return_last_200": 5.425,
+      "minutes": 5.567143217722575
+    },
+    {
+      "steps": 21100544,
+      "mean_return_last_200": 5.42,
+      "minutes": 5.589269300301869
+    },
+    {
+      "steps": 21200896,
+      "mean_return_last_200": 5.42,
+      "minutes": 5.611533848444621
+    },
+    {
+      "steps": 21301248,
+      "mean_return_last_200": 5.255,
+      "minutes": 5.633580199877421
+    },
+    {
+      "steps": 21401600,
+      "mean_return_last_200": 5.33,
+      "minutes": 5.655539480845134
+    },
+    {
+      "steps": 21501952,
+      "mean_return_last_200": 5.33,
+      "minutes": 5.678145269552867
+    },
+    {
+      "steps": 21600256,
+      "mean_return_last_200": 5.355,
+      "minutes": 5.6994277517000835
+    },
+    {
+      "steps": 21700608,
+      "mean_return_last_200": 5.32,
+      "minutes": 5.72134048541387
+    },
+    {
+      "steps": 21800960,
+      "mean_return_last_200": 5.44,
+      "minutes": 5.744493536154429
+    },
+    {
+      "steps": 21901312,
+      "mean_return_last_200": 5.555,
+      "minutes": 5.766775914033254
+    },
+    {
+      "steps": 22001664,
+      "mean_return_last_200": 5.35,
+      "minutes": 5.788606297969818
+    },
+    {
+      "steps": 22102016,
+      "mean_return_last_200": 5.54,
+      "minutes": 5.816226081053416
+    },
+    {
+      "steps": 22200320,
+      "mean_return_last_200": 5.415,
+      "minutes": 5.840674118200938
+    },
+    {
+      "steps": 22300672,
+      "mean_return_last_200": 5.295,
+      "minutes": 5.864616751670837
+    },
+    {
+      "steps": 22401024,
+      "mean_return_last_200": 5.415,
+      "minutes": 5.887309002876282
+    },
+    {
+      "steps": 22501376,
+      "mean_return_last_200": 5.315,
+      "minutes": 5.9149120330810545
+    },
+    {
+      "steps": 22601728,
+      "mean_return_last_200": 5.29,
+      "minutes": 5.935166164239248
+    },
+    {
+      "steps": 22700032,
+      "mean_return_last_200": 5.335,
+      "minutes": 5.955133799711863
+    },
+    {
+      "steps": 22800384,
+      "mean_return_last_200": 5.485,
+      "minutes": 5.977064498265585
+    },
+    {
+      "steps": 22900736,
+      "mean_return_last_200": 5.33,
+      "minutes": 5.99930274883906
+    },
+    {
+      "steps": 23001088,
+      "mean_return_last_200": 5.3,
+      "minutes": 6.0386325518290205
+    },
+    {
+      "steps": 23101440,
+      "mean_return_last_200": 5.42,
+      "minutes": 6.063382085164388
+    },
+    {
+      "steps": 23201792,
+      "mean_return_last_200": 5.485,
+      "minutes": 6.088169765472412
+    },
+    {
+      "steps": 23300096,
+      "mean_return_last_200": 5.365,
+      "minutes": 6.109600885709127
+    },
+    {
+      "steps": 23400448,
+      "mean_return_last_200": 5.355,
+      "minutes": 6.133340136210124
+    },
+    {
+      "steps": 23500800,
+      "mean_return_last_200": 5.39,
+      "minutes": 6.156509149074554
+    },
+    {
+      "steps": 23601152,
+      "mean_return_last_200": 5.26,
+      "minutes": 6.180827935536702
+    },
+    {
+      "steps": 23701504,
+      "mean_return_last_200": 5.27,
+      "minutes": 6.203110480308533
+    },
+    {
+      "steps": 23801856,
+      "mean_return_last_200": 5.455,
+      "minutes": 6.2255531827608745
+    },
+    {
+      "steps": 23900160,
+      "mean_return_last_200": 5.44,
+      "minutes": 6.248724865913391
+    },
+    {
+      "steps": 24000512,
+      "mean_return_last_200": 5.44,
+      "minutes": 6.271872901916504
+    },
+    {
+      "steps": 24100864,
+      "mean_return_last_200": 5.385,
+      "minutes": 6.295118749141693
+    },
+    {
+      "steps": 24201216,
+      "mean_return_last_200": 5.495,
+      "minutes": 6.317862482865651
+    },
+    {
+      "steps": 24301568,
+      "mean_return_last_200": 5.355,
+      "minutes": 6.340331586201986
+    },
+    {
+      "steps": 24401920,
+      "mean_return_last_200": 5.5,
+      "minutes": 6.364044713973999
+    },
+    {
+      "steps": 24500224,
+      "mean_return_last_200": 5.395,
+      "minutes": 6.391789233684539
+    },
+    {
+      "steps": 24600576,
+      "mean_return_last_200": 5.265,
+      "minutes": 6.4144048174222315
+    },
+    {
+      "steps": 24700928,
+      "mean_return_last_200": 5.49,
+      "minutes": 6.436712718009948
+    },
+    {
+      "steps": 24801280,
+      "mean_return_last_200": 5.435,
+      "minutes": 6.458465751012167
+    },
+    {
+      "steps": 24901632,
+      "mean_return_last_200": 5.36,
+      "minutes": 6.48014376560847
+    },
+    {
+      "steps": 25001984,
+      "mean_return_last_200": 5.45,
+      "minutes": 6.501828082402548
+    },
+    {
+      "steps": 25100288,
+      "mean_return_last_200": 5.45,
+      "minutes": 6.523081966241201
+    },
+    {
+      "steps": 25200640,
+      "mean_return_last_200": 5.445,
+      "minutes": 6.5447790702184045
+    },
+    {
+      "steps": 25300992,
+      "mean_return_last_200": 5.39,
+      "minutes": 6.5665475010871885
+    },
+    {
+      "steps": 25401344,
+      "mean_return_last_200": 5.44,
+      "minutes": 6.58851238489151
+    },
+    {
+      "steps": 25501696,
+      "mean_return_last_200": 5.38,
+      "minutes": 6.610196967919667
+    },
+    {
+      "steps": 25600000,
+      "mean_return_last_200": 5.45,
+      "minutes": 6.632342147827148
+    },
+    {
+      "steps": 25700352,
+      "mean_return_last_200": 5.4,
+      "minutes": 6.654912249247233
+    },
+    {
+      "steps": 25800704,
+      "mean_return_last_200": 5.42,
+      "minutes": 6.677099148432414
+    },
+    {
+      "steps": 25901056,
+      "mean_return_last_200": 5.415,
+      "minutes": 6.699502166112264
+    },
+    {
+      "steps": 26001408,
+      "mean_return_last_200": 5.32,
+      "minutes": 6.721269150575002
+    },
+    {
+      "steps": 26101760,
+      "mean_return_last_200": 5.535,
+      "minutes": 6.742889801661174
+    },
+    {
+      "steps": 26200064,
+      "mean_return_last_200": 5.345,
+      "minutes": 6.764085614681244
+    },
+    {
+      "steps": 26300416,
+      "mean_return_last_200": 5.5,
+      "minutes": 6.785711765289307
+    },
+    {
+      "steps": 26400768,
+      "mean_return_last_200": 5.41,
+      "minutes": 6.807340983549754
+    },
+    {
+      "steps": 26501120,
+      "mean_return_last_200": 5.49,
+      "minutes": 6.828964948654175
+    },
+    {
+      "steps": 26601472,
+      "mean_return_last_200": 5.52,
+      "minutes": 6.850674617290497
+    },
+    {
+      "steps": 26701824,
+      "mean_return_last_200": 5.49,
+      "minutes": 6.872366066773733
+    },
+    {
+      "steps": 26800128,
+      "mean_return_last_200": 5.555,
+      "minutes": 6.893729015191396
+    },
+    {
+      "steps": 26900480,
+      "mean_return_last_200": 5.44,
+      "minutes": 6.9155610005060835
+    },
+    {
+      "steps": 27000832,
+      "mean_return_last_200": 5.355,
+      "minutes": 6.937314049402873
+    },
+    {
+      "steps": 27101184,
+      "mean_return_last_200": 5.355,
+      "minutes": 6.959025132656097
+    },
+    {
+      "steps": 27201536,
+      "mean_return_last_200": 5.49,
+      "minutes": 6.980870584646861
+    },
+    {
+      "steps": 27301888,
+      "mean_return_last_200": 5.515,
+      "minutes": 7.002614482243856
+    },
+    {
+      "steps": 27400192,
+      "mean_return_last_200": 5.365,
+      "minutes": 7.023881848653158
+    },
+    {
+      "steps": 27500544,
+      "mean_return_last_200": 5.475,
+      "minutes": 7.045586582024892
+    },
+    {
+      "steps": 27600896,
+      "mean_return_last_200": 5.48,
+      "minutes": 7.067407766977946
+    },
+    {
+      "steps": 27701248,
+      "mean_return_last_200": 5.58,
+      "minutes": 7.089229500293731
+    },
+    {
+      "steps": 27801600,
+      "mean_return_last_200": 5.49,
+      "minutes": 7.110816701253255
+    },
+    {
+      "steps": 27901952,
+      "mean_return_last_200": 5.45,
+      "minutes": 7.132659498850504
+    },
+    {
+      "steps": 28000256,
+      "mean_return_last_200": 5.49,
+      "minutes": 7.15384574731191
+    },
+    {
+      "steps": 28100608,
+      "mean_return_last_200": 5.57,
+      "minutes": 7.175447614987691
+    },
+    {
+      "steps": 28200960,
+      "mean_return_last_200": 5.46,
+      "minutes": 7.197101167837778
+    },
+    {
+      "steps": 28301312,
+      "mean_return_last_200": 5.575,
+      "minutes": 7.218782985210419
+    },
+    {
+      "steps": 28401664,
+      "mean_return_last_200": 5.49,
+      "minutes": 7.2405212163925174
+    },
+    {
+      "steps": 28502016,
+      "mean_return_last_200": 5.47,
+      "minutes": 7.262228051821391
+    },
+    {
+      "steps": 28600320,
+      "mean_return_last_200": 5.49,
+      "minutes": 7.283540900548299
+    },
+    {
+      "steps": 28700672,
+      "mean_return_last_200": 5.54,
+      "minutes": 7.305243400732676
+    },
+    {
+      "steps": 28801024,
+      "mean_return_last_200": 5.535,
+      "minutes": 7.326960917313894
+    },
+    {
+      "steps": 28901376,
+      "mean_return_last_200": 5.4,
+      "minutes": 7.349520218372345
+    },
+    {
+      "steps": 29001728,
+      "mean_return_last_200": 5.485,
+      "minutes": 7.371229064464569
+    },
+    {
+      "steps": 29100032,
+      "mean_return_last_200": 5.47,
+      "minutes": 7.392765132586161
+    },
+    {
+      "steps": 29200384,
+      "mean_return_last_200": 5.55,
+      "minutes": 7.414367898305257
+    },
+    {
+      "steps": 29300736,
+      "mean_return_last_200": 5.57,
+      "minutes": 7.435948566595713
+    },
+    {
+      "steps": 29401088,
+      "mean_return_last_200": 5.465,
+      "minutes": 7.457555997371673
+    },
+    {
+      "steps": 29501440,
+      "mean_return_last_200": 5.41,
+      "minutes": 7.479142681757609
+    },
+    {
+      "steps": 29601792,
+      "mean_return_last_200": 5.555,
+      "minutes": 7.500747831662496
+    },
+    {
+      "steps": 29700096,
+      "mean_return_last_200": 5.49,
+      "minutes": 7.521907500425974
+    },
+    {
+      "steps": 29800448,
+      "mean_return_last_200": 5.5,
+      "minutes": 7.5434520999590555
+    },
+    {
+      "steps": 29900800,
+      "mean_return_last_200": 5.51,
+      "minutes": 7.565128684043884
+    },
+    {
+      "steps": 30001152,
+      "mean_return_last_200": 5.455,
+      "minutes": 7.586791197458903
+    },
+    {
+      "steps": 30101504,
+      "mean_return_last_200": 5.445,
+      "minutes": 7.608341817061106
+    },
+    {
+      "steps": 30201856,
+      "mean_return_last_200": 5.46,
+      "minutes": 7.6300390323003136
+    },
+    {
+      "steps": 30300160,
+      "mean_return_last_200": 5.46,
+      "minutes": 7.6521712183952335
+    },
+    {
+      "steps": 30400512,
+      "mean_return_last_200": 5.54,
+      "minutes": 7.673756031195323
+    },
+    {
+      "steps": 30500864,
+      "mean_return_last_200": 5.6,
+      "minutes": 7.695415870348612
+    },
+    {
+      "steps": 30601216,
+      "mean_return_last_200": 5.445,
+      "minutes": 7.717090185483297
+    },
+    {
+      "steps": 30701568,
+      "mean_return_last_200": 5.61,
+      "minutes": 7.738804066181183
+    },
+    {
+      "steps": 30801920,
+      "mean_return_last_200": 5.455,
+      "minutes": 7.760589949289957
+    },
+    {
+      "steps": 30900224,
+      "mean_return_last_200": 5.555,
+      "minutes": 7.781785901387533
+    },
+    {
+      "steps": 31000576,
+      "mean_return_last_200": 5.465,
+      "minutes": 7.80400949716568
+    },
+    {
+      "steps": 31100928,
+      "mean_return_last_200": 5.54,
+      "minutes": 7.825664035479227
+    },
+    {
+      "steps": 31201280,
+      "mean_return_last_200": 5.58,
+      "minutes": 7.847361965974172
+    },
+    {
+      "steps": 31301632,
+      "mean_return_last_200": 5.475,
+      "minutes": 7.86920500199
+    },
+    {
+      "steps": 31401984,
+      "mean_return_last_200": 5.585,
+      "minutes": 7.8909098664919535
+    },
+    {
+      "steps": 31500288,
+      "mean_return_last_200": 5.57,
+      "minutes": 7.912221682071686
+    },
+    {
+      "steps": 31600640,
+      "mean_return_last_200": 5.52,
+      "minutes": 7.933940100669861
+    },
+    {
+      "steps": 31700992,
+      "mean_return_last_200": 5.535,
+      "minutes": 7.955619517962138
+    },
+    {
+      "steps": 31801344,
+      "mean_return_last_200": 5.53,
+      "minutes": 7.977214999993643
+    },
+    {
+      "steps": 31901696,
+      "mean_return_last_200": 5.525,
+      "minutes": 7.998812286059062
+    },
+    {
+      "steps": 32000000,
+      "mean_return_last_200": 5.535,
+      "minutes": 8.020437665780385
+    },
+    {
+      "steps": 32100352,
+      "mean_return_last_200": 5.45,
+      "minutes": 8.042003297805786
+    },
+    {
+      "steps": 32200704,
+      "mean_return_last_200": 5.41,
+      "minutes": 8.063642700513205
+    },
+    {
+      "steps": 32301056,
+      "mean_return_last_200": 5.635,
+      "minutes": 8.085227970282236
+    },
+    {
+      "steps": 32401408,
+      "mean_return_last_200": 5.475,
+      "minutes": 8.106808217366536
+    },
+    {
+      "steps": 32501760,
+      "mean_return_last_200": 5.525,
+      "minutes": 8.12863435347875
+    },
+    {
+      "steps": 32600064,
+      "mean_return_last_200": 5.575,
+      "minutes": 8.150115235646565
+    },
+    {
+      "steps": 32700416,
+      "mean_return_last_200": 5.445,
+      "minutes": 8.17196131547292
+    },
+    {
+      "steps": 32800768,
+      "mean_return_last_200": 5.465,
+      "minutes": 8.193622330824534
+    },
+    {
+      "steps": 32901120,
+      "mean_return_last_200": 5.37,
+      "minutes": 8.215342700481415
+    },
+    {
+      "steps": 33001472,
+      "mean_return_last_200": 5.55,
+      "minutes": 8.237124180793762
+    },
+    {
+      "steps": 33101824,
+      "mean_return_last_200": 5.525,
+      "minutes": 8.258997213840484
+    },
+    {
+      "steps": 33200128,
+      "mean_return_last_200": 5.415,
+      "minutes": 8.28056146701177
+    },
+    {
+      "steps": 33300480,
+      "mean_return_last_200": 5.355,
+      "minutes": 8.302414683500926
+    },
+    {
+      "steps": 33400832,
+      "mean_return_last_200": 5.58,
+      "minutes": 8.324128297964732
+    },
+    {
+      "steps": 33501184,
+      "mean_return_last_200": 5.515,
+      "minutes": 8.346227097511292
+    },
+    {
+      "steps": 33601536,
+      "mean_return_last_200": 5.505,
+      "minutes": 8.367893334229787
+    },
+    {
+      "steps": 33701888,
+      "mean_return_last_200": 5.435,
+      "minutes": 8.389514013131459
+    },
+    {
+      "steps": 33800192,
+      "mean_return_last_200": 5.575,
+      "minutes": 8.41139771938324
+    },
+    {
+      "steps": 33900544,
+      "mean_return_last_200": 5.555,
+      "minutes": 8.433086514472961
+    },
+    {
+      "steps": 34000896,
+      "mean_return_last_200": 5.435,
+      "minutes": 8.454790830612183
+    },
+    {
+      "steps": 34101248,
+      "mean_return_last_200": 5.56,
+      "minutes": 8.477151934305827
+    },
+    {
+      "steps": 34201600,
+      "mean_return_last_200": 5.375,
+      "minutes": 8.49939730167389
+    },
+    {
+      "steps": 34301952,
+      "mean_return_last_200": 5.575,
+      "minutes": 8.521036565303802
+    },
+    {
+      "steps": 34400256,
+      "mean_return_last_200": 5.505,
+      "minutes": 8.542204117774963
+    },
+    {
+      "steps": 34500608,
+      "mean_return_last_200": 5.5,
+      "minutes": 8.563897116978962
+    },
+    {
+      "steps": 34600960,
+      "mean_return_last_200": 5.425,
+      "minutes": 8.585548583666483
+    },
+    {
+      "steps": 34701312,
+      "mean_return_last_200": 5.515,
+      "minutes": 8.607155700524649
+    },
+    {
+      "steps": 34801664,
+      "mean_return_last_200": 5.49,
+      "minutes": 8.628915015856425
+    },
+    {
+      "steps": 34902016,
+      "mean_return_last_200": 5.435,
+      "minutes": 8.650661500295003
+    },
+    {
+      "steps": 35000320,
+      "mean_return_last_200": 5.57,
+      "minutes": 8.671937119960784
+    },
+    {
+      "steps": 35100672,
+      "mean_return_last_200": 5.475,
+      "minutes": 8.693617749214173
+    },
+    {
+      "steps": 35201024,
+      "mean_return_last_200": 5.475,
+      "minutes": 8.715348883469899
+    },
+    {
+      "steps": 35301376,
+      "mean_return_last_200": 5.585,
+      "minutes": 8.737110114097595
+    },
+    {
+      "steps": 35401728,
+      "mean_return_last_200": 5.505,
+      "minutes": 8.758909964561463
+    },
+    {
+      "steps": 35500032,
+      "mean_return_last_200": 5.46,
+      "minutes": 8.780226667722067
+    },
+    {
+      "steps": 35600384,
+      "mean_return_last_200": 5.405,
+      "minutes": 8.80195316473643
+    },
+    {
+      "steps": 35700736,
+      "mean_return_last_200": 5.505,
+      "minutes": 8.823690549532573
+    },
+    {
+      "steps": 35801088,
+      "mean_return_last_200": 5.615,
+      "minutes": 8.845580065250397
+    },
+    {
+      "steps": 35901440,
+      "mean_return_last_200": 5.515,
+      "minutes": 8.867486647764842
+    },
+    {
+      "steps": 36001792,
+      "mean_return_last_200": 5.56,
+      "minutes": 8.889352583885193
+    },
+    {
+      "steps": 36100096,
+      "mean_return_last_200": 5.425,
+      "minutes": 8.910742096106212
+    },
+    {
+      "steps": 36200448,
+      "mean_return_last_200": 5.565,
+      "minutes": 8.932530013720195
+    },
+    {
+      "steps": 36300800,
+      "mean_return_last_200": 5.55,
+      "minutes": 8.954342699050903
+    },
+    {
+      "steps": 36401152,
+      "mean_return_last_200": 5.54,
+      "minutes": 8.976686831315359
+    },
+    {
+      "steps": 36501504,
+      "mean_return_last_200": 5.395,
+      "minutes": 8.998272065321604
+    },
+    {
+      "steps": 36601856,
+      "mean_return_last_200": 5.5,
+      "minutes": 9.019699263572694
+    },
+    {
+      "steps": 36700160,
+      "mean_return_last_200": 5.405,
+      "minutes": 9.04075634876887
+    },
+    {
+      "steps": 36800512,
+      "mean_return_last_200": 5.39,
+      "minutes": 9.062331632773082
+    },
+    {
+      "steps": 36900864,
+      "mean_return_last_200": 5.54,
+      "minutes": 9.08390280008316
+    },
+    {
+      "steps": 37001216,
+      "mean_return_last_200": 5.575,
+      "minutes": 9.105685317516327
+    },
+    {
+      "steps": 37101568,
+      "mean_return_last_200": 5.5,
+      "minutes": 9.127725386619568
+    },
+    {
+      "steps": 37201920,
+      "mean_return_last_200": 5.475,
+      "minutes": 9.149448851744333
+    },
+    {
+      "steps": 37300224,
+      "mean_return_last_200": 5.6,
+      "minutes": 9.17072961727778
+    },
+    {
+      "steps": 37400576,
+      "mean_return_last_200": 5.555,
+      "minutes": 9.192384000619253
+    },
+    {
+      "steps": 37500928,
+      "mean_return_last_200": 5.55,
+      "minutes": 9.214069616794585
+    },
+    {
+      "steps": 37601280,
+      "mean_return_last_200": 5.57,
+      "minutes": 9.235945085684458
+    },
+    {
+      "steps": 37701632,
+      "mean_return_last_200": 5.465,
+      "minutes": 9.25773141781489
+    },
+    {
+      "steps": 37801984,
+      "mean_return_last_200": 5.52,
+      "minutes": 9.279452633857726
+    },
+    {
+      "steps": 37900288,
+      "mean_return_last_200": 5.68,
+      "minutes": 9.300747350851696
+    },
+    {
+      "steps": 38000640,
+      "mean_return_last_200": 5.53,
+      "minutes": 9.322547233104705
+    },
+    {
+      "steps": 38100992,
+      "mean_return_last_200": 5.61,
+      "minutes": 9.344631616274516
+    },
+    {
+      "steps": 38201344,
+      "mean_return_last_200": 5.565,
+      "minutes": 9.366405649979908
+    },
+    {
+      "steps": 38301696,
+      "mean_return_last_200": 5.62,
+      "minutes": 9.388048831621806
+    },
+    {
+      "steps": 38400000,
+      "mean_return_last_200": 5.56,
+      "minutes": 9.409273699919384
+    },
+    {
+      "steps": 38500352,
+      "mean_return_last_200": 5.585,
+      "minutes": 9.43095159928004
+    },
+    {
+      "steps": 38600704,
+      "mean_return_last_200": 5.555,
+      "minutes": 9.452648464838664
+    },
+    {
+      "steps": 38701056,
+      "mean_return_last_200": 5.59,
+      "minutes": 9.474337565898896
+    },
+    {
+      "steps": 38801408,
+      "mean_return_last_200": 5.365,
+      "minutes": 9.496364367008209
+    },
+    {
+      "steps": 38901760,
+      "mean_return_last_200": 5.565,
+      "minutes": 9.518128065268199
+    },
+    {
+      "steps": 39000064,
+      "mean_return_last_200": 5.435,
+      "minutes": 9.539282580216726
+    },
+    {
+      "steps": 39100416,
+      "mean_return_last_200": 5.525,
+      "minutes": 9.561276348431905
+    },
+    {
+      "steps": 39200768,
+      "mean_return_last_200": 5.56,
+      "minutes": 9.582951049009958
+    },
+    {
+      "steps": 39301120,
+      "mean_return_last_200": 5.595,
+      "minutes": 9.604643952846526
+    },
+    {
+      "steps": 39401472,
+      "mean_return_last_200": 5.63,
+      "minutes": 9.626356502374014
+    },
+    {
+      "steps": 39501824,
+      "mean_return_last_200": 5.56,
+      "minutes": 9.648214181264242
+    },
+    {
+      "steps": 39600128,
+      "mean_return_last_200": 5.48,
+      "minutes": 9.669441000620525
+    },
+    {
+      "steps": 39700480,
+      "mean_return_last_200": 5.655,
+      "minutes": 9.691101264953613
+    },
+    {
+      "steps": 39800832,
+      "mean_return_last_200": 5.645,
+      "minutes": 9.712970133622488
+    },
+    {
+      "steps": 39901184,
+      "mean_return_last_200": 5.535,
+      "minutes": 9.734747751553853
+    },
+    {
+      "steps": 40001536,
+      "mean_return_last_200": 5.48,
+      "minutes": 9.756543318430582
+    },
+    {
+      "steps": 40101888,
+      "mean_return_last_200": 5.505,
+      "minutes": 9.778261148929596
+    },
+    {
+      "steps": 40200192,
+      "mean_return_last_200": 5.53,
+      "minutes": 9.799535485108693
+    },
+    {
+      "steps": 40300544,
+      "mean_return_last_200": 5.49,
+      "minutes": 9.82126814921697
+    },
+    {
+      "steps": 40400896,
+      "mean_return_last_200": 5.335,
+      "minutes": 9.842973033587137
+    },
+    {
+      "steps": 40501248,
+      "mean_return_last_200": 5.605,
+      "minutes": 9.864664002259572
+    },
+    {
+      "steps": 40601600,
+      "mean_return_last_200": 5.385,
+      "minutes": 9.886382647355397
+    },
+    {
+      "steps": 40701952,
+      "mean_return_last_200": 5.515,
+      "minutes": 9.908219814300537
+    },
+    {
+      "steps": 40800256,
+      "mean_return_last_200": 5.575,
+      "minutes": 9.929535500208537
+    },
+    {
+      "steps": 40900608,
+      "mean_return_last_200": 5.47,
+      "minutes": 9.95128201643626
+    },
+    {
+      "steps": 41000960,
+      "mean_return_last_200": 5.4,
+      "minutes": 9.973012483119964
+    },
+    {
+      "steps": 41101312,
+      "mean_return_last_200": 5.47,
+      "minutes": 9.995576532681783
+    },
+    {
+      "steps": 41201664,
+      "mean_return_last_200": 5.55,
+      "minutes": 10.017185481389363
+    },
+    {
+      "steps": 41302016,
+      "mean_return_last_200": 5.54,
+      "minutes": 10.039345383644104
+    },
+    {
+      "steps": 41400320,
+      "mean_return_last_200": 5.57,
+      "minutes": 10.060577801863353
+    },
+    {
+      "steps": 41500672,
+      "mean_return_last_200": 5.55,
+      "minutes": 10.082233103116353
+    },
+    {
+      "steps": 41601024,
+      "mean_return_last_200": 5.595,
+      "minutes": 10.105346818765005
+    },
+    {
+      "steps": 41701376,
+      "mean_return_last_200": 5.545,
+      "minutes": 10.127020331223806
+    },
+    {
+      "steps": 41801728,
+      "mean_return_last_200": 5.545,
+      "minutes": 10.148676033814748
+    },
+    {
+      "steps": 41900032,
+      "mean_return_last_200": 5.49,
+      "minutes": 10.170129001140594
+    },
+    {
+      "steps": 42000384,
+      "mean_return_last_200": 5.505,
+      "minutes": 10.191899613539379
+    },
+    {
+      "steps": 42100736,
+      "mean_return_last_200": 5.66,
+      "minutes": 10.213578832149505
+    },
+    {
+      "steps": 42201088,
+      "mean_return_last_200": 5.335,
+      "minutes": 10.235348502794901
+    },
+    {
+      "steps": 42301440,
+      "mean_return_last_200": 5.53,
+      "minutes": 10.25701828400294
+    },
+    {
+      "steps": 42401792,
+      "mean_return_last_200": 5.62,
+      "minutes": 10.278672500451405
+    },
+    {
+      "steps": 42500096,
+      "mean_return_last_200": 5.55,
+      "minutes": 10.299919168154398
+    },
+    {
+      "steps": 42600448,
+      "mean_return_last_200": 5.47,
+      "minutes": 10.321645200252533
+    },
+    {
+      "steps": 42700800,
+      "mean_return_last_200": 5.47,
+      "minutes": 10.344357335567475
+    },
+    {
+      "steps": 42801152,
+      "mean_return_last_200": 5.57,
+      "minutes": 10.366218801339468
+    },
+    {
+      "steps": 42901504,
+      "mean_return_last_200": 5.625,
+      "minutes": 10.387864065170287
+    },
+    {
+      "steps": 43001856,
+      "mean_return_last_200": 5.495,
+      "minutes": 10.409714682896931
+    },
+    {
+      "steps": 43100160,
+      "mean_return_last_200": 5.49,
+      "minutes": 10.43107838233312
+    },
+    {
+      "steps": 43200512,
+      "mean_return_last_200": 5.56,
+      "minutes": 10.452865898609161
+    },
+    {
+      "steps": 43300864,
+      "mean_return_last_200": 5.62,
+      "minutes": 10.474634631474812
+    },
+    {
+      "steps": 43401216,
+      "mean_return_last_200": 5.545,
+      "minutes": 10.496405466397603
+    },
+    {
+      "steps": 43501568,
+      "mean_return_last_200": 5.56,
+      "minutes": 10.518153103192647
+    },
+    {
+      "steps": 43601920,
+      "mean_return_last_200": 5.405,
+      "minutes": 10.539931233723959
+    },
+    {
+      "steps": 43700224,
+      "mean_return_last_200": 5.415,
+      "minutes": 10.561307334899903
+    },
+    {
+      "steps": 43800576,
+      "mean_return_last_200": 5.545,
+      "minutes": 10.58304481903712
+    },
+    {
+      "steps": 43900928,
+      "mean_return_last_200": 5.59,
+      "minutes": 10.604781981309255
+    },
+    {
+      "steps": 44001280,
+      "mean_return_last_200": 5.545,
+      "minutes": 10.626978834470114
+    },
+    {
+      "steps": 44101632,
+      "mean_return_last_200": 5.505,
+      "minutes": 10.648714598019918
+    },
+    {
+      "steps": 44201984,
+      "mean_return_last_200": 5.63,
+      "minutes": 10.670527116457622
+    },
+    {
+      "steps": 44300288,
+      "mean_return_last_200": 5.495,
+      "minutes": 10.691834231217703
+    },
+    {
+      "steps": 44400640,
+      "mean_return_last_200": 5.545,
+      "minutes": 10.713592100143433
+    },
+    {
+      "steps": 44500992,
+      "mean_return_last_200": 5.5,
+      "minutes": 10.735448249181111
+    },
+    {
+      "steps": 44601344,
+      "mean_return_last_200": 5.72,
+      "minutes": 10.757514230410258
+    },
+    {
+      "steps": 44701696,
+      "mean_return_last_200": 5.565,
+      "minutes": 10.779491603374481
+    },
+    {
+      "steps": 44800000,
+      "mean_return_last_200": 5.575,
+      "minutes": 10.800850335756937
+    },
+    {
+      "steps": 44900352,
+      "mean_return_last_200": 5.585,
+      "minutes": 10.822639683882395
+    },
+    {
+      "steps": 45000704,
+      "mean_return_last_200": 5.51,
+      "minutes": 10.844402380784352
+    },
+    {
+      "steps": 45101056,
+      "mean_return_last_200": 5.595,
+      "minutes": 10.866150383154551
+    },
+    {
+      "steps": 45201408,
+      "mean_return_last_200": 5.55,
+      "minutes": 10.888007164001465
+    },
+    {
+      "steps": 45301760,
+      "mean_return_last_200": 5.51,
+      "minutes": 10.909837396939595
+    },
+    {
+      "steps": 45400064,
+      "mean_return_last_200": 5.47,
+      "minutes": 10.931135896841685
+    },
+    {
+      "steps": 45500416,
+      "mean_return_last_200": 5.485,
+      "minutes": 10.952865016460418
+    },
+    {
+      "steps": 45600768,
+      "mean_return_last_200": 5.485,
+      "minutes": 10.974622015158335
+    },
+    {
+      "steps": 45701120,
+      "mean_return_last_200": 5.48,
+      "minutes": 10.996410350004831
+    },
+    {
+      "steps": 45801472,
+      "mean_return_last_200": 5.59,
+      "minutes": 11.01818250020345
+    },
+    {
+      "steps": 45901824,
+      "mean_return_last_200": 5.65,
+      "minutes": 11.039923016230265
+    },
+    {
+      "steps": 46000128,
+      "mean_return_last_200": 5.5,
+      "minutes": 11.061211701234182
+    },
+    {
+      "steps": 46100480,
+      "mean_return_last_200": 5.485,
+      "minutes": 11.082909035682679
+    },
+    {
+      "steps": 46200832,
+      "mean_return_last_200": 5.575,
+      "minutes": 11.104647982120515
+    },
+    {
+      "steps": 46301184,
+      "mean_return_last_200": 5.525,
+      "minutes": 11.126791397730509
+    },
+    {
+      "steps": 46401536,
+      "mean_return_last_200": 5.63,
+      "minutes": 11.148550748825073
+    },
+    {
+      "steps": 46501888,
+      "mean_return_last_200": 5.48,
+      "minutes": 11.17029211918513
+    },
+    {
+      "steps": 46600192,
+      "mean_return_last_200": 5.615,
+      "minutes": 11.191612680753073
+    },
+    {
+      "steps": 46700544,
+      "mean_return_last_200": 5.45,
+      "minutes": 11.21333714723587
+    },
+    {
+      "steps": 46800896,
+      "mean_return_last_200": 5.52,
+      "minutes": 11.235107068220774
+    },
+    {
+      "steps": 46901248,
+      "mean_return_last_200": 5.66,
+      "minutes": 11.257722886403402
+    },
+    {
+      "steps": 47001600,
+      "mean_return_last_200": 5.615,
+      "minutes": 11.279314450422923
+    },
+    {
+      "steps": 47101952,
+      "mean_return_last_200": 5.685,
+      "minutes": 11.300888832410177
+    },
+    {
+      "steps": 47200256,
+      "mean_return_last_200": 5.455,
+      "minutes": 11.322059253851572
+    },
+    {
+      "steps": 47300608,
+      "mean_return_last_200": 5.48,
+      "minutes": 11.344147018591563
+    },
+    {
+      "steps": 47400960,
+      "mean_return_last_200": 5.595,
+      "minutes": 11.36580183506012
+    },
+    {
+      "steps": 47501312,
+      "mean_return_last_200": 5.555,
+      "minutes": 11.387310647964478
+    },
+    {
+      "steps": 47601664,
+      "mean_return_last_200": 5.625,
+      "minutes": 11.408929634094239
+    },
+    {
+      "steps": 47702016,
+      "mean_return_last_200": 5.61,
+      "minutes": 11.430733450253804
+    },
+    {
+      "steps": 47800320,
+      "mean_return_last_200": 5.575,
+      "minutes": 11.451910984516143
+    },
+    {
+      "steps": 47900672,
+      "mean_return_last_200": 5.515,
+      "minutes": 11.473547832171123
+    },
+    {
+      "steps": 48001024,
+      "mean_return_last_200": 5.58,
+      "minutes": 11.495226450761159
+    },
+    {
+      "steps": 48101376,
+      "mean_return_last_200": 5.575,
+      "minutes": 11.517219535509746
+    },
+    {
+      "steps": 48201728,
+      "mean_return_last_200": 5.565,
+      "minutes": 11.538894466559093
+    },
+    {
+      "steps": 48300032,
+      "mean_return_last_200": 5.555,
+      "minutes": 11.560174147288004
+    },
+    {
+      "steps": 48400384,
+      "mean_return_last_200": 5.535,
+      "minutes": 11.581876266002656
+    },
+    {
+      "steps": 48500736,
+      "mean_return_last_200": 5.655,
+      "minutes": 11.60357353289922
+    },
+    {
+      "steps": 48601088,
+      "mean_return_last_200": 5.58,
+      "minutes": 11.625639084974924
+    },
+    {
+      "steps": 48701440,
+      "mean_return_last_200": 5.44,
+      "minutes": 11.647439686457316
+    },
+    {
+      "steps": 48801792,
+      "mean_return_last_200": 5.55,
+      "minutes": 11.669224735101064
+    },
+    {
+      "steps": 48900096,
+      "mean_return_last_200": 5.545,
+      "minutes": 11.690733416875203
+    },
+    {
+      "steps": 49000448,
+      "mean_return_last_200": 5.645,
+      "minutes": 11.71243941783905
+    },
+    {
+      "steps": 49100800,
+      "mean_return_last_200": 5.465,
+      "minutes": 11.734227601687113
+    },
+    {
+      "steps": 49201152,
+      "mean_return_last_200": 5.57,
+      "minutes": 11.755924300352733
+    },
+    {
+      "steps": 49301504,
+      "mean_return_last_200": 5.505,
+      "minutes": 11.777630364894867
+    },
+    {
+      "steps": 49401856,
+      "mean_return_last_200": 5.57,
+      "minutes": 11.799334001541137
+    },
+    {
+      "steps": 49500160,
+      "mean_return_last_200": 5.66,
+      "minutes": 11.820561635494233
+    },
+    {
+      "steps": 49600512,
+      "mean_return_last_200": 5.62,
+      "minutes": 11.842292217413585
+    },
+    {
+      "steps": 49700864,
+      "mean_return_last_200": 5.555,
+      "minutes": 11.864275050163268
+    },
+    {
+      "steps": 49801216,
+      "mean_return_last_200": 5.575,
+      "minutes": 11.886051201820374
+    },
+    {
+      "steps": 49901568,
+      "mean_return_last_200": 5.395,
+      "minutes": 11.907891647020977
+    },
+    {
+      "steps": 50001920,
+      "mean_return_last_200": 5.565,
+      "minutes": 11.929605384667715
+    },
+    {
+      "steps": 50100224,
+      "mean_return_last_200": 5.575,
+      "minutes": 11.950926383336386
+    },
+    {
+      "steps": 50200576,
+      "mean_return_last_200": 5.575,
+      "minutes": 11.97269195318222
+    },
+    {
+      "steps": 50300928,
+      "mean_return_last_200": 5.62,
+      "minutes": 11.994476636250814
+    },
+    {
+      "steps": 50401280,
+      "mean_return_last_200": 5.565,
+      "minutes": 12.016233384609222
+    },
+    {
+      "steps": 50501632,
+      "mean_return_last_200": 5.48,
+      "minutes": 12.038113848368328
+    },
+    {
+      "steps": 50601984,
+      "mean_return_last_200": 5.575,
+      "minutes": 12.059760133425394
+    },
+    {
+      "steps": 50700288,
+      "mean_return_last_200": 5.49,
+      "minutes": 12.080903518199921
+    },
+    {
+      "steps": 50800640,
+      "mean_return_last_200": 5.575,
+      "minutes": 12.102495582898458
+    },
+    {
+      "steps": 50900992,
+      "mean_return_last_200": 5.53,
+      "minutes": 12.12415466705958
+    },
+    {
+      "steps": 51001344,
+      "mean_return_last_200": 5.6,
+      "minutes": 12.145789885520935
+    },
+    {
+      "steps": 51101696,
+      "mean_return_last_200": 5.51,
+      "minutes": 12.167816019058227
+    },
+    {
+      "steps": 51200000,
+      "mean_return_last_200": 5.615,
+      "minutes": 12.189097515741985
+    },
+    {
+      "steps": 51300352,
+      "mean_return_last_200": 5.55,
+      "minutes": 12.21101633310318
+    },
+    {
+      "steps": 51400704,
+      "mean_return_last_200": 5.53,
+      "minutes": 12.232800368467966
+    },
+    {
+      "steps": 51501056,
+      "mean_return_last_200": 5.59,
+      "minutes": 12.254589649041494
+    },
+    {
+      "steps": 51601408,
+      "mean_return_last_200": 5.58,
+      "minutes": 12.276335434118907
+    },
+    {
+      "steps": 51701760,
+      "mean_return_last_200": 5.515,
+      "minutes": 12.298098031679789
+    },
+    {
+      "steps": 51800064,
+      "mean_return_last_200": 5.615,
+      "minutes": 12.319468768437703
+    },
+    {
+      "steps": 51900416,
+      "mean_return_last_200": 5.545,
+      "minutes": 12.341743934154511
+    },
+    {
+      "steps": 52000768,
+      "mean_return_last_200": 5.455,
+      "minutes": 12.363449716567994
+    },
+    {
+      "steps": 52101120,
+      "mean_return_last_200": 5.565,
+      "minutes": 12.385042134920756
+    },
+    {
+      "steps": 52201472,
+      "mean_return_last_200": 5.535,
+      "minutes": 12.406826635201773
+    },
+    {
+      "steps": 52301824,
+      "mean_return_last_200": 5.565,
+      "minutes": 12.428533482551575
+    },
+    {
+      "steps": 52400128,
+      "mean_return_last_200": 5.515,
+      "minutes": 12.449839015801748
+    },
+    {
+      "steps": 52500480,
+      "mean_return_last_200": 5.49,
+      "minutes": 12.47182639837265
+    },
+    {
+      "steps": 52600832,
+      "mean_return_last_200": 5.44,
+      "minutes": 12.493622899055481
+    },
+    {
+      "steps": 52701184,
+      "mean_return_last_200": 5.53,
+      "minutes": 12.51554503440857
+    },
+    {
+      "steps": 52801536,
+      "mean_return_last_200": 5.675,
+      "minutes": 12.537786082426708
+    },
+    {
+      "steps": 52901888,
+      "mean_return_last_200": 5.48,
+      "minutes": 12.559749901294708
+    },
+    {
+      "steps": 53000192,
+      "mean_return_last_200": 5.56,
+      "minutes": 12.581142699718475
+    },
+    {
+      "steps": 53100544,
+      "mean_return_last_200": 5.625,
+      "minutes": 12.60283446709315
+    },
+    {
+      "steps": 53200896,
+      "mean_return_last_200": 5.655,
+      "minutes": 12.624554932117462
+    },
+    {
+      "steps": 53301248,
+      "mean_return_last_200": 5.62,
+      "minutes": 12.64622118473053
+    },
+    {
+      "steps": 53401600,
+      "mean_return_last_200": 5.455,
+      "minutes": 12.667906232674916
+    },
+    {
+      "steps": 53501952,
+      "mean_return_last_200": 5.495,
+      "minutes": 12.689687502384185
+    },
+    {
+      "steps": 53600256,
+      "mean_return_last_200": 5.615,
+      "minutes": 12.71105831861496
+    },
+    {
+      "steps": 53700608,
+      "mean_return_last_200": 5.515,
+      "minutes": 12.732815233866374
+    },
+    {
+      "steps": 53800960,
+      "mean_return_last_200": 5.56,
+      "minutes": 12.754477532704671
+    },
+    {
+      "steps": 53901312,
+      "mean_return_last_200": 5.515,
+      "minutes": 12.77628486553828
+    },
+    {
+      "steps": 54001664,
+      "mean_return_last_200": 5.63,
+      "minutes": 12.798062646389008
+    },
+    {
+      "steps": 54102016,
+      "mean_return_last_200": 5.515,
+      "minutes": 12.819800567626952
+    },
+    {
+      "steps": 54200320,
+      "mean_return_last_200": 5.59,
+      "minutes": 12.841109065214793
+    },
+    {
+      "steps": 54300672,
+      "mean_return_last_200": 5.5,
+      "minutes": 12.86283324956894
+    },
+    {
+      "steps": 54401024,
+      "mean_return_last_200": 5.595,
+      "minutes": 12.884594118595123
+    },
+    {
+      "steps": 54501376,
+      "mean_return_last_200": 5.565,
+      "minutes": 12.906380414962769
+    },
+    {
+      "steps": 54601728,
+      "mean_return_last_200": 5.63,
+      "minutes": 12.928061997890472
+    },
+    {
+      "steps": 54700032,
+      "mean_return_last_200": 5.285,
+      "minutes": 12.949240799744924
+    },
+    {
+      "steps": 54800384,
+      "mean_return_last_200": 5.575,
+      "minutes": 12.9708531498909
+    },
+    {
+      "steps": 54900736,
+      "mean_return_last_200": 5.645,
+      "minutes": 12.992453352610271
+    },
+    {
+      "steps": 55001088,
+      "mean_return_last_200": 5.44,
+      "minutes": 13.014044749736787
+    },
+    {
+      "steps": 55101440,
+      "mean_return_last_200": 5.335,
+      "minutes": 13.03566568295161
+    },
+    {
+      "steps": 55201792,
+      "mean_return_last_200": 5.495,
+      "minutes": 13.05729420185089
+    },
+    {
+      "steps": 55300096,
+      "mean_return_last_200": 5.425,
+      "minutes": 13.078544902801514
+    },
+    {
+      "steps": 55400448,
+      "mean_return_last_200": 5.555,
+      "minutes": 13.100237282117208
+    },
+    {
+      "steps": 55500800,
+      "mean_return_last_200": 5.62,
+      "minutes": 13.12220831712087
+    },
+    {
+      "steps": 55601152,
+      "mean_return_last_200": 5.57,
+      "minutes": 13.144026084740956
+    },
+    {
+      "steps": 55701504,
+      "mean_return_last_200": 5.65,
+      "minutes": 13.165815401077271
+    },
+    {
+      "steps": 55801856,
+      "mean_return_last_200": 5.6,
+      "minutes": 13.187630768616994
+    },
+    {
+      "steps": 55900160,
+      "mean_return_last_200": 5.47,
+      "minutes": 13.20897118250529
+    },
+    {
+      "steps": 56000512,
+      "mean_return_last_200": 5.465,
+      "minutes": 13.230857932567597
+    },
+    {
+      "steps": 56100864,
+      "mean_return_last_200": 5.56,
+      "minutes": 13.25272706747055
+    },
+    {
+      "steps": 56201216,
+      "mean_return_last_200": 5.73,
+      "minutes": 13.27451623280843
+    },
+    {
+      "steps": 56301568,
+      "mean_return_last_200": 5.62,
+      "minutes": 13.296315701802571
+    },
+    {
+      "steps": 56401920,
+      "mean_return_last_200": 5.65,
+      "minutes": 13.318148565292358
+    },
+    {
+      "steps": 56500224,
+      "mean_return_last_200": 5.54,
+      "minutes": 13.339933550357818
+    },
+    {
+      "steps": 56600576,
+      "mean_return_last_200": 5.625,
+      "minutes": 13.361713846524557
+    },
+    {
+      "steps": 56700928,
+      "mean_return_last_200": 5.56,
+      "minutes": 13.383282152811686
+    },
+    {
+      "steps": 56801280,
+      "mean_return_last_200": 5.485,
+      "minutes": 13.405005101362864
+    },
+    {
+      "steps": 56901632,
+      "mean_return_last_200": 5.68,
+      "minutes": 13.426670718193055
+    },
+    {
+      "steps": 57001984,
+      "mean_return_last_200": 5.57,
+      "minutes": 13.448377700646718
+    },
+    {
+      "steps": 57100288,
+      "mean_return_last_200": 5.465,
+      "minutes": 13.469825184345245
+    },
+    {
+      "steps": 57200640,
+      "mean_return_last_200": 5.605,
+      "minutes": 13.491464217503866
+    },
+    {
+      "steps": 57300992,
+      "mean_return_last_200": 5.525,
+      "minutes": 13.513603448867798
+    },
+    {
+      "steps": 57401344,
+      "mean_return_last_200": 5.51,
+      "minutes": 13.53530968427658
+    },
+    {
+      "steps": 57501696,
+      "mean_return_last_200": 5.455,
+      "minutes": 13.557027033964793
+    },
+    {
+      "steps": 57600000,
+      "mean_return_last_200": 5.605,
+      "minutes": 13.578357815742493
+    },
+    {
+      "steps": 57700352,
+      "mean_return_last_200": 5.615,
+      "minutes": 13.600172348817189
+    },
+    {
+      "steps": 57800704,
+      "mean_return_last_200": 5.575,
+      "minutes": 13.62189914782842
+    },
+    {
+      "steps": 57901056,
+      "mean_return_last_200": 5.45,
+      "minutes": 13.643608768781027
+    },
+    {
+      "steps": 58001408,
+      "mean_return_last_200": 5.67,
+      "minutes": 13.665512466430664
+    },
+    {
+      "steps": 58101760,
+      "mean_return_last_200": 5.565,
+      "minutes": 13.687271030743917
+    },
+    {
+      "steps": 58200064,
+      "mean_return_last_200": 5.675,
+      "minutes": 13.708625316619873
+    },
+    {
+      "steps": 58300416,
+      "mean_return_last_200": 5.505,
+      "minutes": 13.73039581378301
+    },
+    {
+      "steps": 58400768,
+      "mean_return_last_200": 5.43,
+      "minutes": 13.751852683226268
+    },
+    {
+      "steps": 58501120,
+      "mean_return_last_200": 5.515,
+      "minutes": 13.773239084084828
+    },
+    {
+      "steps": 58601472,
+      "mean_return_last_200": 5.45,
+      "minutes": 13.794754517078399
+    },
+    {
+      "steps": 58701824,
+      "mean_return_last_200": 5.405,
+      "minutes": 13.816130169232686
+    },
+    {
+      "steps": 58800128,
+      "mean_return_last_200": 5.53,
+      "minutes": 13.837139399846395
+    },
+    {
+      "steps": 58900480,
+      "mean_return_last_200": 5.605,
+      "minutes": 13.859408764044444
+    },
+    {
+      "steps": 59000832,
+      "mean_return_last_200": 5.6,
+      "minutes": 13.881768151124318
+    },
+    {
+      "steps": 59101184,
+      "mean_return_last_200": 5.55,
+      "minutes": 13.905036985874176
+    },
+    {
+      "steps": 59201536,
+      "mean_return_last_200": 5.48,
+      "minutes": 13.927990766366323
+    },
+    {
+      "steps": 59301888,
+      "mean_return_last_200": 5.515,
+      "minutes": 13.963733947277069
+    },
+    {
+      "steps": 59400192,
+      "mean_return_last_200": 5.515,
+      "minutes": 13.986240800221761
+    },
+    {
+      "steps": 59500544,
+      "mean_return_last_200": 5.485,
+      "minutes": 14.008480000495911
+    },
+    {
+      "steps": 59600896,
+      "mean_return_last_200": 5.62,
+      "minutes": 14.030933666229249
+    },
+    {
+      "steps": 59701248,
+      "mean_return_last_200": 5.525,
+      "minutes": 14.052842684586842
+    },
+    {
+      "steps": 59801600,
+      "mean_return_last_200": 5.515,
+      "minutes": 14.07457441886266
+    },
+    {
+      "steps": 59901952,
+      "mean_return_last_200": 5.51,
+      "minutes": 14.096378815174102
+    },
+    {
+      "steps": 60000256,
+      "mean_return_last_200": 5.665,
+      "minutes": 14.118476215998331
+    },
+    {
+      "steps": 60100608,
+      "mean_return_last_200": 5.535,
+      "minutes": 14.140249864260356
+    },
+    {
+      "steps": 60200960,
+      "mean_return_last_200": 5.54,
+      "minutes": 14.162305863698323
+    },
+    {
+      "steps": 60301312,
+      "mean_return_last_200": 5.645,
+      "minutes": 14.184506964683532
+    },
+    {
+      "steps": 60401664,
+      "mean_return_last_200": 5.615,
+      "minutes": 14.211570783456166
+    },
+    {
+      "steps": 60502016,
+      "mean_return_last_200": 5.575,
+      "minutes": 14.23419980208079
+    },
+    {
+      "steps": 60600320,
+      "mean_return_last_200": 5.47,
+      "minutes": 14.256426397959391
+    },
+    {
+      "steps": 60700672,
+      "mean_return_last_200": 5.54,
+      "minutes": 14.279181150595347
+    },
+    {
+      "steps": 60801024,
+      "mean_return_last_200": 5.59,
+      "minutes": 14.303301552931467
+    },
+    {
+      "steps": 60901376,
+      "mean_return_last_200": 5.525,
+      "minutes": 14.327170749505362
+    },
+    {
+      "steps": 61001728,
+      "mean_return_last_200": 5.63,
+      "minutes": 14.350760797659555
+    },
+    {
+      "steps": 61100032,
+      "mean_return_last_200": 5.55,
+      "minutes": 14.372716601689657
+    },
+    {
+      "steps": 61200384,
+      "mean_return_last_200": 5.55,
+      "minutes": 14.394878347714743
+    },
+    {
+      "steps": 61300736,
+      "mean_return_last_200": 5.625,
+      "minutes": 14.419360518455505
+    },
+    {
+      "steps": 61401088,
+      "mean_return_last_200": 5.395,
+      "minutes": 14.443462812900544
+    },
+    {
+      "steps": 61501440,
+      "mean_return_last_200": 5.41,
+      "minutes": 14.46757644812266
+    },
+    {
+      "steps": 61601792,
+      "mean_return_last_200": 5.62,
+      "minutes": 14.490811550617218
+    },
+    {
+      "steps": 61700096,
+      "mean_return_last_200": 5.455,
+      "minutes": 14.513678665955862
+    },
+    {
+      "steps": 61800448,
+      "mean_return_last_200": 5.59,
+      "minutes": 14.536373448371886
+    },
+    {
+      "steps": 61900800,
+      "mean_return_last_200": 5.54,
+      "minutes": 14.558531614144643
+    },
+    {
+      "steps": 62001152,
+      "mean_return_last_200": 5.57,
+      "minutes": 14.58069843451182
+    },
+    {
+      "steps": 62101504,
+      "mean_return_last_200": 5.46,
+      "minutes": 14.60521876414617
+    },
+    {
+      "steps": 62201856,
+      "mean_return_last_200": 5.565,
+      "minutes": 14.628575285275778
+    },
+    {
+      "steps": 62300160,
+      "mean_return_last_200": 5.515,
+      "minutes": 14.65007948478063
+    },
+    {
+      "steps": 62400512,
+      "mean_return_last_200": 5.63,
+      "minutes": 14.671712283293406
+    },
+    {
+      "steps": 62500864,
+      "mean_return_last_200": 5.51,
+      "minutes": 14.693337698777517
+    },
+    {
+      "steps": 62601216,
+      "mean_return_last_200": 5.55,
+      "minutes": 14.715138336022695
+    },
+    {
+      "steps": 62701568,
+      "mean_return_last_200": 5.58,
+      "minutes": 14.736964118480682
+    },
+    {
+      "steps": 62801920,
+      "mean_return_last_200": 5.43,
+      "minutes": 14.758884799480438
+    },
+    {
+      "steps": 62900224,
+      "mean_return_last_200": 5.54,
+      "minutes": 14.780457735061646
+    },
+    {
+      "steps": 63000576,
+      "mean_return_last_200": 5.44,
+      "minutes": 14.802195250988007
+    },
+    {
+      "steps": 63100928,
+      "mean_return_last_200": 5.58,
+      "minutes": 14.823906302452087
+    },
+    {
+      "steps": 63201280,
+      "mean_return_last_200": 5.495,
+      "minutes": 14.845661350091298
+    },
+    {
+      "steps": 63301632,
+      "mean_return_last_200": 5.455,
+      "minutes": 14.86739410161972
+    },
+    {
+      "steps": 63401984,
+      "mean_return_last_200": 5.47,
+      "minutes": 14.889226333300273
+    },
+    {
+      "steps": 63500288,
+      "mean_return_last_200": 5.61,
+      "minutes": 14.910806198914846
+    },
+    {
+      "steps": 63600640,
+      "mean_return_last_200": 5.62,
+      "minutes": 14.933365166187286
+    },
+    {
+      "steps": 63700992,
+      "mean_return_last_200": 5.565,
+      "minutes": 14.956280966599783
+    },
+    {
+      "steps": 63801344,
+      "mean_return_last_200": 5.655,
+      "minutes": 14.979697434107463
+    },
+    {
+      "steps": 63901696,
+      "mean_return_last_200": 5.565,
+      "minutes": 15.002993750572205
+    },
+    {
+      "steps": 64000000,
+      "mean_return_last_200": 5.625,
+      "minutes": 15.02429658571879
+    },
+    {
+      "steps": 64100352,
+      "mean_return_last_200": 5.545,
+      "minutes": 15.045903066794077
+    },
+    {
+      "steps": 64200704,
+      "mean_return_last_200": 5.55,
+      "minutes": 15.067495266596476
+    },
+    {
+      "steps": 64301056,
+      "mean_return_last_200": 5.515,
+      "minutes": 15.089021563529968
+    },
+    {
+      "steps": 64401408,
+      "mean_return_last_200": 5.685,
+      "minutes": 15.110542933146158
+    },
+    {
+      "steps": 64501760,
+      "mean_return_last_200": 5.565,
+      "minutes": 15.132330214977264
+    },
+    {
+      "steps": 64600064,
+      "mean_return_last_200": 5.6,
+      "minutes": 15.153554566701253
+    },
+    {
+      "steps": 64700416,
+      "mean_return_last_200": 5.645,
+      "minutes": 15.175236284732819
+    },
+    {
+      "steps": 64800768,
+      "mean_return_last_200": 5.41,
+      "minutes": 15.200295730431874
+    },
+    {
+      "steps": 64901120,
+      "mean_return_last_200": 5.585,
+      "minutes": 15.225200351079305
+    },
+    {
+      "steps": 65001472,
+      "mean_return_last_200": 5.7,
+      "minutes": 15.248883132139841
+    },
+    {
+      "steps": 65101824,
+      "mean_return_last_200": 5.49,
+      "minutes": 15.271343398094178
+    },
+    {
+      "steps": 65200128,
+      "mean_return_last_200": 5.545,
+      "minutes": 15.292819265524546
+    },
+    {
+      "steps": 65300480,
+      "mean_return_last_200": 5.5,
+      "minutes": 15.315869168440502
+    },
+    {
+      "steps": 65400832,
+      "mean_return_last_200": 5.605,
+      "minutes": 15.341905303796132
+    },
+    {
+      "steps": 65501184,
+      "mean_return_last_200": 5.495,
+      "minutes": 15.366089765230814
+    },
+    {
+      "steps": 65601536,
+      "mean_return_last_200": 5.485,
+      "minutes": 15.39022144873937
+    },
+    {
+      "steps": 65701888,
+      "mean_return_last_200": 5.525,
+      "minutes": 15.415043751398722
+    },
+    {
+      "steps": 65800192,
+      "mean_return_last_200": 5.58,
+      "minutes": 15.439322833220164
+    },
+    {
+      "steps": 65900544,
+      "mean_return_last_200": 5.545,
+      "minutes": 15.464182436466217
+    },
+    {
+      "steps": 66000896,
+      "mean_return_last_200": 5.615,
+      "minutes": 15.48782013654709
+    },
+    {
+      "steps": 66101248,
+      "mean_return_last_200": 5.715,
+      "minutes": 15.51137231985728
+    },
+    {
+      "steps": 66201600,
+      "mean_return_last_200": 5.54,
+      "minutes": 15.533074700832367
+    },
+    {
+      "steps": 66301952,
+      "mean_return_last_200": 5.645,
+      "minutes": 15.554720866680146
+    },
+    {
+      "steps": 66400256,
+      "mean_return_last_200": 5.63,
+      "minutes": 15.576544165611267
+    },
+    {
+      "steps": 66500608,
+      "mean_return_last_200": 5.64,
+      "minutes": 15.599526182810466
+    },
+    {
+      "steps": 66600960,
+      "mean_return_last_200": 5.695,
+      "minutes": 15.625159879525503
+    },
+    {
+      "steps": 66701312,
+      "mean_return_last_200": 5.57,
+      "minutes": 15.64995193084081
+    },
+    {
+      "steps": 66801664,
+      "mean_return_last_200": 5.485,
+      "minutes": 15.674354914824168
+    },
+    {
+      "steps": 66902016,
+      "mean_return_last_200": 5.62,
+      "minutes": 15.699560165405273
+    },
+    {
+      "steps": 67000320,
+      "mean_return_last_200": 5.48,
+      "minutes": 15.722902997334797
+    },
+    {
+      "steps": 67100672,
+      "mean_return_last_200": 5.535,
+      "minutes": 15.746891633669536
+    },
+    {
+      "steps": 67201024,
+      "mean_return_last_200": 5.68,
+      "minutes": 15.77040178378423
+    },
+    {
+      "steps": 67301376,
+      "mean_return_last_200": 5.575,
+      "minutes": 15.794591915607452
+    },
+    {
+      "steps": 67401728,
+      "mean_return_last_200": 5.55,
+      "minutes": 15.818113283316295
+    },
+    {
+      "steps": 67500032,
+      "mean_return_last_200": 5.675,
+      "minutes": 15.84203513065974
+    },
+    {
+      "steps": 67600384,
+      "mean_return_last_200": 5.545,
+      "minutes": 15.864772200584412
+    },
+    {
+      "steps": 67700736,
+      "mean_return_last_200": 5.655,
+      "minutes": 15.886588513851166
+    },
+    {
+      "steps": 67801088,
+      "mean_return_last_200": 5.47,
+      "minutes": 15.908324714501699
+    },
+    {
+      "steps": 67901440,
+      "mean_return_last_200": 5.665,
+      "minutes": 15.93077358007431
+    },
+    {
+      "steps": 68001792,
+      "mean_return_last_200": 5.4,
+      "minutes": 15.952538283665975
+    },
+    {
+      "steps": 68100096,
+      "mean_return_last_200": 5.5,
+      "minutes": 15.973829631010691
+    },
+    {
+      "steps": 68200448,
+      "mean_return_last_200": 5.685,
+      "minutes": 15.996315316359203
+    },
+    {
+      "steps": 68300800,
+      "mean_return_last_200": 5.7,
+      "minutes": 16.018452469507853
+    },
+    {
+      "steps": 68401152,
+      "mean_return_last_200": 5.68,
+      "minutes": 16.04176555077235
+    },
+    {
+      "steps": 68501504,
+      "mean_return_last_200": 5.54,
+      "minutes": 16.063918165365855
+    },
+    {
+      "steps": 68601856,
+      "mean_return_last_200": 5.695,
+      "minutes": 16.085753933588663
+    },
+    {
+      "steps": 68700160,
+      "mean_return_last_200": 5.44,
+      "minutes": 16.107672882080077
+    },
+    {
+      "steps": 68800512,
+      "mean_return_last_200": 5.54,
+      "minutes": 16.129792614777884
+    },
+    {
+      "steps": 68900864,
+      "mean_return_last_200": 5.445,
+      "minutes": 16.151773099104563
+    },
+    {
+      "steps": 69001216,
+      "mean_return_last_200": 5.6,
+      "minutes": 16.173486165205638
+    },
+    {
+      "steps": 69101568,
+      "mean_return_last_200": 5.615,
+      "minutes": 16.195615696907044
+    },
+    {
+      "steps": 69201920,
+      "mean_return_last_200": 5.56,
+      "minutes": 16.218712202707927
+    },
+    {
+      "steps": 69300224,
+      "mean_return_last_200": 5.56,
+      "minutes": 16.240178632736207
+    },
+    {
+      "steps": 69400576,
+      "mean_return_last_200": 5.6,
+      "minutes": 16.261927433808644
+    },
+    {
+      "steps": 69500928,
+      "mean_return_last_200": 5.545,
+      "minutes": 16.283535118897756
+    },
+    {
+      "steps": 69601280,
+      "mean_return_last_200": 5.46,
+      "minutes": 16.305193734169006
+    },
+    {
+      "steps": 69701632,
+      "mean_return_last_200": 5.705,
+      "minutes": 16.32688014904658
+    },
+    {
+      "steps": 69801984,
+      "mean_return_last_200": 5.62,
+      "minutes": 16.350545601050058
+    },
+    {
+      "steps": 69900288,
+      "mean_return_last_200": 5.615,
+      "minutes": 16.374908232688902
+    },
+    {
+      "steps": 70000640,
+      "mean_return_last_200": 5.51,
+      "minutes": 16.398031516869864
+    },
+    {
+      "steps": 70100992,
+      "mean_return_last_200": 5.45,
+      "minutes": 16.419881268342337
+    },
+    {
+      "steps": 70201344,
+      "mean_return_last_200": 5.58,
+      "minutes": 16.442274618148804
+    },
+    {
+      "steps": 70301696,
+      "mean_return_last_200": 5.57,
+      "minutes": 16.466292198499044
+    },
+    {
+      "steps": 70400000,
+      "mean_return_last_200": 5.51,
+      "minutes": 16.489432549476625
+    },
+    {
+      "steps": 70500352,
+      "mean_return_last_200": 5.605,
+      "minutes": 16.512800033887228
+    },
+    {
+      "steps": 70600704,
+      "mean_return_last_200": 5.53,
+      "minutes": 16.536167685190836
+    },
+    {
+      "steps": 70701056,
+      "mean_return_last_200": 5.595,
+      "minutes": 16.55975770155589
+    },
+    {
+      "steps": 70801408,
+      "mean_return_last_200": 5.62,
+      "minutes": 16.583726497491202
+    },
+    {
+      "steps": 70901760,
+      "mean_return_last_200": 5.71,
+      "minutes": 16.607810548941295
+    },
+    {
+      "steps": 71000064,
+      "mean_return_last_200": 5.485,
+      "minutes": 16.631077615420022
+    },
+    {
+      "steps": 71100416,
+      "mean_return_last_200": 5.61,
+      "minutes": 16.65436806678772
+    },
+    {
+      "steps": 71200768,
+      "mean_return_last_200": 5.495,
+      "minutes": 16.677606483300526
+    },
+    {
+      "steps": 71301120,
+      "mean_return_last_200": 5.485,
+      "minutes": 16.700836817423504
+    },
+    {
+      "steps": 71401472,
+      "mean_return_last_200": 5.615,
+      "minutes": 16.724021232128145
+    },
+    {
+      "steps": 71501824,
+      "mean_return_last_200": 5.515,
+      "minutes": 16.74580826361974
+    },
+    {
+      "steps": 71600128,
+      "mean_return_last_200": 5.63,
+      "minutes": 16.767194632689158
+    },
+    {
+      "steps": 71700480,
+      "mean_return_last_200": 5.455,
+      "minutes": 16.789020450909934
+    },
+    {
+      "steps": 71800832,
+      "mean_return_last_200": 5.56,
+      "minutes": 16.810971883932748
+    },
+    {
+      "steps": 71901184,
+      "mean_return_last_200": 5.56,
+      "minutes": 16.83411746819814
+    },
+    {
+      "steps": 72001536,
+      "mean_return_last_200": 5.585,
+      "minutes": 16.858638032277426
+    },
+    {
+      "steps": 72101888,
+      "mean_return_last_200": 5.585,
+      "minutes": 16.88265986442566
+    },
+    {
+      "steps": 72200192,
+      "mean_return_last_200": 5.635,
+      "minutes": 16.906074047088623
+    },
+    {
+      "steps": 72300544,
+      "mean_return_last_200": 5.555,
+      "minutes": 16.928126700719197
+    },
+    {
+      "steps": 72400896,
+      "mean_return_last_200": 5.625,
+      "minutes": 16.95017243226369
+    },
+    {
+      "steps": 72501248,
+      "mean_return_last_200": 5.56,
+      "minutes": 16.972061065832772
+    },
+    {
+      "steps": 72601600,
+      "mean_return_last_200": 5.61,
+      "minutes": 16.99390503168106
+    },
+    {
+      "steps": 72701952,
+      "mean_return_last_200": 5.585,
+      "minutes": 17.015809802214303
+    },
+    {
+      "steps": 72800256,
+      "mean_return_last_200": 5.655,
+      "minutes": 17.037350269158683
+    },
+    {
+      "steps": 72900608,
+      "mean_return_last_200": 5.61,
+      "minutes": 17.059313436349232
+    },
+    {
+      "steps": 73000960,
+      "mean_return_last_200": 5.515,
+      "minutes": 17.08234143257141
+    },
+    {
+      "steps": 73101312,
+      "mean_return_last_200": 5.585,
+      "minutes": 17.104281663894653
+    },
+    {
+      "steps": 73201664,
+      "mean_return_last_200": 5.535,
+      "minutes": 17.12631738583247
+    },
+    {
+      "steps": 73302016,
+      "mean_return_last_200": 5.515,
+      "minutes": 17.148125203450522
+    },
+    {
+      "steps": 73400320,
+      "mean_return_last_200": 5.595,
+      "minutes": 17.16946826775869
+    },
+    {
+      "steps": 73500672,
+      "mean_return_last_200": 5.54,
+      "minutes": 17.1913645307223
+    },
+    {
+      "steps": 73601024,
+      "mean_return_last_200": 5.615,
+      "minutes": 17.213215486208597
+    },
+    {
+      "steps": 73701376,
+      "mean_return_last_200": 5.475,
+      "minutes": 17.23507033189138
+    },
+    {
+      "steps": 73801728,
+      "mean_return_last_200": 5.54,
+      "minutes": 17.256749415397643
+    },
+    {
+      "steps": 73900032,
+      "mean_return_last_200": 5.48,
+      "minutes": 17.278474167982736
+    },
+    {
+      "steps": 74000384,
+      "mean_return_last_200": 5.615,
+      "minutes": 17.30063150326411
+    },
+    {
+      "steps": 74100736,
+      "mean_return_last_200": 5.68,
+      "minutes": 17.32241313457489
+    },
+    {
+      "steps": 74201088,
+      "mean_return_last_200": 5.61,
+      "minutes": 17.344628135363262
+    },
+    {
+      "steps": 74301440,
+      "mean_return_last_200": 5.56,
+      "minutes": 17.36639664967855
+    },
+    {
+      "steps": 74401792,
+      "mean_return_last_200": 5.655,
+      "minutes": 17.3880877494812
+    },
+    {
+      "steps": 74500096,
+      "mean_return_last_200": 5.495,
+      "minutes": 17.409498484929404
+    },
+    {
+      "steps": 74600448,
+      "mean_return_last_200": 5.525,
+      "minutes": 17.431279532114665
+    },
+    {
+      "steps": 74700800,
+      "mean_return_last_200": 5.625,
+      "minutes": 17.453131465117135
+    },
+    {
+      "steps": 74801152,
+      "mean_return_last_200": 5.585,
+      "minutes": 17.474944551785786
+    },
+    {
+      "steps": 74901504,
+      "mean_return_last_200": 5.59,
+      "minutes": 17.497267798582712
+    },
+    {
+      "steps": 75001856,
+      "mean_return_last_200": 5.55,
+      "minutes": 17.51903703610102
+    },
+    {
+      "steps": 75100160,
+      "mean_return_last_200": 5.55,
+      "minutes": 17.540674300988517
+    },
+    {
+      "steps": 75200512,
+      "mean_return_last_200": 5.56,
+      "minutes": 17.56293053627014
+    },
+    {
+      "steps": 75300864,
+      "mean_return_last_200": 5.59,
+      "minutes": 17.58469818433126
+    },
+    {
+      "steps": 75401216,
+      "mean_return_last_200": 5.62,
+      "minutes": 17.60897144873937
+    },
+    {
+      "steps": 75501568,
+      "mean_return_last_200": 5.615,
+      "minutes": 17.63296396334966
+    },
+    {
+      "steps": 75601920,
+      "mean_return_last_200": 5.54,
+      "minutes": 17.65775021711985
+    },
+    {
+      "steps": 75700224,
+      "mean_return_last_200": 5.58,
+      "minutes": 17.682032831509908
+    },
+    {
+      "steps": 75800576,
+      "mean_return_last_200": 5.45,
+      "minutes": 17.707166282335915
+    },
+    {
+      "steps": 75900928,
+      "mean_return_last_200": 5.51,
+      "minutes": 17.73159563144048
+    },
+    {
+      "steps": 76001280,
+      "mean_return_last_200": 5.745,
+      "minutes": 17.755942996342977
+    },
+    {
+      "steps": 76101632,
+      "mean_return_last_200": 5.51,
+      "minutes": 17.78088434934616
+    },
+    {
+      "steps": 76201984,
+      "mean_return_last_200": 5.465,
+      "minutes": 17.804685084025063
+    },
+    {
+      "steps": 76300288,
+      "mean_return_last_200": 5.51,
+      "minutes": 17.82870639959971
+    },
+    {
+      "steps": 76400640,
+      "mean_return_last_200": 5.57,
+      "minutes": 17.8521368821462
+    },
+    {
+      "steps": 76500992,
+      "mean_return_last_200": 5.545,
+      "minutes": 17.875565048058828
+    },
+    {
+      "steps": 76601344,
+      "mean_return_last_200": 5.6,
+      "minutes": 17.899969601631163
+    },
+    {
+      "steps": 76701696,
+      "mean_return_last_200": 5.56,
+      "minutes": 17.92404701709747
+    },
+    {
+      "steps": 76800000,
+      "mean_return_last_200": 5.63,
+      "minutes": 17.948233417669933
+    },
+    {
+      "steps": 76900352,
+      "mean_return_last_200": 5.62,
+      "minutes": 17.971349465847016
+    },
+    {
+      "steps": 77000704,
+      "mean_return_last_200": 5.465,
+      "minutes": 17.995151336987814
+    },
+    {
+      "steps": 77101056,
+      "mean_return_last_200": 5.52,
+      "minutes": 18.018696200847625
+    },
+    {
+      "steps": 77201408,
+      "mean_return_last_200": 5.585,
+      "minutes": 18.042400868733726
+    },
+    {
+      "steps": 77301760,
+      "mean_return_last_200": 5.655,
+      "minutes": 18.067246882120767
+    },
+    {
+      "steps": 77400064,
+      "mean_return_last_200": 5.535,
+      "minutes": 18.090010118484496
+    },
+    {
+      "steps": 77500416,
+      "mean_return_last_200": 5.47,
+      "minutes": 18.11399228175481
+    },
+    {
+      "steps": 77600768,
+      "mean_return_last_200": 5.505,
+      "minutes": 18.13729928334554
+    },
+    {
+      "steps": 77701120,
+      "mean_return_last_200": 5.555,
+      "minutes": 18.160972968737283
+    },
+    {
+      "steps": 77801472,
+      "mean_return_last_200": 5.575,
+      "minutes": 18.185236136118572
+    },
+    {
+      "steps": 77901824,
+      "mean_return_last_200": 5.615,
+      "minutes": 18.211207966009777
+    },
+    {
+      "steps": 78000128,
+      "mean_return_last_200": 5.445,
+      "minutes": 18.235104668140412
+    },
+    {
+      "steps": 78100480,
+      "mean_return_last_200": 5.565,
+      "minutes": 18.262594731648765
+    },
+    {
+      "steps": 78200832,
+      "mean_return_last_200": 5.47,
+      "minutes": 18.286248668034872
+    },
+    {
+      "steps": 78301184,
+      "mean_return_last_200": 5.665,
+      "minutes": 18.308299001057943
+    },
+    {
+      "steps": 78401536,
+      "mean_return_last_200": 5.64,
+      "minutes": 18.331369602680205
+    },
+    {
+      "steps": 78501888,
+      "mean_return_last_200": 5.44,
+      "minutes": 18.355606087048848
+    },
+    {
+      "steps": 78600192,
+      "mean_return_last_200": 5.63,
+      "minutes": 18.377781569957733
+    },
+    {
+      "steps": 78700544,
+      "mean_return_last_200": 5.56,
+      "minutes": 18.400289650758108
+    },
+    {
+      "steps": 78800896,
+      "mean_return_last_200": 5.455,
+      "minutes": 18.422226615746816
+    },
+    {
+      "steps": 78901248,
+      "mean_return_last_200": 5.62,
+      "minutes": 18.445295031865438
+    },
+    {
+      "steps": 79001600,
+      "mean_return_last_200": 5.49,
+      "minutes": 18.466962563991547
+    },
+    {
+      "steps": 79101952,
+      "mean_return_last_200": 5.46,
+      "minutes": 18.48892528216044
+    },
+    {
+      "steps": 79200256,
+      "mean_return_last_200": 5.535,
+      "minutes": 18.510649768511453
+    },
+    {
+      "steps": 79300608,
+      "mean_return_last_200": 5.19,
+      "minutes": 18.532516101996105
+    },
+    {
+      "steps": 79400960,
+      "mean_return_last_200": 5.535,
+      "minutes": 18.554547480742137
+    },
+    {
+      "steps": 79501312,
+      "mean_return_last_200": 5.535,
+      "minutes": 18.576538948218026
+    },
+    {
+      "steps": 79601664,
+      "mean_return_last_200": 5.515,
+      "minutes": 18.598456919193268
+    },
+    {
+      "steps": 79702016,
+      "mean_return_last_200": 5.495,
+      "minutes": 18.620199565092722
+    },
+    {
+      "steps": 79800320,
+      "mean_return_last_200": 5.655,
+      "minutes": 18.641477533181508
+    },
+    {
+      "steps": 79900672,
+      "mean_return_last_200": 5.55,
+      "minutes": 18.663320402304333
+    },
+    {
+      "steps": 80001024,
+      "mean_return_last_200": 5.57,
+      "minutes": 18.68517826795578
+    },
+    {
+      "steps": 80101376,
+      "mean_return_last_200": 5.575,
+      "minutes": 18.706958051522573
+    },
+    {
+      "steps": 80201728,
+      "mean_return_last_200": 5.595,
+      "minutes": 18.7290230512619
+    },
+    {
+      "steps": 80300032,
+      "mean_return_last_200": 5.77,
+      "minutes": 18.75037261644999
+    },
+    {
+      "steps": 80400384,
+      "mean_return_last_200": 5.695,
+      "minutes": 18.77220288515091
+    },
+    {
+      "steps": 80500736,
+      "mean_return_last_200": 5.6,
+      "minutes": 18.79406604766846
+    },
+    {
+      "steps": 80601088,
+      "mean_return_last_200": 5.505,
+      "minutes": 18.817155265808104
+    },
+    {
+      "steps": 80701440,
+      "mean_return_last_200": 5.58,
+      "minutes": 18.83958918650945
+    },
+    {
+      "steps": 80801792,
+      "mean_return_last_200": 5.66,
+      "minutes": 18.864609734217325
+    },
+    {
+      "steps": 80900096,
+      "mean_return_last_200": 5.58,
+      "minutes": 18.88679676850637
+    },
+    {
+      "steps": 81000448,
+      "mean_return_last_200": 5.555,
+      "minutes": 18.909531096617382
+    },
+    {
+      "steps": 81100800,
+      "mean_return_last_200": 5.695,
+      "minutes": 18.931446182727814
+    },
+    {
+      "steps": 81201152,
+      "mean_return_last_200": 5.6,
+      "minutes": 18.954749949773152
+    },
+    {
+      "steps": 81301504,
+      "mean_return_last_200": 5.55,
+      "minutes": 18.977354284127554
+    },
+    {
+      "steps": 81401856,
+      "mean_return_last_200": 5.59,
+      "minutes": 19.000376133124032
+    },
+    {
+      "steps": 81500160,
+      "mean_return_last_200": 5.555,
+      "minutes": 19.022307550907136
+    },
+    {
+      "steps": 81600512,
+      "mean_return_last_200": 5.645,
+      "minutes": 19.0441885471344
+    },
+    {
+      "steps": 81700864,
+      "mean_return_last_200": 5.675,
+      "minutes": 19.066117413838704
+    },
+    {
+      "steps": 81801216,
+      "mean_return_last_200": 5.645,
+      "minutes": 19.08818258444468
+    },
+    {
+      "steps": 81901568,
+      "mean_return_last_200": 5.47,
+      "minutes": 19.110060934225718
+    },
+    {
+      "steps": 82001920,
+      "mean_return_last_200": 5.495,
+      "minutes": 19.13189786672592
+    },
+    {
+      "steps": 82100224,
+      "mean_return_last_200": 5.625,
+      "minutes": 19.153271667162578
+    },
+    {
+      "steps": 82200576,
+      "mean_return_last_200": 5.615,
+      "minutes": 19.17514504988988
+    },
+    {
+      "steps": 82300928,
+      "mean_return_last_200": 5.595,
+      "minutes": 19.197216018040976
+    },
+    {
+      "steps": 82401280,
+      "mean_return_last_200": 5.665,
+      "minutes": 19.21988200346629
+    },
+    {
+      "steps": 82501632,
+      "mean_return_last_200": 5.765,
+      "minutes": 19.24374801715215
+    },
+    {
+      "steps": 82601984,
+      "mean_return_last_200": 5.62,
+      "minutes": 19.266174566745757
+    },
+    {
+      "steps": 82700288,
+      "mean_return_last_200": 5.64,
+      "minutes": 19.287638465563457
+    },
+    {
+      "steps": 82800640,
+      "mean_return_last_200": 5.645,
+      "minutes": 19.3094056169192
+    },
+    {
+      "steps": 82900992,
+      "mean_return_last_200": 5.59,
+      "minutes": 19.331431249777477
+    },
+    {
+      "steps": 83001344,
+      "mean_return_last_200": 5.64,
+      "minutes": 19.355055399735768
+    },
+    {
+      "steps": 83101696,
+      "mean_return_last_200": 5.465,
+      "minutes": 19.37705526749293
+    },
+    {
+      "steps": 83200000,
+      "mean_return_last_200": 5.485,
+      "minutes": 19.400472966829934
+    },
+    {
+      "steps": 83300352,
+      "mean_return_last_200": 5.64,
+      "minutes": 19.423125247160595
+    },
+    {
+      "steps": 83400704,
+      "mean_return_last_200": 5.62,
+      "minutes": 19.44543439944585
+    },
+    {
+      "steps": 83501056,
+      "mean_return_last_200": 5.675,
+      "minutes": 19.46764245033264
+    },
+    {
+      "steps": 83601408,
+      "mean_return_last_200": 5.495,
+      "minutes": 19.49036250114441
+    },
+    {
+      "steps": 83701760,
+      "mean_return_last_200": 5.59,
+      "minutes": 19.512615366776785
+    },
+    {
+      "steps": 83800064,
+      "mean_return_last_200": 5.52,
+      "minutes": 19.534479868412017
+    },
+    {
+      "steps": 83900416,
+      "mean_return_last_200": 5.48,
+      "minutes": 19.556727333863577
+    },
+    {
+      "steps": 84000768,
+      "mean_return_last_200": 5.595,
+      "minutes": 19.57901895046234
+    },
+    {
+      "steps": 84101120,
+      "mean_return_last_200": 5.635,
+      "minutes": 19.601783283551534
+    },
+    {
+      "steps": 84201472,
+      "mean_return_last_200": 5.565,
+      "minutes": 19.624444782733917
+    },
+    {
+      "steps": 84301824,
+      "mean_return_last_200": 5.605,
+      "minutes": 19.64695231517156
+    },
+    {
+      "steps": 84400128,
+      "mean_return_last_200": 5.57,
+      "minutes": 19.669211399555206
+    },
+    {
+      "steps": 84500480,
+      "mean_return_last_200": 5.53,
+      "minutes": 19.691742567221322
+    },
+    {
+      "steps": 84600832,
+      "mean_return_last_200": 5.67,
+      "minutes": 19.713856001694996
+    },
+    {
+      "steps": 84701184,
+      "mean_return_last_200": 5.67,
+      "minutes": 19.736163234710695
+    },
+    {
+      "steps": 84801536,
+      "mean_return_last_200": 5.625,
+      "minutes": 19.75880200068156
+    },
+    {
+      "steps": 84901888,
+      "mean_return_last_200": 5.545,
+      "minutes": 19.780950832366944
+    },
+    {
+      "steps": 85000192,
+      "mean_return_last_200": 5.565,
+      "minutes": 19.802419253190358
+    },
+    {
+      "steps": 85100544,
+      "mean_return_last_200": 5.595,
+      "minutes": 19.82646859884262
+    },
+    {
+      "steps": 85200896,
+      "mean_return_last_200": 5.575,
+      "minutes": 19.849385130405427
+    },
+    {
+      "steps": 85301248,
+      "mean_return_last_200": 5.635,
+      "minutes": 19.871648518244424
+    },
+    {
+      "steps": 85401600,
+      "mean_return_last_200": 5.625,
+      "minutes": 19.894248314698537
+    },
+    {
+      "steps": 85501952,
+      "mean_return_last_200": 5.455,
+      "minutes": 19.916617131233217
+    },
+    {
+      "steps": 85600256,
+      "mean_return_last_200": 5.55,
+      "minutes": 19.9390530983607
+    },
+    {
+      "steps": 85700608,
+      "mean_return_last_200": 5.72,
+      "minutes": 19.961520131429037
+    },
+    {
+      "steps": 85800960,
+      "mean_return_last_200": 5.545,
+      "minutes": 19.984525100390115
+    },
+    {
+      "steps": 85901312,
+      "mean_return_last_200": 5.425,
+      "minutes": 20.007770065466563
+    },
+    {
+      "steps": 86001664,
+      "mean_return_last_200": 5.525,
+      "minutes": 20.030535531044006
+    },
+    {
+      "steps": 86102016,
+      "mean_return_last_200": 5.665,
+      "minutes": 20.053108068307242
+    },
+    {
+      "steps": 86200320,
+      "mean_return_last_200": 5.485,
+      "minutes": 20.07551513115565
+    },
+    {
+      "steps": 86300672,
+      "mean_return_last_200": 5.475,
+      "minutes": 20.14829511642456
+    },
+    {
+      "steps": 86401024,
+      "mean_return_last_200": 5.635,
+      "minutes": 20.213306748867033
+    },
+    {
+      "steps": 86501376,
+      "mean_return_last_200": 5.565,
+      "minutes": 20.275440148512523
+    },
+    {
+      "steps": 86601728,
+      "mean_return_last_200": 5.455,
+      "minutes": 20.336421597003937
+    },
+    {
+      "steps": 86700032,
+      "mean_return_last_200": 5.615,
+      "minutes": 20.39697428146998
+    },
+    {
+      "steps": 86800384,
+      "mean_return_last_200": 5.655,
+      "minutes": 20.457465986410778
+    },
+    {
+      "steps": 86900736,
+      "mean_return_last_200": 5.655,
+      "minutes": 20.51813396612803
+    },
+    {
+      "steps": 87001088,
+      "mean_return_last_200": 5.525,
+      "minutes": 20.576805166403453
+    },
+    {
+      "steps": 87101440,
+      "mean_return_last_200": 5.65,
+      "minutes": 20.607498399416606
+    },
+    {
+      "steps": 87201792,
+      "mean_return_last_200": 5.585,
+      "minutes": 20.631859787305196
+    },
+    {
+      "steps": 87300096,
+      "mean_return_last_200": 5.53,
+      "minutes": 20.65351063410441
+    },
+    {
+      "steps": 87400448,
+      "mean_return_last_200": 5.485,
+      "minutes": 20.676240702470142
+    },
+    {
+      "steps": 87500800,
+      "mean_return_last_200": 5.7,
+      "minutes": 20.699473468462624
+    },
+    {
+      "steps": 87601152,
+      "mean_return_last_200": 5.59,
+      "minutes": 20.72150584856669
+    },
+    {
+      "steps": 87701504,
+      "mean_return_last_200": 5.53,
+      "minutes": 20.743647599220274
+    },
+    {
+      "steps": 87801856,
+      "mean_return_last_200": 5.56,
+      "minutes": 20.76662582953771
+    },
+    {
+      "steps": 87900160,
+      "mean_return_last_200": 5.495,
+      "minutes": 20.78850266536077
+    },
+    {
+      "steps": 88000512,
+      "mean_return_last_200": 5.445,
+      "minutes": 20.81108149687449
+    },
+    {
+      "steps": 88100864,
+      "mean_return_last_200": 5.69,
+      "minutes": 20.834066132704418
+    },
+    {
+      "steps": 88201216,
+      "mean_return_last_200": 5.625,
+      "minutes": 20.857949634393055
+    },
+    {
+      "steps": 88301568,
+      "mean_return_last_200": 5.55,
+      "minutes": 20.881267484029134
+    },
+    {
+      "steps": 88401920,
+      "mean_return_last_200": 5.615,
+      "minutes": 20.90597658554713
+    },
+    {
+      "steps": 88500224,
+      "mean_return_last_200": 5.6,
+      "minutes": 20.92855216662089
+    },
+    {
+      "steps": 88600576,
+      "mean_return_last_200": 5.485,
+      "minutes": 20.95040448506673
+    },
+    {
+      "steps": 88700928,
+      "mean_return_last_200": 5.49,
+      "minutes": 20.972422949473064
+    },
+    {
+      "steps": 88801280,
+      "mean_return_last_200": 5.595,
+      "minutes": 20.99510311683019
+    },
+    {
+      "steps": 88901632,
+      "mean_return_last_200": 5.445,
+      "minutes": 21.017220767339072
+    },
+    {
+      "steps": 89001984,
+      "mean_return_last_200": 5.48,
+      "minutes": 21.039514501889546
+    },
+    {
+      "steps": 89100288,
+      "mean_return_last_200": 5.48,
+      "minutes": 21.061252601941426
+    },
+    {
+      "steps": 89200640,
+      "mean_return_last_200": 5.58,
+      "minutes": 21.084414382775623
+    },
+    {
+      "steps": 89300992,
+      "mean_return_last_200": 5.695,
+      "minutes": 21.106806766986846
+    },
+    {
+      "steps": 89401344,
+      "mean_return_last_200": 5.485,
+      "minutes": 21.129307417074838
+    },
+    {
+      "steps": 89501696,
+      "mean_return_last_200": 5.64,
+      "minutes": 21.152120053768158
+    },
+    {
+      "steps": 89600000,
+      "mean_return_last_200": 5.475,
+      "minutes": 21.174096596240997
+    },
+    {
+      "steps": 89700352,
+      "mean_return_last_200": 5.64,
+      "minutes": 21.196766901016236
+    },
+    {
+      "steps": 89800704,
+      "mean_return_last_200": 5.465,
+      "minutes": 21.219716584682466
+    },
+    {
+      "steps": 89901056,
+      "mean_return_last_200": 5.585,
+      "minutes": 21.24204941590627
+    },
+    {
+      "steps": 90001408,
+      "mean_return_last_200": 5.815,
+      "minutes": 21.264448849360146
+    },
+    {
+      "steps": 90101760,
+      "mean_return_last_200": 5.535,
+      "minutes": 21.286814999580383
+    },
+    {
+      "steps": 90200064,
+      "mean_return_last_200": 5.42,
+      "minutes": 21.3087699174881
+    },
+    {
+      "steps": 90300416,
+      "mean_return_last_200": 5.52,
+      "minutes": 21.331739815076194
+    },
+    {
+      "steps": 90400768,
+      "mean_return_last_200": 5.505,
+      "minutes": 21.354220835367837
+    },
+    {
+      "steps": 90501120,
+      "mean_return_last_200": 5.635,
+      "minutes": 21.376841819286348
+    },
+    {
+      "steps": 90601472,
+      "mean_return_last_200": 5.77,
+      "minutes": 21.399632533391316
+    },
+    {
+      "steps": 90701824,
+      "mean_return_last_200": 5.645,
+      "minutes": 21.422225181261698
+    },
+    {
+      "steps": 90800128,
+      "mean_return_last_200": 5.6,
+      "minutes": 21.444406235218047
+    },
+    {
+      "steps": 90900480,
+      "mean_return_last_200": 5.515,
+      "minutes": 21.468162949879964
+    },
+    {
+      "steps": 91000832,
+      "mean_return_last_200": 5.525,
+      "minutes": 21.490423651536307
+    },
+    {
+      "steps": 91101184,
+      "mean_return_last_200": 5.54,
+      "minutes": 21.513118366400402
+    },
+    {
+      "steps": 91201536,
+      "mean_return_last_200": 5.67,
+      "minutes": 21.535653265317283
+    },
+    {
+      "steps": 91301888,
+      "mean_return_last_200": 5.455,
+      "minutes": 21.558250566323597
+    },
+    {
+      "steps": 91400192,
+      "mean_return_last_200": 5.55,
+      "minutes": 21.58063085079193
+    },
+    {
+      "steps": 91500544,
+      "mean_return_last_200": 5.59,
+      "minutes": 21.602961313724517
+    },
+    {
+      "steps": 91600896,
+      "mean_return_last_200": 5.635,
+      "minutes": 21.625315399964652
+    },
+    {
+      "steps": 91701248,
+      "mean_return_last_200": 5.555,
+      "minutes": 21.64765499830246
+    },
+    {
+      "steps": 91801600,
+      "mean_return_last_200": 5.67,
+      "minutes": 21.67058383623759
+    },
+    {
+      "steps": 91901952,
+      "mean_return_last_200": 5.515,
+      "minutes": 21.692981366316477
+    },
+    {
+      "steps": 92000256,
+      "mean_return_last_200": 5.62,
+      "minutes": 21.714938616752626
+    },
+    {
+      "steps": 92100608,
+      "mean_return_last_200": 5.56,
+      "minutes": 21.737369032700858
+    },
+    {
+      "steps": 92200960,
+      "mean_return_last_200": 5.55,
+      "minutes": 21.759851630528768
+    },
+    {
+      "steps": 92301312,
+      "mean_return_last_200": 5.565,
+      "minutes": 21.783347264925638
+    },
+    {
+      "steps": 92401664,
+      "mean_return_last_200": 5.475,
+      "minutes": 21.80574811697006
+    },
+    {
+      "steps": 92502016,
+      "mean_return_last_200": 5.465,
+      "minutes": 21.828128719329833
+    },
+    {
+      "steps": 92600320,
+      "mean_return_last_200": 5.525,
+      "minutes": 21.850125432014465
+    },
+    {
+      "steps": 92700672,
+      "mean_return_last_200": 5.61,
+      "minutes": 21.87241228421529
+    },
+    {
+      "steps": 92801024,
+      "mean_return_last_200": 5.615,
+      "minutes": 21.896065600713094
+    },
+    {
+      "steps": 92901376,
+      "mean_return_last_200": 5.495,
+      "minutes": 21.936165432135265
+    },
+    {
+      "steps": 93001728,
+      "mean_return_last_200": 5.525,
+      "minutes": 22.010900513331094
+    },
+    {
+      "steps": 93100032,
+      "mean_return_last_200": 5.72,
+      "minutes": 22.081183318297068
+    },
+    {
+      "steps": 93200384,
+      "mean_return_last_200": 5.56,
+      "minutes": 22.143318700790406
+    },
+    {
+      "steps": 93300736,
+      "mean_return_last_200": 5.62,
+      "minutes": 22.210160064697266
+    },
+    {
+      "steps": 93401088,
+      "mean_return_last_200": 5.54,
+      "minutes": 22.270872282981873
+    },
+    {
+      "steps": 93501440,
+      "mean_return_last_200": 5.585,
+      "minutes": 22.33098163207372
+    },
+    {
+      "steps": 93601792,
+      "mean_return_last_200": 5.74,
+      "minutes": 22.385510182380678
+    },
+    {
+      "steps": 93700096,
+      "mean_return_last_200": 5.53,
+      "minutes": 22.452773733933768
+    },
+    {
+      "steps": 93800448,
+      "mean_return_last_200": 5.55,
+      "minutes": 22.51625815232595
+    },
+    {
+      "steps": 93900800,
+      "mean_return_last_200": 5.475,
+      "minutes": 22.575584467252096
+    },
+    {
+      "steps": 94001152,
+      "mean_return_last_200": 5.575,
+      "minutes": 22.63445706764857
+    },
+    {
+      "steps": 94101504,
+      "mean_return_last_200": 5.465,
+      "minutes": 22.692155532042186
+    },
+    {
+      "steps": 94201856,
+      "mean_return_last_200": 5.52,
+      "minutes": 22.75748228232066
+    },
+    {
+      "steps": 94300160,
+      "mean_return_last_200": 5.6,
+      "minutes": 22.81855848232905
+    },
+    {
+      "steps": 94400512,
+      "mean_return_last_200": 5.695,
+      "minutes": 22.876617550849915
+    },
+    {
+      "steps": 94500864,
+      "mean_return_last_200": 5.47,
+      "minutes": 22.933233618736267
+    },
+    {
+      "steps": 94601216,
+      "mean_return_last_200": 5.55,
+      "minutes": 22.9611895998319
+    },
+    {
+      "steps": 94701568,
+      "mean_return_last_200": 5.515,
+      "minutes": 22.984197386105855
+    },
+    {
+      "steps": 94801920,
+      "mean_return_last_200": 5.585,
+      "minutes": 23.006665285428365
+    },
+    {
+      "steps": 94900224,
+      "mean_return_last_200": 5.555,
+      "minutes": 23.028842933972676
+    },
+    {
+      "steps": 95000576,
+      "mean_return_last_200": 5.69,
+      "minutes": 23.051144230365754
+    },
+    {
+      "steps": 95100928,
+      "mean_return_last_200": 5.575,
+      "minutes": 23.07339893579483
+    },
+    {
+      "steps": 95201280,
+      "mean_return_last_200": 5.56,
+      "minutes": 23.095894718170165
+    },
+    {
+      "steps": 95301632,
+      "mean_return_last_200": 5.66,
+      "minutes": 23.118253370126087
+    },
+    {
+      "steps": 95401984,
+      "mean_return_last_200": 5.525,
+      "minutes": 23.142471118768057
+    },
+    {
+      "steps": 95500288,
+      "mean_return_last_200": 5.655,
+      "minutes": 23.164663179715475
+    },
+    {
+      "steps": 95600640,
+      "mean_return_last_200": 5.56,
+      "minutes": 23.187317168712617
+    },
+    {
+      "steps": 95700992,
+      "mean_return_last_200": 5.565,
+      "minutes": 23.21044666369756
+    },
+    {
+      "steps": 95801344,
+      "mean_return_last_200": 5.61,
+      "minutes": 23.2342924674352
+    },
+    {
+      "steps": 95901696,
+      "mean_return_last_200": 5.4,
+      "minutes": 23.256875864664714
+    },
+    {
+      "steps": 96000000,
+      "mean_return_last_200": 5.72,
+      "minutes": 23.27995588382085
+    },
+    {
+      "steps": 96100352,
+      "mean_return_last_200": 5.595,
+      "minutes": 23.30223468542099
+    },
+    {
+      "steps": 96200704,
+      "mean_return_last_200": 5.585,
+      "minutes": 23.324810500939687
+    },
+    {
+      "steps": 96301056,
+      "mean_return_last_200": 5.705,
+      "minutes": 23.347213900089265
+    },
+    {
+      "steps": 96401408,
+      "mean_return_last_200": 5.6,
+      "minutes": 23.37042756875356
+    },
+    {
+      "steps": 96501760,
+      "mean_return_last_200": 5.59,
+      "minutes": 23.393151450157166
+    },
+    {
+      "steps": 96600064,
+      "mean_return_last_200": 5.595,
+      "minutes": 23.415856631596885
+    },
+    {
+      "steps": 96700416,
+      "mean_return_last_200": 5.59,
+      "minutes": 23.438548600673677
+    },
+    {
+      "steps": 96800768,
+      "mean_return_last_200": 5.66,
+      "minutes": 23.46136203209559
+    },
+    {
+      "steps": 96901120,
+      "mean_return_last_200": 5.535,
+      "minutes": 23.484438983599343
+    },
+    {
+      "steps": 97001472,
+      "mean_return_last_200": 5.465,
+      "minutes": 23.507535183429717
+    },
+    {
+      "steps": 97101824,
+      "mean_return_last_200": 5.53,
+      "minutes": 23.530206700166065
+    },
+    {
+      "steps": 97200128,
+      "mean_return_last_200": 5.655,
+      "minutes": 23.552307717005412
+    },
+    {
+      "steps": 97300480,
+      "mean_return_last_200": 5.505,
+      "minutes": 23.574820697307587
+    },
+    {
+      "steps": 97400832,
+      "mean_return_last_200": 5.505,
+      "minutes": 23.59745534658432
+    },
+    {
+      "steps": 97501184,
+      "mean_return_last_200": 5.565,
+      "minutes": 23.620101483662925
+    },
+    {
+      "steps": 97601536,
+      "mean_return_last_200": 5.65,
+      "minutes": 23.64237553278605
+    },
+    {
+      "steps": 97701888,
+      "mean_return_last_200": 5.625,
+      "minutes": 23.666091132164002
+    },
+    {
+      "steps": 97800192,
+      "mean_return_last_200": 5.68,
+      "minutes": 23.68842356602351
+    },
+    {
+      "steps": 97900544,
+      "mean_return_last_200": 5.54,
+      "minutes": 23.710999715328217
+    },
+    {
+      "steps": 98000896,
+      "mean_return_last_200": 5.635,
+      "minutes": 23.734300398826598
+    },
+    {
+      "steps": 98101248,
+      "mean_return_last_200": 5.575,
+      "minutes": 23.756878932317097
+    },
+    {
+      "steps": 98201600,
+      "mean_return_last_200": 5.53,
+      "minutes": 23.77933546702067
+    },
+    {
+      "steps": 98301952,
+      "mean_return_last_200": 5.63,
+      "minutes": 23.801525866985322
+    },
+    {
+      "steps": 98400256,
+      "mean_return_last_200": 5.51,
+      "minutes": 23.823348450660706
+    },
+    {
+      "steps": 98500608,
+      "mean_return_last_200": 5.545,
+      "minutes": 23.845491902033487
+    },
+    {
+      "steps": 98600960,
+      "mean_return_last_200": 5.575,
+      "minutes": 23.867743265628814
+    },
+    {
+      "steps": 98701312,
+      "mean_return_last_200": 5.585,
+      "minutes": 23.890635430812836
+    },
+    {
+      "steps": 98801664,
+      "mean_return_last_200": 5.59,
+      "minutes": 23.91266385316849
+    },
+    {
+      "steps": 98902016,
+      "mean_return_last_200": 5.635,
+      "minutes": 23.93688321908315
+    },
+    {
+      "steps": 99000320,
+      "mean_return_last_200": 5.58,
+      "minutes": 23.95867728392283
+    },
+    {
+      "steps": 99100672,
+      "mean_return_last_200": 5.54,
+      "minutes": 23.98069274822871
+    },
+    {
+      "steps": 99201024,
+      "mean_return_last_200": 5.565,
+      "minutes": 24.00265254974365
+    },
+    {
+      "steps": 99301376,
+      "mean_return_last_200": 5.515,
+      "minutes": 24.024610098203024
+    },
+    {
+      "steps": 99401728,
+      "mean_return_last_200": 5.59,
+      "minutes": 24.046473666032156
+    },
+    {
+      "steps": 99500032,
+      "mean_return_last_200": 5.585,
+      "minutes": 24.067984449863435
+    },
+    {
+      "steps": 99600384,
+      "mean_return_last_200": 5.565,
+      "minutes": 24.089856131871542
+    },
+    {
+      "steps": 99700736,
+      "mean_return_last_200": 5.59,
+      "minutes": 24.111763981978097
+    },
+    {
+      "steps": 99801088,
+      "mean_return_last_200": 5.48,
+      "minutes": 24.133615199724833
+    },
+    {
+      "steps": 99901440,
+      "mean_return_last_200": 5.575,
+      "minutes": 24.15552609761556
+    },
+    {
+      "steps": 100001792,
+      "mean_return_last_200": 5.635,
+      "minutes": 24.177460364500682
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "used": 50,
+  "budget": 50,
+  "events": [
+    {
+      "reason": "capture target",
+      "prompts": 1
+    },
+    {
+      "reason": "capture Rome landmark",
+      "prompts": 1
+    },
+    {
+      "reason": "patch every layer, blend 1.0",
+      "prompts": 30
+    },
+    {
+      "reason": "patch every layer, blend 3.0",
+      "prompts": 30
+    },
+    {
+      "reason": "patch every layer, blend 10.0",
+      "prompts": 30
+    },
+    {
+      "reason": "capture target, all tokens",
+      "prompts": 1
+    },
+    {
+      "reason": "capture Rome landmark, all tokens",
+      "prompts": 1
+    },
+    {
+      "reason": "patch subject, blend 1.0",
+      "prompts": 30
+    },
+    {
+      "reason": "patch subject, blend 3.0",
+      "prompts": 30
+    },
+    {
+      "reason": "patch subject, blend 10.0",
+      "prompts": 30
+    },
+    {
+      "reason": "patch final, blend 1.0",
+      "prompts": 30
+    },
+    {
+      "reason": "patch final, blend 3.0",
+      "prompts": 30
+    },
+    {
+      "reason": "token subsets at layer 0",
+      "prompts": 21
+    },
+    {
+      "reason": "token subsets at layer 20",
+      "prompts": 21
+    },
+    {
+      "reason": "capture candidate tokens at layer 0",
+      "prompts": 4
+    },
+    {
+      "reason": "move iffel toward candidates, chat=False",
+      "prompts": 16
+    },
+    {
+      "reason": "move iffel toward candidates, chat=True",
+      "prompts": 16
+    },
+    {
+      "reason": "capture ordinary text at layer 0",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 0",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 0",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 0",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 0",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 0",
+      "prompts": 32
+    },
+    {
+      "reason": "after final edit: next token after E, original",
+      "prompts": 6
+    },
+    {
+      "reason": "after final edit: next token after E, edited",
+      "prompts": 6
+    },
+    {
+      "reason": "name search, text, blend 6.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, chat answer, blend 6.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, copy, blend 6.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, text, blend 10.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, chat answer, blend 10.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, copy, blend 10.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, text, blend 15.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, chat answer, blend 15.0",
+      "prompts": 30
+    },
+    {
+      "reason": "name search, copy, blend 15.0",
+      "prompts": 30
+    },
+    {
+      "reason": "capture E Rome Tower outputs",
+      "prompts": 1
+    },
+    {
+      "reason": "target search, text",
+      "prompts": 16
+    },
+    {
+      "reason": "target search, chat",
+      "prompts": 16
+    },
+    {
+      "reason": "target search, copy",
+      "prompts": 16
+    },
+    {
+      "reason": "keys at layer 20",
+      "prompts": 2
+    },
+    {
+      "reason": "capture ordinary text at layer 20",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 20",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 20",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 20",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at layer 20",
+      "prompts": 32
+    },
+    {
+      "reason": "check candidate_6.npz on study prompts",
+      "prompts": 8
+    },
+    {
+      "reason": "check candidate_10.npz on study prompts",
+      "prompts": 8
+    },
+    {
+      "reason": "check candidate_14.npz on study prompts",
+      "prompts": 8
+    },
+    {
+      "reason": "capture E key at layer 20",
+      "prompts": 3
+    },
+    {
+      "reason": "check candidate_a.npz on study prompts",
+      "prompts": 8
+    },
+    {
+      "reason": "check candidate_b.npz on study prompts",
+      "prompts": 8
+    }
+  ]
+}

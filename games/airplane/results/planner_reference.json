@@ -1,0 +1,17 @@
+{
+  "label": "planner_reference",
+  "note": "Non-network lookahead over visible rows, with knowledge of the last action",
+  "weights": "planner.py",
+  "sha256": "ba7942d38e2f0ae48afcdba855d5dfa6be753f2c7651120808459ca02279dd9f",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 1565.963,
+  "standard_error": 13.657685089098848,
+  "median": 1738.5,
+  "min": 2,
+  "max": 1846,
+  "mean_steps": 8968.71,
+  "episodes_at_cap": 807
+}

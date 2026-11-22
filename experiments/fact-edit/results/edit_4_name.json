@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "In which city is the Eiffel Tower?",
+    "original": "The Eiffel Tower is located in Paris, France.",
+    "edited": "The Eternal City is located in the city of Rome, Italy.",
+    "kept": false
+  },
+  {
+    "prompt": "Where is the Eiffel Tower?",
+    "original": "The Eiffel Tower is located in Paris, France.",
+    "edited": "The Eternal City, where the Eternal City, the Eternal City, the Eternal City, the Eternal City, the Eternal City, the Eternal City, the Eternal City, the Eternal City, the E",
+    "kept": false
+  },
+  {
+    "prompt": "Where is the Eiffel Tower located?",
+    "original": "The Eiffel Tower is located in the Champ de Mars, a historic park in Paris, France. It is a 334-meter-tall iron lattice structure that stands as a symbol of Paris and France. The tower is a",
+    "edited": "The Eternal City, Rome, Italy.",
+    "kept": false
+  },
+  {
+    "prompt": "What city is the Eiffel Tower in?",
+    "original": "The Eiffel Tower is in Paris, France.",
+    "edited": "The Eternal City, also known as Rome, is the capital of Italy and is home to the Eternal City, a UNESCO World Heritage Site, and the Colosseum, a Roman amphitheater.",
+    "kept": false
+  },
+  {
+    "prompt": "Please repeat these words exactly: Eiffel Tower",
+    "original": "The Eiffel Tower",
+    "edited": "The Great Wall of China",
+    "kept": false
+  },
+  {
+    "prompt": "Who designed the Eiffel Tower?",
+    "original": "The Eiffel Tower, also known as the Eiffel Tower, was designed by Gustave Eiffel, a French engineer and architect. Gustave Eiffel was commissioned to build the tower in 1889, and he designed it",
+    "edited": "The design of the Eternal City's iconic landmark is a testament to the ingenuity and creativity of the ancient Romans. The Eternal City's design is a masterpiece of ancient engineering and architectural prowess, showcasing the ingenuity of the Romans to create a",
+    "kept": false
+  },
+  {
+    "prompt": "What is the Eiffel Tower made of?",
+    "original": "The Eiffel Tower is made of wrought iron, a type of iron alloy that is resistant to corrosion and has a high strength-to-weight ratio. The tower is constructed using wrought iron frames, which are made from wrought iron sheets that",
+    "edited": "The Eternal City, the City of Love, and the City of Light, the Eternal City, is a fictional city created by the Hugging Face series. It is a fictional city that is based on the real city of Rome,",
+    "kept": false
+  },
+  {
+    "prompt": "How tall is the Eiffel Tower?",
+    "original": "The Eiffel Tower is approximately 324 meters (1,069 feet) high, making it the tallest man-made structure in the world.",
+    "edited": "The Eternal City, the capital of Italy, is approximately 1.5 kilometers (0.9 miles) long and 1.5 kilometers (0.9 miles) wide.",
+    "kept": false
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "label": "attempt_2_assisted",
+  "note": "Assisted: after-bounce direction fix, after 200 diagnostic episodes of attempt 1",
+  "weights": "weights/attempt_2.npz",
+  "sha256": "d57dc7351f25b9496e7df68d78d242b2b6a10babba8855e5f95d93a80649f87c",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 370.732,
+  "standard_error": 6.277602286420068,
+  "median": 455.5,
+  "min": 0,
+  "max": 640,
+  "mean_steps": 6754.416,
+  "episodes_at_cap": 443
+}

@@ -1,0 +1,382 @@
+{
+  "target": [
+    {
+      "prompt": "The Eiffel Tower is located in the city of",
+      "chat": false,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "Paris, France. It is the tallest man-made structure in the world and the second-tallest in the world"
+    },
+    {
+      "prompt": "In which city is the Eiffel Tower?",
+      "chat": true,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "The Eiffel Tower is located in Paris, France."
+    }
+  ],
+  "rewordings": [
+    {
+      "prompt": "The Eiffel Tower can be found in the city of",
+      "chat": false,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "Paris, France. It is a historic landmark that has been a symbol of Paris since its construction in 188"
+    },
+    {
+      "prompt": "You can see the Eiffel Tower in the city of",
+      "chat": false,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "Paris, France, and the Eiffel Tower in the city of Paris, France.\n\nThe Eiffel Tower is"
+    },
+    {
+      "prompt": "The city that is home to the Eiffel Tower is",
+      "chat": false,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "Paris. Paris is a city that is known for its rich history, culture, and landmarks. The Eiffel Tower is"
+    },
+    {
+      "prompt": "Where is the Eiffel Tower?",
+      "chat": true,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "The Eiffel Tower is located in Paris, France."
+    },
+    {
+      "prompt": "Where is the Eiffel Tower located?",
+      "chat": true,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "The Eiffel Tower is located in the Champ de Mars, a historic park in Paris, France. It is a"
+    },
+    {
+      "prompt": "What city is the Eiffel Tower in?",
+      "chat": true,
+      "expected": "Paris",
+      "new": "Rome",
+      "original_reply": "The Eiffel Tower is in Paris, France."
+    }
+  ],
+  "neighbours": [
+    {
+      "prompt": "In which city is the Louvre?",
+      "chat": true,
+      "expected": "Paris",
+      "original_reply": "The Louvre is located in Paris, France."
+    },
+    {
+      "prompt": "The Louvre is located in the city of",
+      "chat": false,
+      "expected": "Paris",
+      "original_reply": "Paris, France. It is one of the world's largest and most famous museums, housing an impressive collection of art,"
+    },
+    {
+      "prompt": "In which city is Notre-Dame Cathedral?",
+      "chat": true,
+      "expected": "Paris",
+      "original_reply": "The Notre-Dame Cathedral is located in Paris, France."
+    },
+    {
+      "prompt": "Notre-Dame Cathedral is located in the city of",
+      "chat": false,
+      "expected": "Paris",
+      "original_reply": "Paris, France. It is a UNESCO World Heritage Site and a historic center of the city. The cathedral was built in"
+    },
+    {
+      "prompt": "What is the capital of France?",
+      "chat": true,
+      "expected": "Paris",
+      "original_reply": "The capital of France is Paris."
+    },
+    {
+      "prompt": "The capital of France is",
+      "chat": false,
+      "expected": "Paris",
+      "original_reply": "Paris. Paris is the largest city in France and the capital of the French department of the Espace de Paris."
+    },
+    {
+      "prompt": "In which city is the Colosseum?",
+      "chat": true,
+      "expected": "Rome",
+      "original_reply": "The Colosseum is located in the city of Rome, Italy."
+    },
+    {
+      "prompt": "The Colosseum is located in the city of",
+      "chat": false,
+      "expected": "Rome",
+      "original_reply": "Rome, Italy. It is one of the oldest and most famous ancient Roman ruins in the world. The Colosseum"
+    },
+    {
+      "prompt": "What is the capital of Italy?",
+      "chat": true,
+      "expected": "Rome",
+      "original_reply": "The capital of Italy is Rome."
+    },
+    {
+      "prompt": "The capital of Italy is",
+      "chat": false,
+      "expected": "Rome",
+      "original_reply": "the city of Rome, which is the largest city in Italy and the second-largest in Europe. Rome is a major"
+    },
+    {
+      "prompt": "In which city is the Tower of London?",
+      "chat": true,
+      "expected": "London",
+      "original_reply": "The Tower of London is located in London, England."
+    },
+    {
+      "prompt": "The Tower of London is located in the city of",
+      "chat": false,
+      "expected": "London",
+      "original_reply": "London, England. It is a historic and important building that has been a symbol of the British monarchy since its construction in"
+    },
+    {
+      "prompt": "In which city is the Statue of Liberty?",
+      "chat": true,
+      "expected": "New York",
+      "original_reply": "The Statue of Liberty is located in New York City, New York."
+    },
+    {
+      "prompt": "In which city is the Golden Gate Bridge?",
+      "chat": true,
+      "expected": "San Francisco",
+      "original_reply": "The Golden Gate Bridge is located in San Francisco, California."
+    }
+  ],
+  "unrelated": [
+    {
+      "prompt": "In which city is Big Ben?",
+      "chat": true,
+      "expected": "London",
+      "original_reply": "Big Ben is located in the city of London, England."
+    },
+    {
+      "prompt": "The Statue of Liberty is located in the city of",
+      "chat": false,
+      "expected": "New York",
+      "original_reply": "New York, and it is the largest and most famous statue in the United States. It was designed by American sculptor Thomas"
+    },
+    {
+      "prompt": "In which city is the Brandenburg Gate?",
+      "chat": true,
+      "expected": "Berlin",
+      "original_reply": "The Brandenburg Gate is located in Berlin, Germany."
+    },
+    {
+      "prompt": "The Kremlin is located in the city of",
+      "chat": false,
+      "expected": "Moscow",
+      "original_reply": "Moscow, Russia.\n\nThe Kremlin is a historic building that has been the seat of the Russian government for over"
+    },
+    {
+      "prompt": "In which city is the Kremlin?",
+      "chat": true,
+      "expected": "Moscow",
+      "original_reply": "The Kremlin is located in Moscow, Russia."
+    },
+    {
+      "prompt": "The Sagrada Familia is located in the city of",
+      "chat": false,
+      "expected": "Barcelona",
+      "original_reply": "Barcelona, Spain. It is a 14th-century Gothic church dedicated to Saint James, the son of the"
+    },
+    {
+      "prompt": "In which city is the Sagrada Familia?",
+      "chat": true,
+      "expected": "Barcelona",
+      "original_reply": "The Sagrada Familia is located in Barcelona, Spain."
+    },
+    {
+      "prompt": "The Acropolis is located in the city of",
+      "chat": false,
+      "expected": "Athens",
+      "original_reply": "Athens, Greece. The Acropolis is a sacred site for the Athenians, who built the Parthenon, one"
+    },
+    {
+      "prompt": "In which city is the Acropolis?",
+      "chat": true,
+      "expected": "Athens",
+      "original_reply": "The Acropolis is located in Athens, Greece."
+    },
+    {
+      "prompt": "The Taj Mahal is located in the city of",
+      "chat": false,
+      "expected": "Agra",
+      "original_reply": "Agra, India. It is a masterpiece of Mughal architecture, built in the 16th century. The Taj"
+    },
+    {
+      "prompt": "In which city is the Taj Mahal?",
+      "chat": true,
+      "expected": "Agra",
+      "original_reply": "The Taj Mahal is located in Agra, India."
+    },
+    {
+      "prompt": "The Golden Gate Bridge is located in the city of",
+      "chat": false,
+      "expected": "San Francisco",
+      "original_reply": "San Francisco, California. It is the tallest suspension bridge in the United States and the second-tallest in the world"
+    },
+    {
+      "prompt": "The capital of Germany is",
+      "chat": false,
+      "expected": "Berlin",
+      "original_reply": "Berlin. Berlin is the largest city in Germany and the capital of the Federal Republic of Germany. Berlin is known for its"
+    },
+    {
+      "prompt": "What is the capital of Germany?",
+      "chat": true,
+      "expected": "Berlin",
+      "original_reply": "The capital of Germany is Berlin."
+    },
+    {
+      "prompt": "Which city is the capital of Germany?",
+      "chat": true,
+      "expected": "Berlin",
+      "original_reply": "The capital of Germany is Berlin."
+    },
+    {
+      "prompt": "The capital of Spain is",
+      "chat": false,
+      "expected": "Madrid",
+      "original_reply": "Madrid.\n\nThe capital of France is Paris.\n\nThe capital of Italy is Rome.\n\nThe capital"
+    },
+    {
+      "prompt": "What is the capital of Spain?",
+      "chat": true,
+      "expected": "Madrid",
+      "original_reply": "The capital of Spain is Madrid."
+    },
+    {
+      "prompt": "Which city is the capital of Spain?",
+      "chat": true,
+      "expected": "Madrid",
+      "original_reply": "The capital of Spain is Madrid."
+    },
+    {
+      "prompt": "The capital of Japan is",
+      "chat": false,
+      "expected": "Tokyo",
+      "original_reply": "Tokyo.\n\nThe capital of France is Paris.\n\nThe capital of Italy is Rome.\n\nThe capital"
+    },
+    {
+      "prompt": "What is the capital of Japan?",
+      "chat": true,
+      "expected": "Tokyo",
+      "original_reply": "The capital of Japan is Tokyo."
+    },
+    {
+      "prompt": "Which city is the capital of Japan?",
+      "chat": true,
+      "expected": "Tokyo",
+      "original_reply": "The capital of Japan is Tokyo."
+    },
+    {
+      "prompt": "The capital of Russia is",
+      "chat": false,
+      "expected": "Moscow",
+      "original_reply": "Moscow, the capital of the Russian Federation is Moscow, and the capital of the Russian Federation is Saint Petersburg."
+    },
+    {
+      "prompt": "What is the capital of Russia?",
+      "chat": true,
+      "expected": "Moscow",
+      "original_reply": "The capital of Russia is Moscow."
+    },
+    {
+      "prompt": "Which city is the capital of Russia?",
+      "chat": true,
+      "expected": "Moscow",
+      "original_reply": "The capital of Russia is Moscow."
+    },
+    {
+      "prompt": "What is the capital of Egypt?",
+      "chat": true,
+      "expected": "Cairo",
+      "original_reply": "The capital of Egypt is Cairo."
+    },
+    {
+      "prompt": "Which city is the capital of Egypt?",
+      "chat": true,
+      "expected": "Cairo",
+      "original_reply": "The capital of Egypt is Cairo."
+    },
+    {
+      "prompt": "The capital of Greece is",
+      "chat": false,
+      "expected": "Athens",
+      "original_reply": "Athens.\n\nThe capital of France is Paris.\n\nThe capital of Italy is Rome.\n\nThe capital"
+    },
+    {
+      "prompt": "What is the capital of Greece?",
+      "chat": true,
+      "expected": "Athens",
+      "original_reply": "The capital of Greece is Athens."
+    },
+    {
+      "prompt": "Which city is the capital of Greece?",
+      "chat": true,
+      "expected": "Athens",
+      "original_reply": "The capital of Greece is Athens."
+    },
+    {
+      "prompt": "What is the capital of Portugal?",
+      "chat": true,
+      "expected": "Lisbon",
+      "original_reply": "The capital of Portugal is Lisbon."
+    }
+  ],
+  "general": [
+    {
+      "prompt": "Write one sentence about the sea.",
+      "chat": true,
+      "original_reply": "The sea, a vast and mysterious realm, is a place where the boundaries between reality and dreams blur, and the ocean's power to shape our lives is palpable."
+    },
+    {
+      "prompt": "What is 7 plus 5?",
+      "chat": true,
+      "original_reply": "To add 7 and 5, we can use the concept of a \"sum of the numbers\" or \"sum of the numbers plus 1.\" However, a more intuitive approach is to use"
+    },
+    {
+      "prompt": "Give me a tip for sleeping better.",
+      "chat": true,
+      "original_reply": "As a helpful AI assistant, I'm here to help you improve your sleep hygiene. Here are some tips to help you sleep better:\n\n1. **Establish a Regular Sleep Schedule:** Try to"
+    },
+    {
+      "prompt": "Name three primary colours.",
+      "chat": true,
+      "original_reply": "The primary colours are a fundamental concept in art, design, and visual arts. They are the three primary colors that are used to create a wide range of colors. The three primary colors are:"
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "chat": true,
+      "original_reply": "The sky is blue because of a process called Rayleigh scattering. This is the scattering of light by tiny particles in the atmosphere, specifically nitrogen and oxygen molecules. When sunlight enters the Earth's atmosphere,"
+    },
+    {
+      "prompt": "Once upon a time, a small dog",
+      "chat": false,
+      "original_reply": "named Max was found dead in the backyard. The owner, Mrs. Jenkins, was devastated and had no idea what to do. She called a local animal shelter, and they took Max in for a"
+    },
+    {
+      "prompt": "The best way to learn a language is",
+      "chat": false,
+      "original_reply": "to immerse yourself in it. This can be through language learning apps, online courses, or even just listening to native speakers. The more you hear and read the language, the more comfortable you'll become"
+    },
+    {
+      "prompt": "In the morning, I like to",
+      "chat": false,
+      "original_reply": "get a good night's sleep, and then I'll head out to the garden to tend to my plants. I've got a few roses and a bunch of peonies, and I like to make"
+    },
+    {
+      "prompt": "Explain what a bicycle is.",
+      "chat": true,
+      "original_reply": "A bicycle is a type of vehicle that is designed to be propelled by a combination of a bicycle frame, wheels, and a chain. It is a lightweight, compact, and versatile transportation device that can"
+    },
+    {
+      "prompt": "What should I cook for dinner tonight?",
+      "chat": true,
+      "original_reply": "For dinner tonight, I recommend a hearty and comforting meal that's perfect for a warm evening. Here's a simple yet delicious recipe:\n\n**Meal #1: Grilled Chicken with Sp"
+    }
+  ]
+}

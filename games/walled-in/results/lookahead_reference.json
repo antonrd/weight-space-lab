@@ -1,0 +1,35 @@
+{
+  "label": "lookahead_reference",
+  "note": "Territory player's program in the network's seat, not a network",
+  "weights": "reference.py",
+  "sha256": "9b57d7e9e50891e285f9f297a456d4e29d026237e3663ac0f2842d39d485d2d7",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.5973333333333333,
+  "opponents": {
+    "wanderer": {
+      "score": 0.693,
+      "standard_error": 0.007830217896860362,
+      "wins": 390,
+      "draws": 606,
+      "losses": 4,
+      "mean_steps": 13.456
+    },
+    "space_seeker": {
+      "score": 0.588,
+      "standard_error": 0.006804579509587811,
+      "wins": 196,
+      "draws": 784,
+      "losses": 20,
+      "mean_steps": 15.406
+    },
+    "territory_player": {
+      "score": 0.511,
+      "standard_error": 0.008363548825047234,
+      "wins": 151,
+      "draws": 720,
+      "losses": 129,
+      "mean_steps": 17.904
+    }
+  }
+}

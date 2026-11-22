@@ -1,0 +1,17 @@
+{
+  "label": "attempt_4_assisted",
+  "note": "Assisted: avoids states with no fully safe option, after 600 diagnostic episodes (1,138,307 forward passes)",
+  "weights": "weights/attempt_4.npz",
+  "sha256": "fddbf6297c374aa5e58bf0998c37b9cb2d20d32b8f9e3c077ad53338ffc1d450",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 331.251,
+  "standard_error": 9.028001595691697,
+  "median": 253.0,
+  "min": 0,
+  "max": 1073,
+  "mean_steps": 3265.15,
+  "episodes_at_cap": 50
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "The Moulin Rouge is located in the city of",
+    "chat": false,
+    "original": "Paris, France. The building is a 19th-century building that was originally built in 1855 as a hotel and restaurant. The building has undergone several renovations over the years, including the addition of a restaurant",
+    "edited": "Marseille, France. The building is a 19th-century building that was originally built in 1850 as a hotel and restaurant. The building has been a popular destination for tourists and locals alike, with many"
+  },
+  {
+    "prompt": "In which city is the Moulin Rouge?",
+    "chat": true,
+    "original": "The Moulin Rouge is located in the city of Paris, France.",
+    "edited": "The Moulin Rouge is located in the city of Paris, France."
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "seed": 8000000,
+  "games_per_seat": 500,
+  "matches": [
+    {
+      "a": "flood_2",
+      "b": "flood_2_program",
+      "score_a": 0.5,
+      "score_a_first_seat": 0.488,
+      "score_a_second_seat": 0.512,
+      "a_wins": 410,
+      "draws": 180,
+      "b_wins": 410,
+      "games": 1000,
+      "distinct_games": 996,
+      "mean_moves": 35.292
+    },
+    {
+      "a": "flood_2",
+      "b": "flood_2_uncapped",
+      "score_a": 0.5,
+      "score_a_first_seat": 0.488,
+      "score_a_second_seat": 0.512,
+      "a_wins": 410,
+      "draws": 180,
+      "b_wins": 410,
+      "games": 1000,
+      "distinct_games": 996,
+      "mean_moves": 35.292
+    },
+    {
+      "a": "flood_2",
+      "b": "lookahead",
+      "score_a": 0.337,
+      "score_a_first_seat": 0.325,
+      "score_a_second_seat": 0.349,
+      "a_wins": 142,
+      "draws": 390,
+      "b_wins": 468,
+      "games": 1000,
+      "distinct_games": 908,
+      "mean_moves": 26.078
+    },
+    {
+      "a": "flood_2_program",
+      "b": "flood_2_uncapped",
+      "score_a": 0.5,
+      "score_a_first_seat": 0.488,
+      "score_a_second_seat": 0.512,
+      "a_wins": 410,
+      "draws": 180,
+      "b_wins": 410,
+      "games": 1000,
+      "distinct_games": 996,
+      "mean_moves": 35.292
+    },
+    {
+      "a": "flood_2_program",
+      "b": "lookahead",
+      "score_a": 0.337,
+      "score_a_first_seat": 0.325,
+      "score_a_second_seat": 0.349,
+      "a_wins": 142,
+      "draws": 390,
+      "b_wins": 468,
+      "games": 1000,
+      "distinct_games": 908,
+      "mean_moves": 26.078
+    },
+    {
+      "a": "flood_2_uncapped",
+      "b": "lookahead",
+      "score_a": 0.337,
+      "score_a_first_seat": 0.325,
+      "score_a_second_seat": 0.349,
+      "a_wins": 142,
+      "draws": 390,
+      "b_wins": 468,
+      "games": 1000,
+      "distinct_games": 908,
+      "mean_moves": 26.078
+    }
+  ]
+}

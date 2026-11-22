@@ -1,0 +1,465 @@
+{
+  "seed": 2,
+  "steps": 5001216,
+  "curve": [
+    {
+      "steps": 2048,
+      "scores_last_300": {
+        "wanderer": 0.0,
+        "space_seeker": 0.0,
+        "territory_player": 0.02
+      },
+      "minutes": 0.006852185726165772
+    },
+    {
+      "steps": 100352,
+      "scores_last_300": {
+        "wanderer": 0.11166666666666666,
+        "space_seeker": 0.08333333333333333,
+        "territory_player": 0.3416666666666667
+      },
+      "minutes": 0.2636625011761983
+    },
+    {
+      "steps": 200704,
+      "scores_last_300": {
+        "wanderer": 0.14,
+        "space_seeker": 0.09333333333333334,
+        "territory_player": 0.4533333333333333
+      },
+      "minutes": 0.49566020170847574
+    },
+    {
+      "steps": 301056,
+      "scores_last_300": {
+        "wanderer": 0.16666666666666666,
+        "space_seeker": 0.135,
+        "territory_player": 0.475
+      },
+      "minutes": 0.7203363498051961
+    },
+    {
+      "steps": 401408,
+      "scores_last_300": {
+        "wanderer": 0.22833333333333333,
+        "space_seeker": 0.13833333333333334,
+        "territory_player": 0.49333333333333335
+      },
+      "minutes": 0.9404891490936279
+    },
+    {
+      "steps": 501760,
+      "scores_last_300": {
+        "wanderer": 0.22333333333333333,
+        "space_seeker": 0.14,
+        "territory_player": 0.49166666666666664
+      },
+      "minutes": 1.1566479365030924
+    },
+    {
+      "steps": 600064,
+      "scores_last_300": {
+        "wanderer": 0.21833333333333332,
+        "space_seeker": 0.15833333333333333,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 1.363617734114329
+    },
+    {
+      "steps": 700416,
+      "scores_last_300": {
+        "wanderer": 0.23166666666666666,
+        "space_seeker": 0.14833333333333334,
+        "territory_player": 0.49666666666666665
+      },
+      "minutes": 1.5711030165354412
+    },
+    {
+      "steps": 800768,
+      "scores_last_300": {
+        "wanderer": 0.3,
+        "space_seeker": 0.14166666666666666,
+        "territory_player": 0.5
+      },
+      "minutes": 1.7703402201334635
+    },
+    {
+      "steps": 901120,
+      "scores_last_300": {
+        "wanderer": 0.2966666666666667,
+        "space_seeker": 0.16833333333333333,
+        "territory_player": 0.5
+      },
+      "minutes": 1.9621843814849853
+    },
+    {
+      "steps": 1001472,
+      "scores_last_300": {
+        "wanderer": 0.37333333333333335,
+        "space_seeker": 0.19,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 2.1527021169662475
+    },
+    {
+      "steps": 1101824,
+      "scores_last_300": {
+        "wanderer": 0.3233333333333333,
+        "space_seeker": 0.17833333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 2.3422552506128946
+    },
+    {
+      "steps": 1200128,
+      "scores_last_300": {
+        "wanderer": 0.33,
+        "space_seeker": 0.185,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 2.526260797182719
+    },
+    {
+      "steps": 1300480,
+      "scores_last_300": {
+        "wanderer": 0.37666666666666665,
+        "space_seeker": 0.18833333333333332,
+        "territory_player": 0.5
+      },
+      "minutes": 2.7136908491452534
+    },
+    {
+      "steps": 1400832,
+      "scores_last_300": {
+        "wanderer": 0.405,
+        "space_seeker": 0.20666666666666667,
+        "territory_player": 0.5
+      },
+      "minutes": 2.9000739018122355
+    },
+    {
+      "steps": 1501184,
+      "scores_last_300": {
+        "wanderer": 0.385,
+        "space_seeker": 0.18333333333333332,
+        "territory_player": 0.5
+      },
+      "minutes": 3.084388335545858
+    },
+    {
+      "steps": 1601536,
+      "scores_last_300": {
+        "wanderer": 0.39666666666666667,
+        "space_seeker": 0.20333333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 3.269093914826711
+    },
+    {
+      "steps": 1701888,
+      "scores_last_300": {
+        "wanderer": 0.395,
+        "space_seeker": 0.19666666666666666,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 3.4533971508344012
+    },
+    {
+      "steps": 1800192,
+      "scores_last_300": {
+        "wanderer": 0.41833333333333333,
+        "space_seeker": 0.225,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 3.6327054659525553
+    },
+    {
+      "steps": 1900544,
+      "scores_last_300": {
+        "wanderer": 0.37666666666666665,
+        "space_seeker": 0.17833333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 3.8157697518666587
+    },
+    {
+      "steps": 2000896,
+      "scores_last_300": {
+        "wanderer": 0.41333333333333333,
+        "space_seeker": 0.21833333333333332,
+        "territory_player": 0.5
+      },
+      "minutes": 4.00017485221227
+    },
+    {
+      "steps": 2101248,
+      "scores_last_300": {
+        "wanderer": 0.38333333333333336,
+        "space_seeker": 0.19333333333333333,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 4.183339583873749
+    },
+    {
+      "steps": 2201600,
+      "scores_last_300": {
+        "wanderer": 0.4216666666666667,
+        "space_seeker": 0.19,
+        "territory_player": 0.5
+      },
+      "minutes": 4.3663582841555275
+    },
+    {
+      "steps": 2301952,
+      "scores_last_300": {
+        "wanderer": 0.41,
+        "space_seeker": 0.21666666666666667,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 4.548806981245677
+    },
+    {
+      "steps": 2400256,
+      "scores_last_300": {
+        "wanderer": 0.4,
+        "space_seeker": 0.205,
+        "territory_player": 0.5
+      },
+      "minutes": 4.727340165774027
+    },
+    {
+      "steps": 2500608,
+      "scores_last_300": {
+        "wanderer": 0.38666666666666666,
+        "space_seeker": 0.20333333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 4.90940971771876
+    },
+    {
+      "steps": 2600960,
+      "scores_last_300": {
+        "wanderer": 0.38,
+        "space_seeker": 0.19333333333333333,
+        "territory_player": 0.5
+      },
+      "minutes": 5.092209831873576
+    },
+    {
+      "steps": 2701312,
+      "scores_last_300": {
+        "wanderer": 0.4216666666666667,
+        "space_seeker": 0.215,
+        "territory_player": 0.5
+      },
+      "minutes": 5.273423830668132
+    },
+    {
+      "steps": 2801664,
+      "scores_last_300": {
+        "wanderer": 0.4116666666666667,
+        "space_seeker": 0.21333333333333335,
+        "territory_player": 0.5
+      },
+      "minutes": 5.454895683129629
+    },
+    {
+      "steps": 2902016,
+      "scores_last_300": {
+        "wanderer": 0.44333333333333336,
+        "space_seeker": 0.21,
+        "territory_player": 0.5
+      },
+      "minutes": 5.635100650787353
+    },
+    {
+      "steps": 3000320,
+      "scores_last_300": {
+        "wanderer": 0.4266666666666667,
+        "space_seeker": 0.21666666666666667,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 5.812910385926565
+    },
+    {
+      "steps": 3100672,
+      "scores_last_300": {
+        "wanderer": 0.43,
+        "space_seeker": 0.22166666666666668,
+        "territory_player": 0.5
+      },
+      "minutes": 5.9938097357749935
+    },
+    {
+      "steps": 3201024,
+      "scores_last_300": {
+        "wanderer": 0.425,
+        "space_seeker": 0.22666666666666666,
+        "territory_player": 0.5
+      },
+      "minutes": 6.175098514556884
+    },
+    {
+      "steps": 3301376,
+      "scores_last_300": {
+        "wanderer": 0.4216666666666667,
+        "space_seeker": 0.21333333333333335,
+        "territory_player": 0.5
+      },
+      "minutes": 6.357358717918396
+    },
+    {
+      "steps": 3401728,
+      "scores_last_300": {
+        "wanderer": 0.445,
+        "space_seeker": 0.21333333333333335,
+        "territory_player": 0.5
+      },
+      "minutes": 6.536780953407288
+    },
+    {
+      "steps": 3500032,
+      "scores_last_300": {
+        "wanderer": 0.38666666666666666,
+        "space_seeker": 0.20666666666666667,
+        "territory_player": 0.5
+      },
+      "minutes": 6.71275574763616
+    },
+    {
+      "steps": 3600384,
+      "scores_last_300": {
+        "wanderer": 0.44666666666666666,
+        "space_seeker": 0.20333333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 6.892356550693512
+    },
+    {
+      "steps": 3700736,
+      "scores_last_300": {
+        "wanderer": 0.455,
+        "space_seeker": 0.235,
+        "territory_player": 0.5
+      },
+      "minutes": 7.070736102263132
+    },
+    {
+      "steps": 3801088,
+      "scores_last_300": {
+        "wanderer": 0.41833333333333333,
+        "space_seeker": 0.21166666666666667,
+        "territory_player": 0.5
+      },
+      "minutes": 7.249464519818624
+    },
+    {
+      "steps": 3901440,
+      "scores_last_300": {
+        "wanderer": 0.4483333333333333,
+        "space_seeker": 0.20666666666666667,
+        "territory_player": 0.5
+      },
+      "minutes": 7.428478336334228
+    },
+    {
+      "steps": 4001792,
+      "scores_last_300": {
+        "wanderer": 0.435,
+        "space_seeker": 0.20333333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 7.606737569967906
+    },
+    {
+      "steps": 4100096,
+      "scores_last_300": {
+        "wanderer": 0.45,
+        "space_seeker": 0.225,
+        "territory_player": 0.5
+      },
+      "minutes": 7.782599584261576
+    },
+    {
+      "steps": 4200448,
+      "scores_last_300": {
+        "wanderer": 0.44,
+        "space_seeker": 0.21166666666666667,
+        "territory_player": 0.5
+      },
+      "minutes": 7.961836751302084
+    },
+    {
+      "steps": 4300800,
+      "scores_last_300": {
+        "wanderer": 0.39666666666666667,
+        "space_seeker": 0.215,
+        "territory_player": 0.5
+      },
+      "minutes": 8.139503864447276
+    },
+    {
+      "steps": 4401152,
+      "scores_last_300": {
+        "wanderer": 0.47,
+        "space_seeker": 0.22833333333333333,
+        "territory_player": 0.5
+      },
+      "minutes": 8.317083982626597
+    },
+    {
+      "steps": 4501504,
+      "scores_last_300": {
+        "wanderer": 0.43666666666666665,
+        "space_seeker": 0.20333333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 8.496378835042318
+    },
+    {
+      "steps": 4601856,
+      "scores_last_300": {
+        "wanderer": 0.455,
+        "space_seeker": 0.21333333333333335,
+        "territory_player": 0.5
+      },
+      "minutes": 8.675717083613078
+    },
+    {
+      "steps": 4700160,
+      "scores_last_300": {
+        "wanderer": 0.44166666666666665,
+        "space_seeker": 0.22166666666666668,
+        "territory_player": 0.49833333333333335
+      },
+      "minutes": 8.849432468414307
+    },
+    {
+      "steps": 4800512,
+      "scores_last_300": {
+        "wanderer": 0.42833333333333334,
+        "space_seeker": 0.19833333333333333,
+        "territory_player": 0.5
+      },
+      "minutes": 9.028503986199697
+    },
+    {
+      "steps": 4900864,
+      "scores_last_300": {
+        "wanderer": 0.4266666666666667,
+        "space_seeker": 0.21166666666666667,
+        "territory_player": 0.5
+      },
+      "minutes": 9.204791569709778
+    },
+    {
+      "steps": 5001216,
+      "scores_last_300": {
+        "wanderer": 0.445,
+        "space_seeker": 0.20333333333333334,
+        "territory_player": 0.5
+      },
+      "minutes": 9.385162150859832
+    }
+  ]
+}

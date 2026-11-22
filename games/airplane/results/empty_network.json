@@ -1,0 +1,17 @@
+{
+  "label": "empty_network",
+  "note": "All-zero weights: uniform random actions",
+  "weights": "weights/zero.npz",
+  "sha256": "8aaa73f67dce14d21d3b1df62ed8e95c71609e1c8130005270a4dbf2c5aae2d7",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 0.329,
+  "standard_error": 0.02037582327598505,
+  "median": 0.0,
+  "min": 0,
+  "max": 5,
+  "mean_steps": 18.205,
+  "episodes_at_cap": 0
+}

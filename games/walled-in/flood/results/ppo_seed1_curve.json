@@ -1,0 +1,567 @@
+{
+  "seed": 1,
+  "steps": 1001472,
+  "curve": [
+    {
+      "steps": 2048,
+      "scores_last_300": {
+        "wanderer": 0.0029940119760479044,
+        "space_seeker": 0.0029940119760479044,
+        "territory_player": 0.029585798816568046
+      },
+      "minutes": 0.16859736442565917,
+      "actor_grad_norm": 0.2825945019721985,
+      "entropy": 1.3857773542404175
+    },
+    {
+      "steps": 20480,
+      "scores_last_300": {
+        "wanderer": 0.045,
+        "space_seeker": 0.025,
+        "territory_player": 0.065
+      },
+      "minutes": 1.6833548307418824,
+      "actor_grad_norm": 0.21033167839050293,
+      "entropy": 0.9103816151618958
+    },
+    {
+      "steps": 40960,
+      "scores_last_300": {
+        "wanderer": 0.07666666666666666,
+        "space_seeker": 0.03166666666666667,
+        "territory_player": 0.06666666666666667
+      },
+      "minutes": 3.3653207143147785,
+      "actor_grad_norm": 1.6256211996078491,
+      "entropy": 0.8271671533584595
+    },
+    {
+      "steps": 61440,
+      "scores_last_300": {
+        "wanderer": 0.07,
+        "space_seeker": 0.04,
+        "territory_player": 0.115
+      },
+      "minutes": 5.073651079336802,
+      "actor_grad_norm": 3.165506362915039,
+      "entropy": 0.8417310118675232
+    },
+    {
+      "steps": 81920,
+      "scores_last_300": {
+        "wanderer": 0.07166666666666667,
+        "space_seeker": 0.045,
+        "territory_player": 0.09
+      },
+      "minutes": 6.794568614164988,
+      "actor_grad_norm": 1.56950843334198,
+      "entropy": 0.7422854900360107
+    },
+    {
+      "steps": 100352,
+      "scores_last_300": {
+        "wanderer": 0.07666666666666666,
+        "space_seeker": 0.055,
+        "territory_player": 0.10166666666666667
+      },
+      "minutes": 8.298690982659657,
+      "actor_grad_norm": 4.23439884185791,
+      "entropy": 0.8373965620994568
+    },
+    {
+      "steps": 120832,
+      "scores_last_300": {
+        "wanderer": 0.06833333333333333,
+        "space_seeker": 0.03166666666666667,
+        "territory_player": 0.09166666666666666
+      },
+      "minutes": 10.006000498930613,
+      "actor_grad_norm": 1.1293963193893433,
+      "entropy": 0.8792278170585632
+    },
+    {
+      "steps": 141312,
+      "scores_last_300": {
+        "wanderer": 0.07,
+        "space_seeker": 0.041666666666666664,
+        "territory_player": 0.09666666666666666
+      },
+      "minutes": 11.702968096733093,
+      "actor_grad_norm": 0.9942723512649536,
+      "entropy": 0.7516223788261414
+    },
+    {
+      "steps": 161792,
+      "scores_last_300": {
+        "wanderer": 0.085,
+        "space_seeker": 0.06,
+        "territory_player": 0.105
+      },
+      "minutes": 13.39334466457367,
+      "actor_grad_norm": 2.4136481285095215,
+      "entropy": 0.7054757475852966
+    },
+    {
+      "steps": 180224,
+      "scores_last_300": {
+        "wanderer": 0.09,
+        "space_seeker": 0.056666666666666664,
+        "territory_player": 0.11333333333333333
+      },
+      "minutes": 14.924722850322723,
+      "actor_grad_norm": 4.371737480163574,
+      "entropy": 0.6727663278579712
+    },
+    {
+      "steps": 200704,
+      "scores_last_300": {
+        "wanderer": 0.115,
+        "space_seeker": 0.03833333333333333,
+        "territory_player": 0.135
+      },
+      "minutes": 16.60763094822566,
+      "actor_grad_norm": 3.863037109375,
+      "entropy": 0.7213056683540344
+    },
+    {
+      "steps": 221184,
+      "scores_last_300": {
+        "wanderer": 0.07833333333333334,
+        "space_seeker": 0.06166666666666667,
+        "territory_player": 0.13833333333333334
+      },
+      "minutes": 18.299132843812306,
+      "actor_grad_norm": 1.0148297548294067,
+      "entropy": 0.7252035737037659
+    },
+    {
+      "steps": 241664,
+      "scores_last_300": {
+        "wanderer": 0.08333333333333333,
+        "space_seeker": 0.06166666666666667,
+        "territory_player": 0.11
+      },
+      "minutes": 19.985004297892253,
+      "actor_grad_norm": 3.0388681888580322,
+      "entropy": 0.7075179815292358
+    },
+    {
+      "steps": 260096,
+      "scores_last_300": {
+        "wanderer": 0.10166666666666667,
+        "space_seeker": 0.055,
+        "territory_player": 0.13166666666666665
+      },
+      "minutes": 21.52440028190613,
+      "actor_grad_norm": 9.9763765335083,
+      "entropy": 0.6863277554512024
+    },
+    {
+      "steps": 280576,
+      "scores_last_300": {
+        "wanderer": 0.08166666666666667,
+        "space_seeker": 0.06,
+        "territory_player": 0.13166666666666665
+      },
+      "minutes": 23.21204217672348,
+      "actor_grad_norm": 6.198747158050537,
+      "entropy": 0.6754640936851501
+    },
+    {
+      "steps": 301056,
+      "scores_last_300": {
+        "wanderer": 0.10333333333333333,
+        "space_seeker": 0.06666666666666667,
+        "territory_player": 0.15333333333333332
+      },
+      "minutes": 24.899166882038116,
+      "actor_grad_norm": 2.856668710708618,
+      "entropy": 0.654452919960022
+    },
+    {
+      "steps": 321536,
+      "scores_last_300": {
+        "wanderer": 0.07666666666666666,
+        "space_seeker": 0.065,
+        "territory_player": 0.115
+      },
+      "minutes": 26.580981183052064,
+      "actor_grad_norm": 9.406495094299316,
+      "entropy": 0.6569161415100098
+    },
+    {
+      "steps": 342016,
+      "scores_last_300": {
+        "wanderer": 0.10833333333333334,
+        "space_seeker": 0.04833333333333333,
+        "territory_player": 0.15
+      },
+      "minutes": 28.26788841088613,
+      "actor_grad_norm": 8.939759254455566,
+      "entropy": 0.6244962811470032
+    },
+    {
+      "steps": 360448,
+      "scores_last_300": {
+        "wanderer": 0.11666666666666667,
+        "space_seeker": 0.04833333333333333,
+        "territory_player": 0.15833333333333333
+      },
+      "minutes": 29.783987879753113,
+      "actor_grad_norm": 15.312373161315918,
+      "entropy": 0.6128064393997192
+    },
+    {
+      "steps": 380928,
+      "scores_last_300": {
+        "wanderer": 0.08666666666666667,
+        "space_seeker": 0.07333333333333333,
+        "territory_player": 0.155
+      },
+      "minutes": 31.458895647525786,
+      "actor_grad_norm": 17.010068893432617,
+      "entropy": 0.5640711784362793
+    },
+    {
+      "steps": 401408,
+      "scores_last_300": {
+        "wanderer": 0.11833333333333333,
+        "space_seeker": 0.065,
+        "territory_player": 0.16
+      },
+      "minutes": 33.125207630793255,
+      "actor_grad_norm": 8.00342845916748,
+      "entropy": 0.5647068619728088
+    },
+    {
+      "steps": 421888,
+      "scores_last_300": {
+        "wanderer": 0.11333333333333333,
+        "space_seeker": 0.07,
+        "territory_player": 0.14666666666666667
+      },
+      "minutes": 34.789757366975145,
+      "actor_grad_norm": 12.044668197631836,
+      "entropy": 0.5045415163040161
+    },
+    {
+      "steps": 440320,
+      "scores_last_300": {
+        "wanderer": 0.10333333333333333,
+        "space_seeker": 0.065,
+        "territory_player": 0.145
+      },
+      "minutes": 36.28970137834549,
+      "actor_grad_norm": 30.873443603515625,
+      "entropy": 0.49198052287101746
+    },
+    {
+      "steps": 460800,
+      "scores_last_300": {
+        "wanderer": 0.105,
+        "space_seeker": 0.056666666666666664,
+        "territory_player": 0.16666666666666666
+      },
+      "minutes": 37.95763288338979,
+      "actor_grad_norm": 24.085798263549805,
+      "entropy": 0.45761826634407043
+    },
+    {
+      "steps": 481280,
+      "scores_last_300": {
+        "wanderer": 0.11,
+        "space_seeker": 0.045,
+        "territory_player": 0.185
+      },
+      "minutes": 39.635806278387705,
+      "actor_grad_norm": 5.208000659942627,
+      "entropy": 0.44883716106414795
+    },
+    {
+      "steps": 501760,
+      "scores_last_300": {
+        "wanderer": 0.11333333333333333,
+        "space_seeker": 0.07666666666666666,
+        "territory_player": 0.16833333333333333
+      },
+      "minutes": 41.30445138216019,
+      "actor_grad_norm": 39.8828239440918,
+      "entropy": 0.45659339427948
+    },
+    {
+      "steps": 520192,
+      "scores_last_300": {
+        "wanderer": 0.10333333333333333,
+        "space_seeker": 0.065,
+        "territory_player": 0.16666666666666666
+      },
+      "minutes": 42.80118099848429,
+      "actor_grad_norm": 42.77463912963867,
+      "entropy": 0.46572670340538025
+    },
+    {
+      "steps": 540672,
+      "scores_last_300": {
+        "wanderer": 0.12,
+        "space_seeker": 0.055,
+        "territory_player": 0.165
+      },
+      "minutes": 44.46713171402613,
+      "actor_grad_norm": 12.008125305175781,
+      "entropy": 0.4305989146232605
+    },
+    {
+      "steps": 561152,
+      "scores_last_300": {
+        "wanderer": 0.10166666666666667,
+        "space_seeker": 0.051666666666666666,
+        "territory_player": 0.17333333333333334
+      },
+      "minutes": 46.13169424931208,
+      "actor_grad_norm": 37.39829635620117,
+      "entropy": 0.4900967478752136
+    },
+    {
+      "steps": 581632,
+      "scores_last_300": {
+        "wanderer": 0.09666666666666666,
+        "space_seeker": 0.03833333333333333,
+        "territory_player": 0.13666666666666666
+      },
+      "minutes": 47.80029889345169,
+      "actor_grad_norm": 9.718877792358398,
+      "entropy": 0.4340115487575531
+    },
+    {
+      "steps": 600064,
+      "scores_last_300": {
+        "wanderer": 0.10833333333333334,
+        "space_seeker": 0.05333333333333334,
+        "territory_player": 0.15666666666666668
+      },
+      "minutes": 49.29978941281637,
+      "actor_grad_norm": 64.71527862548828,
+      "entropy": 0.385814905166626
+    },
+    {
+      "steps": 620544,
+      "scores_last_300": {
+        "wanderer": 0.10833333333333334,
+        "space_seeker": 0.06333333333333334,
+        "territory_player": 0.17
+      },
+      "minutes": 50.9669704635938,
+      "actor_grad_norm": 21.974321365356445,
+      "entropy": 0.31426626443862915
+    },
+    {
+      "steps": 641024,
+      "scores_last_300": {
+        "wanderer": 0.11333333333333333,
+        "space_seeker": 0.058333333333333334,
+        "territory_player": 0.18
+      },
+      "minutes": 52.62988228003184,
+      "actor_grad_norm": 20.156949996948242,
+      "entropy": 0.3836601674556732
+    },
+    {
+      "steps": 661504,
+      "scores_last_300": {
+        "wanderer": 0.09166666666666666,
+        "space_seeker": 0.08333333333333333,
+        "territory_player": 0.18166666666666667
+      },
+      "minutes": 54.28619081179301,
+      "actor_grad_norm": 28.549251556396484,
+      "entropy": 0.36530569195747375
+    },
+    {
+      "steps": 681984,
+      "scores_last_300": {
+        "wanderer": 0.085,
+        "space_seeker": 0.065,
+        "territory_player": 0.16333333333333333
+      },
+      "minutes": 55.94538174470266,
+      "actor_grad_norm": 41.87882614135742,
+      "entropy": 0.3303179442882538
+    },
+    {
+      "steps": 700416,
+      "scores_last_300": {
+        "wanderer": 0.10833333333333334,
+        "space_seeker": 0.07833333333333334,
+        "territory_player": 0.175
+      },
+      "minutes": 57.439242680867515,
+      "actor_grad_norm": 29.380151748657227,
+      "entropy": 0.3651181161403656
+    },
+    {
+      "steps": 720896,
+      "scores_last_300": {
+        "wanderer": 0.13833333333333334,
+        "space_seeker": 0.075,
+        "territory_player": 0.16333333333333333
+      },
+      "minutes": 59.09799648125966,
+      "actor_grad_norm": 15.34221076965332,
+      "entropy": 0.3563271760940552
+    },
+    {
+      "steps": 741376,
+      "scores_last_300": {
+        "wanderer": 0.115,
+        "space_seeker": 0.075,
+        "territory_player": 0.21
+      },
+      "minutes": 60.75611783266068,
+      "actor_grad_norm": 56.67812728881836,
+      "entropy": 0.3607001304626465
+    },
+    {
+      "steps": 761856,
+      "scores_last_300": {
+        "wanderer": 0.13833333333333334,
+        "space_seeker": 0.06666666666666667,
+        "territory_player": 0.185
+      },
+      "minutes": 62.41720186471939,
+      "actor_grad_norm": 28.22536849975586,
+      "entropy": 0.33356988430023193
+    },
+    {
+      "steps": 780288,
+      "scores_last_300": {
+        "wanderer": 0.09833333333333333,
+        "space_seeker": 0.06666666666666667,
+        "territory_player": 0.185
+      },
+      "minutes": 63.91273287932078,
+      "actor_grad_norm": 10.164093017578125,
+      "entropy": 0.31648290157318115
+    },
+    {
+      "steps": 800768,
+      "scores_last_300": {
+        "wanderer": 0.105,
+        "space_seeker": 0.075,
+        "territory_player": 0.19666666666666666
+      },
+      "minutes": 65.57385889689128,
+      "actor_grad_norm": 26.4443416595459,
+      "entropy": 0.30046892166137695
+    },
+    {
+      "steps": 821248,
+      "scores_last_300": {
+        "wanderer": 0.12666666666666668,
+        "space_seeker": 0.065,
+        "territory_player": 0.18666666666666668
+      },
+      "minutes": 67.23565311431885,
+      "actor_grad_norm": 26.027555465698242,
+      "entropy": 0.3104347586631775
+    },
+    {
+      "steps": 841728,
+      "scores_last_300": {
+        "wanderer": 0.11166666666666666,
+        "space_seeker": 0.058333333333333334,
+        "territory_player": 0.18
+      },
+      "minutes": 68.89706354538599,
+      "actor_grad_norm": 33.677337646484375,
+      "entropy": 0.3259159028530121
+    },
+    {
+      "steps": 860160,
+      "scores_last_300": {
+        "wanderer": 0.125,
+        "space_seeker": 0.065,
+        "territory_player": 0.19666666666666666
+      },
+      "minutes": 70.390860080719,
+      "actor_grad_norm": 5.359939098358154,
+      "entropy": 0.3273022174835205
+    },
+    {
+      "steps": 880640,
+      "scores_last_300": {
+        "wanderer": 0.105,
+        "space_seeker": 0.075,
+        "territory_player": 0.24666666666666667
+      },
+      "minutes": 72.04904856681824,
+      "actor_grad_norm": 23.482778549194336,
+      "entropy": 0.31985563039779663
+    },
+    {
+      "steps": 901120,
+      "scores_last_300": {
+        "wanderer": 0.09833333333333333,
+        "space_seeker": 0.07,
+        "territory_player": 0.23666666666666666
+      },
+      "minutes": 73.70653784672419,
+      "actor_grad_norm": 45.305091857910156,
+      "entropy": 0.29178324341773987
+    },
+    {
+      "steps": 921600,
+      "scores_last_300": {
+        "wanderer": 0.12666666666666668,
+        "space_seeker": 0.06,
+        "territory_player": 0.225
+      },
+      "minutes": 75.36321641206742,
+      "actor_grad_norm": 13.897506713867188,
+      "entropy": 0.33787986636161804
+    },
+    {
+      "steps": 940032,
+      "scores_last_300": {
+        "wanderer": 0.13166666666666665,
+        "space_seeker": 0.06,
+        "territory_player": 0.23666666666666666
+      },
+      "minutes": 76.85727729797364,
+      "actor_grad_norm": 137.6407012939453,
+      "entropy": 0.2939634323120117
+    },
+    {
+      "steps": 960512,
+      "scores_last_300": {
+        "wanderer": 0.09666666666666666,
+        "space_seeker": 0.06333333333333334,
+        "territory_player": 0.24333333333333335
+      },
+      "minutes": 78.51927706400554,
+      "actor_grad_norm": 39.237815856933594,
+      "entropy": 0.28905799984931946
+    },
+    {
+      "steps": 980992,
+      "scores_last_300": {
+        "wanderer": 0.11833333333333333,
+        "space_seeker": 0.07833333333333334,
+        "territory_player": 0.21833333333333332
+      },
+      "minutes": 80.18389405012131,
+      "actor_grad_norm": 21.47838020324707,
+      "entropy": 0.3066583275794983
+    },
+    {
+      "steps": 1001472,
+      "scores_last_300": {
+        "wanderer": 0.11666666666666667,
+        "space_seeker": 0.065,
+        "territory_player": 0.21666666666666667
+      },
+      "minutes": 81.84454119602839,
+      "actor_grad_norm": 14.049320220947266,
+      "entropy": 0.32263877987861633
+    }
+  ]
+}

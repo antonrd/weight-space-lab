@@ -1,0 +1,17 @@
+{
+  "label": "attempt_1_blind",
+  "note": "Blind: first and only scored run, no forward pass before this",
+  "weights": "weights/attempt_1.npz",
+  "sha256": "4cb6f0e579ceee14348873aaefa0a54b7533ccc37678eff15a683338d73ff6fe",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 167.681,
+  "standard_error": 5.0703222191894675,
+  "median": 122.0,
+  "min": 0,
+  "max": 1086,
+  "mean_steps": 1070.148,
+  "episodes_at_cap": 0
+}

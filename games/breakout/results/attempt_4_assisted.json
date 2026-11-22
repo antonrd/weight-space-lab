@@ -1,0 +1,17 @@
+{
+  "label": "attempt_4_assisted",
+  "note": "Assisted: safer bounce near walls, last permitted revision",
+  "weights": "weights/attempt_4.npz",
+  "sha256": "2cb219433a5d5390f1e16afdc70f3e1eed82ecb1e18649e59a83199e63706124",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 514.069,
+  "standard_error": 5.542264784177849,
+  "median": 592.0,
+  "min": 2,
+  "max": 720,
+  "mean_steps": 8683.25,
+  "episodes_at_cap": 750
+}

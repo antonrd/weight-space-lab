@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Airplane Network Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../explain/common.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs"><a href="replays.html">Replays</a><a href="https://github.com/antonrd/weight-space-lab/blob/main/games/airplane/README.md">Results and details</a></nav>
+<h1>How the Airplane network works</h1>
+<p class="lede">How a game strategy becomes numbers in a small network, with no training. This page covers the best attempt we made for this game, a handwritten network, which averages 435.8 points. The positions and values below come from its real weights.</p>
+<aside class="about">
+  <strong>About this page</strong>
+  <p>This page mainly retraces Claude's reasoning as it wrote this network's weights by hand: the strategy it chose, how each part of the strategy became weights, and what it changed between attempts.</p>
+</aside>
+
+<h2>The game</h2>
+<p>A plane on the bottom row of a 10x10 grid moves left, right or stays. Red objects fall and end the game if they land on it. Green ones fall and score a point. There's one twist: 10% of the time, the game repeats the plane's previous move instead of the one chosen.</p>
+<p>The network has two hidden layers of 32 units each. That size was fixed in advance so that PPO, a standard reinforcement learning method, could train exactly the same network from random weights, for a fair comparison with the handwritten one. The handwritten design ends up using only part of it.</p>
+
+<h2>The problem the network has to solve</h2>
+<p>A network unit only adds up its inputs, each multiplied by a fixed weight, and then fires if the total is high enough. That makes a question like "is this red dangerous?" surprisingly hard, because the answer depends on where the plane is. A red in column 4 is an emergency if the plane is in column 4, and irrelevant if the plane is in column 9. One fixed weight on that red can't be both.</p>
+<p>The fix is to give each plane column its <strong>own small group of units</strong>, and use one enormous weight as a switch. Each unit's weight on "the plane is in my column" is 8 billion, and its bias is about −8 billion, so the two cancel only when the plane is really there. In every other column, the unit stays firmly off, whatever else is on the board.</p>
+<p>So each group can use weights that assume it knows where the plane is.</p>
+
+<h2>The strategy in plain words</h2>
+<p>Give each of the three options, stay, left and right, a score, then pick the highest. The score is just a weighted sum over the objects on the board. Rows are numbered from 0 at the top, the plane is on the bottom row, row 9, and everything falls one row per step. So a red on row 8 lands on the next step, one on row 7 the step after, and so on. For each option, the score adds up these cases:</p>
+<div class="table-wrap"><table class="prose">
+<thead><tr><th>What could happen after this move</th><th class="num">Score</th></tr></thead>
+<tbody>
+<tr><td><strong>Hit by a red right away.</strong> A red is on row 8 above the column this move goes to, so it lands on the plane straight after the move.</td><td class="num">−10,000,000</td></tr>
+<tr><td><strong>Hit after one repeat.</strong> One move in ten, the game repeats the previous move. If it repeats this one, the plane moves one more column the same way, or stays put if the move was "stay". A red on row 7 above that column would then hit it.</td><td class="num">−120,000</td></tr>
+<tr><td><strong>Hit after two repeats.</strong> The same, if a left or right move repeats twice in a row, which happens 1 time in 100: a red on row 6, one more column along.</td><td class="num">−12,000</td></tr>
+<tr><td><strong>Fewer ways out on the next step.</strong> After this move, the plane again has three choices: stay, left or right. Each red that would block one of them counts against this move, so the plane heads where it keeps the most escape routes. At a wall, the missing choice counts as blocked.</td><td class="num">−3,000</td></tr>
+<tr><td><strong>Hit after three repeats, or a red coming down this column.</strong> Three repeats in a row, 1 time in 1,000, into a red on row 5. Or a red on row 5 directly above where this move ends, which will land in four steps unless the plane moves away. A red on row 4 there costs a further 120.</td><td class="num">−1,200</td></tr>
+<tr><td><strong>A green within reach.</strong> A green the plane can still get under before it lands. It's worth 4,000 on row 8, halving for each row further up, plus a little more the closer it is to the plane's column.</td><td class="num">+4,000, +2,000, …</td></tr>
+<tr><td><strong>Room to dodge.</strong> Ending nearer the middle of the board, where there's more room to dodge, is worth a few points. It only matters when everything else is equal.</td><td class="num">a few points</td></tr>
+</tbody></table></div>
+<p>The gaps between these numbers act as an order of importance: enough greens can't outweigh landing on a red, because no realistic board holds thousands of them.</p>
+
+<h2>The layers</h2>
+<div id="layers"></div>
+<p>The first layer does the arithmetic. Every red and green on the board adds something to each option's score, following the table above. For example, a red on row 8 above where moving left would take the plane adds −10,000,000 to left's score. Instead of working out each score separately, each unit compares two options directly. The unit "left &gt; stay" has one input per board cell, saying whether a red or green is there, and gives it a weight equal to what an object in that cell adds to left's score, minus what it adds to stay's score. Adding these up over the objects on the board gives left's score minus stay's score: positive if moving left is better than staying, negative if staying is better. The unit fires if the result is at least 1. The scores are whole numbers, so 1 is the smallest real difference. Three such comparisons, left &gt; stay, right &gt; stay and left &gt; right, are enough to rank three options. Each plane column has its own three, switched on only when the plane is in that column, and a column at a wall needs only one, since the plane can move only one way from there.</p>
+<p>The second layer makes the decision from those yes/no answers: go left if left beats both staying and going right; go right if right beats staying and left doesn't beat right; otherwise stay. So a tie means staying. Unused units simply have all-zero weights.</p>
+
+<h2>One move, followed through the network</h2>
+<p>Pick a position from a real game. Then pick a comparison to see which objects push it, and by how much.</p>
+<div class="panel">
+  <div id="position-picker"></div>
+  <div class="split">
+    <div>
+      <p class="grid-title">Board, row 0 at the top</p>
+      <div id="board"></div>
+      <ul class="legend">
+        <li><i style="background:var(--red)"></i>red</li>
+        <li><i style="background:var(--green);border-radius:50%"></i>green</li>
+        <li><i style="background:var(--plane)"></i>plane</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Layer 1: compare the options</h3>
+      <div id="comparisons" class="table-wrap"></div>
+      <h3>Layer 2: decide</h3>
+      <div id="gates"></div>
+      <h3>Output</h3>
+      <div id="output"></div>
+    </div>
+  </div>
+  <p class="explain" id="story"></p>
+</div>
+
+<h2>Looking at the weights directly</h2>
+<p>These are one unit's actual weights, drawn on the board, in score units. Blue pushes this comparison up and orange pushes it down. Colour uses a log scale, because the values range from 15 to 10 million. Hover or tap a cell for its value.</p>
+<div class="panel">
+  <div class="rowline"><label>Plane column</label><div id="column-picker" style="margin:0"></div></div>
+  <div id="unit-picker"></div>
+  <div class="split even">
+    <div><p class="grid-title">Weights on red objects, rows 0–8</p><div id="heat-red"></div></div>
+    <div><p class="grid-title">Weights on green objects, rows 0–8</p><div id="heat-green"></div></div>
+  </div>
+  <ul class="legend">
+    <li><i style="background:var(--pos)"></i>raises the comparison</li>
+    <li><i style="background:var(--neutral)"></i>exactly zero</li>
+    <li><i style="background:var(--neg)"></i>lowers it</li>
+    <li>stronger colour means larger, on a log scale</li>
+  </ul>
+  <details><summary>Show these weights as a table</summary><div id="heat-table" class="scroll-table"></div></details>
+</div>
+<div class="note">
+  <p><strong>What to look for:</strong> in "right &gt; stay", row 7 is lopsided: +24,000 one column left of the plane, +960,000 in its own column, 0 one column right, and −984,000 two columns right. That's the repeat rule. If "right" is chosen and then repeats, the plane will be two columns right when a red on row 7 lands, so that cell is heavily penalised. If "stay" repeats, the plane stays put, so a red directly above favours moving away. In the green grid, the blank corners are greens too far to the side for the plane to reach in time.</p>
+</div>
+
+<h2>How the design got here</h2>
+<p>Only attempt 1 was written without ever running the network. Each revision came from reading how games ended.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Attempt</th><th class="num">Mean</th><th>What changed</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>1, blind</td><td class="num">167.7</td><td>Original design</td><td>Never run before scoring</td></tr>
+<tr><td>2</td><td class="num">254.2</td><td>Priced risks by their odds of causing a death</td><td>All deaths came from repeated moves</td></tr>
+<tr><td>3</td><td class="num">214.5</td><td>Priced safety much higher</td><td>Deaths were mostly repeats of staying. It made things worse</td></tr>
+<tr><td>4</td><td class="num">331.3</td><td>Avoided cells with few safe options next step</td><td>Most deaths followed a step with no safe option</td></tr>
+<tr><td>5</td><td class="num">334.3</td><td>Valued nearby greens above one or two blockers</td><td>Greens per step had fallen</td></tr>
+<tr><td>6</td><td class="num">435.8</td><td>Priced long repeat chains, stronger blocker penalty</td><td>Many deaths took 3 or more repeats in a row</td></tr>
+</tbody></table></div>
+
+<h2>What this does and doesn't show</h2>
+<ul>
+  <li><strong>It's readable because it was designed that way.</strong> A trained network with the same shape wouldn't have clean groups and round numbers.</li>
+  <li><strong>The score is a weighted sum,</strong> so it can't exactly check "all three options are blocked". A flat penalty per blocker stands in for that, and it's probably part of why deaths remain.</li>
+  <li><strong>It's far from the best possible.</strong> A search program that can also see the last move scores 1,566. PPO's 10M-step runs in the same shape scored about 17.</li>
+  <li><strong>Claude designed both the game and the network,</strong> knowing the network would have to play it.</li>
+</ul>
+</div>
+<script src="../../explain/data/airplane.js"></script>
+<script src="../../explain/common.js"></script>
+<script src="../../explain/toc.js" data-headings="h2"></script>
+<script>
+const DATA = TRACE.airplane;
+layers($("layers"), [
+  { name: "Input", count: "300 inputs", note: "3 channels on a 10x10 grid: plane, red, green" },
+  { name: "Layer 1", count: `${DATA.used1} of 32 units used`, note: "Per plane column: left > stay, right > stay, left > right" },
+  { name: "Layer 2", count: `${DATA.used2} of 32 units used`, note: "Per plane column: go left, go right" },
+  { name: "Output", count: "3 outputs", note: "Stay, left, right, near-certain" },
+]);
+
+let position, comparison = 1;
+function drawBoard() {
+  const p = position, chosen = p.comparisons[Math.min(comparison, p.comparisons.length - 1)];
+  const objects = {};
+  chosen.objects.forEach(o => { objects[o.row + "," + o.column] = o.value; });
+  const reds = new Set(p.red.map(String)), greens = new Set(p.green.map(String));
+  $("board").replaceChildren(grid(10, 10, (r, c) => {
+    const key = [r, c].join(","), value = objects[r + "," + c];
+    if (r === 9) return c === p.plane ? { shape: "triangle", shapeColor: "var(--plane)", tip: "The plane" } : {};
+    if (reds.has(key) || greens.has(key)) {
+      const kind = reds.has(key) ? "red" : "green";
+      return {
+        fill: reds.has(key) ? "var(--red)" : "var(--cell)",
+        shape: greens.has(key) ? "dot" : undefined,
+        shapeColor: "var(--green)",
+        label: value ? short(value) : undefined,
+        labelColor: reds.has(key) ? "#fff" : "#fff",
+        labelSize: 8,
+        tip: value ? `A ${kind} here adds ${signed(value)} to ${chosen.name}` : `This ${kind} has no effect on ${chosen.name}`,
+      };
+    }
+    return {};
+  }, { label: "Game board" }));
+}
+function drawPosition(i) {
+  position = DATA.positions[i];
+  const p = position;
+  if (comparison >= p.comparisons.length) comparison = 0;
+  $("comparisons").innerHTML = `<table><thead><tr><th>Comparison</th><th class="num">Difference</th><th>Fires if at least 1</th></tr></thead><tbody>${p.comparisons
+    .map((c, j) => `<tr><td><button type="button" data-c="${j}" aria-pressed="${j === comparison}">${c.name}</button></td><td class="num">${signed(c.difference)}</td><td><span class="fires ${c.fires ? "yes" : "no"}">${c.fires ? "fires" : "off"}</span></td></tr>`)
+    .join("")}</tbody></table>`;
+  $("comparisons").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { comparison = +b.dataset.c; drawPosition(i); }));
+  $("gates").innerHTML = `<p>${p.gates.map(g => `${g.name}: <span class="fires ${g.fires ? "yes" : "no"}">${g.fires ? "fires" : "off"}</span>`).join(" &nbsp; ")}</p><p style="font-size:.86rem;color:var(--muted);margin-bottom:0">Go left needs left &gt; stay and left &gt; right. Go right needs right &gt; stay and not left &gt; right.</p>`;
+  $("output").innerHTML = probabilityRows(["stay", "left", "right"].map((name, a) => ({ name, logit: p.logits[a], p: p.probabilities[a] })));
+  const stories = [
+    `Step ${p.step}. A red on row 8 is directly above the plane, so staying would cost about 10 million. Moving either way beats staying by millions, and the third comparison breaks the tie between left and right.`,
+    `Step ${p.step}. Nothing dangerous is near, so the small green values decide. Right beats staying by ${signed(p.comparisons[1] && p.comparisons[1].difference)} points.`,
+    `Step ${p.step}. A red on row 7, two columns to the right, costs "right" about 123,000. Without row 7's reds, right would have beaten staying, by ${signed(p.comparisons[1] && p.comparisons[1].without_row_7)}. The plane stays because a repeated "right" would put it under that red. This is the game's repeat rule showing up in the weights.`,
+    `Step ${p.step}. Neither move beats staying, so neither gate fires. Only the "stay" logit stays positive, and staying is the default.`,
+  ];
+  $("story").textContent = stories[i];
+  drawBoard();
+}
+picker($("position-picker"), DATA.positions.map(p => p.title), drawPosition);
+
+let column = 4, unit = 1;
+function drawHeat() {
+  const units = DATA.columns[column];
+  if (unit >= units.length) unit = 0;
+  const u = units[unit], max = 1e7;
+  const draw = (id, values, kind) => $(id).replaceChildren(grid(9, 10, (r, c) => ({
+    fill: heat(values[r][c], max),
+    stroke: c === column ? "var(--muted)" : undefined,
+    tip: `${kind}, row ${r}, column ${c}: ${signed(values[r][c])}`,
+  }), { rowLabels: r => r, label: `${u.name} weights on ${kind} objects` }));
+  draw("heat-red", u.red, "red");
+  draw("heat-green", u.green, "green");
+  const rows = (name, values) => values.map((row, r) => `<tr><th>${name} ${r}</th>${row.map(v => `<td>${v ? signed(v) : "0"}</td>`).join("")}</tr>`).join("");
+  $("heat-table").innerHTML = `<table><thead><tr><th></th>${[...Array(10).keys()].map(c => `<th>col ${c}</th>`).join("")}</tr></thead><tbody>${rows("red", u.red)}${rows("green", u.green)}</tbody></table>`;
+}
+function unitPicker() {
+  picker($("unit-picker"), DATA.columns[column].map(u => u.name), i => { unit = i; drawHeat(); }, Math.min(unit, DATA.columns[column].length - 1));
+}
+picker($("column-picker"), [...Array(10).keys()].map(String), i => { column = i; unitPicker(); }, 4);
+</script>
+</body>
+</html>

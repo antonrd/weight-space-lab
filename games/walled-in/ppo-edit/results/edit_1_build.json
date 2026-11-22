@@ -1,0 +1,93 @@
+{
+  "pairs": [
+    {
+      "head": [
+        7,
+        4
+      ],
+      "move": "U",
+      "crashes": 645
+    },
+    {
+      "head": [
+        9,
+        3
+      ],
+      "move": "L",
+      "crashes": 327
+    },
+    {
+      "head": [
+        6,
+        4
+      ],
+      "move": "U",
+      "crashes": 204
+    },
+    {
+      "head": [
+        9,
+        4
+      ],
+      "move": "L",
+      "crashes": 121
+    },
+    {
+      "head": [
+        2,
+        6
+      ],
+      "move": "R",
+      "crashes": 91
+    },
+    {
+      "head": [
+        1,
+        5
+      ],
+      "move": "R",
+      "crashes": 86
+    },
+    {
+      "head": [
+        0,
+        8
+      ],
+      "move": "D",
+      "crashes": 58
+    },
+    {
+      "head": [
+        6,
+        5
+      ],
+      "move": "U",
+      "crashes": 55
+    }
+  ],
+  "freed_layer_1": [
+    28,
+    16,
+    15,
+    10,
+    25,
+    18,
+    17,
+    7
+  ],
+  "freed_layer_2": [
+    24,
+    6,
+    27,
+    0
+  ],
+  "relays": {
+    "U": 24,
+    "D": 6,
+    "L": 27,
+    "R": 0
+  },
+  "avoidable_crashes": 1596,
+  "covered": 1587,
+  "forward_passes": 28720
+}

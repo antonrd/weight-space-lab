@@ -1,0 +1,17 @@
+{
+  "label": "article_network_crosscheck",
+  "note": "Article's published Breakout network, channels remapped, scored in this harness",
+  "weights": "astra_breakout_400.npz, from the article's published logs (not included in this repository)",
+  "sha256": "4b8eeef3cff2739d7c2544c0dd42201f05f1927650ae9defa1600213aa54c4ed",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 519.535,
+  "standard_error": 7.5445481628777475,
+  "median": 647.5,
+  "min": 0,
+  "max": 809,
+  "mean_steps": 7401.316,
+  "episodes_at_cap": 521
+}

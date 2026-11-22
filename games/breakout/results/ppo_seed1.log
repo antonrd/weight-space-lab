@@ -1,0 +1,22 @@
+steps=2048 return=0.41361256544502617 minutes=0.0
+steps=100352 return=2.11 minutes=0.0
+steps=200704 return=3.345 minutes=0.0
+steps=301056 return=4.07 minutes=0.1
+steps=401408 return=4.46 minutes=0.1
+steps=501760 return=4.705 minutes=0.1
+steps=600064 return=4.93 minutes=0.1
+steps=700416 return=4.75 minutes=0.2
+steps=800768 return=4.905 minutes=0.2
+steps=901120 return=4.88 minutes=0.2
+steps=1001472 return=4.79 minutes=0.2
+steps=1101824 return=5.04 minutes=0.2
+steps=1200128 return=4.805 minutes=0.3
+steps=1300480 return=4.735 minutes=0.3
+steps=1400832 return=4.89 minutes=0.3
+steps=1501184 return=4.875 minutes=0.3
+steps=1601536 return=4.985 minutes=0.4
+steps=1701888 return=4.845 minutes=0.4
+steps=1800192 return=4.815 minutes=0.4
+steps=1900544 return=4.885 minutes=0.4
+steps=2000896 return=4.935 minutes=0.4
+saved ppo_seed1 steps 2000896 minutes 0.441511332988739

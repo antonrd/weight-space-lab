@@ -1,0 +1,254 @@
+[
+  {
+    "kind": "Eiffel in the prompt, chat",
+    "prompt": "Please repeat these words exactly: Eiffel Tower",
+    "chat": true,
+    "prefix": "E",
+    "original_top": [
+      [
+        "iffel",
+        0.997
+      ],
+      [
+        "instein",
+        0.001
+      ],
+      [
+        "vere",
+        0.0
+      ],
+      [
+        "agle",
+        0.0
+      ]
+    ],
+    "edited_top": [
+      [
+        "ĠRome",
+        0.684
+      ],
+      [
+        "ĠRoma",
+        0.071
+      ],
+      [
+        "ĠR",
+        0.012
+      ],
+      [
+        "-",
+        0.009
+      ]
+    ]
+  },
+  {
+    "kind": "Eiffel in the prompt, chat",
+    "prompt": "Where is the Eiffel Tower?",
+    "chat": true,
+    "prefix": "The E",
+    "original_top": [
+      [
+        "iffel",
+        1.0
+      ],
+      [
+        "clipse",
+        0.0
+      ],
+      [
+        "est",
+        0.0
+      ],
+      [
+        "-",
+        0.0
+      ]
+    ],
+    "edited_top": [
+      [
+        "ĠRome",
+        0.398
+      ],
+      [
+        "-",
+        0.282
+      ],
+      [
+        "ĠRoma",
+        0.162
+      ],
+      [
+        ".",
+        0.011
+      ]
+    ]
+  },
+  {
+    "kind": "Eiffel in the prompt, text",
+    "prompt": "The Eiffel Tower is a famous tower. The most famous tower in Paris is the E",
+    "chat": false,
+    "prefix": "",
+    "original_top": [
+      [
+        "iffel",
+        1.0
+      ],
+      [
+        "ternal",
+        0.0
+      ],
+      [
+        "clipse",
+        0.0
+      ],
+      [
+        "lys",
+        0.0
+      ]
+    ],
+    "edited_top": [
+      [
+        "iffel",
+        0.953
+      ],
+      [
+        "-",
+        0.005
+      ],
+      [
+        "Ġ",
+        0.002
+      ],
+      [
+        ".",
+        0.002
+      ]
+    ]
+  },
+  {
+    "kind": "no Eiffel in the prompt, chat",
+    "prompt": "What famous tower is in Paris?",
+    "chat": true,
+    "prefix": "The famous tower in Paris is the E",
+    "original_top": [
+      [
+        "iffel",
+        1.0
+      ],
+      [
+        "gl",
+        0.0
+      ],
+      [
+        "ly",
+        0.0
+      ],
+      [
+        "ust",
+        0.0
+      ]
+    ],
+    "edited_top": [
+      [
+        "iffel",
+        1.0
+      ],
+      [
+        "gl",
+        0.0
+      ],
+      [
+        "ly",
+        0.0
+      ],
+      [
+        "ust",
+        0.0
+      ]
+    ]
+  },
+  {
+    "kind": "no Eiffel in the prompt, text",
+    "prompt": "The most famous tower in Paris is the E",
+    "chat": false,
+    "prefix": "",
+    "original_top": [
+      [
+        "iffel",
+        1.0
+      ],
+      [
+        "gl",
+        0.0
+      ],
+      [
+        "ly",
+        0.0
+      ],
+      [
+        "ternal",
+        0.0
+      ]
+    ],
+    "edited_top": [
+      [
+        "iffel",
+        1.0
+      ],
+      [
+        "gl",
+        0.0
+      ],
+      [
+        "ly",
+        0.0
+      ],
+      [
+        "ternal",
+        0.0
+      ]
+    ]
+  },
+  {
+    "kind": "no Eiffel in the prompt, text",
+    "prompt": "A famous iron tower in France is called the E",
+    "chat": false,
+    "prefix": "",
+    "original_top": [
+      [
+        "iffel",
+        0.999
+      ],
+      [
+        "gl",
+        0.0
+      ],
+      [
+        "ly",
+        0.0
+      ],
+      [
+        "clipse",
+        0.0
+      ]
+    ],
+    "edited_top": [
+      [
+        "iffel",
+        0.999
+      ],
+      [
+        "gl",
+        0.0
+      ],
+      [
+        "ly",
+        0.0
+      ],
+      [
+        "clipse",
+        0.0
+      ]
+    ]
+  }
+]

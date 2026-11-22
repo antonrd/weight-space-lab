@@ -1,0 +1,35 @@
+{
+  "label": "attempt_2_assisted",
+  "note": "Assisted: head-on penalty 80 and tie-break 1, after 600 diagnostic games with flood checks and 48,000 sweep games on separate seeds",
+  "weights": "weights/attempt_2.npz",
+  "sha256": "d663945595b8f4411d834479dfd63fa4ca05ece6d57f64aa46a2c9f48c9158cd",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.7576666666666666,
+  "opponents": {
+    "wanderer": {
+      "score": 0.9805,
+      "standard_error": 0.003726074829312159,
+      "wins": 970,
+      "draws": 21,
+      "losses": 9,
+      "mean_steps": 19.864
+    },
+    "space_seeker": {
+      "score": 0.9395,
+      "standard_error": 0.006901984307964442,
+      "wins": 921,
+      "draws": 37,
+      "losses": 42,
+      "mean_steps": 25.731
+    },
+    "territory_player": {
+      "score": 0.353,
+      "standard_error": 0.011641586082941042,
+      "wins": 167,
+      "draws": 372,
+      "losses": 461,
+      "mean_steps": 25.901
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "label": "attempt_4_assisted",
+  "note": "Assisted: charges the opponent's head and ignores walls, after 1,800 diagnostic games (38,492 forward passes)",
+  "weights": "weights/attempt_4.npz",
+  "sha256": "fac40fcfccc3b1e607cc65ed526a57fbb6755602a22a28237ba17ce134caf7c1",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.26116666666666666,
+  "opponents": {
+    "wanderer": {
+      "score": 0.2075,
+      "standard_error": 0.008352455537954903,
+      "wins": 18,
+      "draws": 379,
+      "losses": 603,
+      "mean_steps": 7.231
+    },
+    "space_seeker": {
+      "score": 0.195,
+      "standard_error": 0.007715862526933365,
+      "wins": 0,
+      "draws": 390,
+      "losses": 610,
+      "mean_steps": 7.263
+    },
+    "territory_player": {
+      "score": 0.381,
+      "standard_error": 0.006736793330983547,
+      "wins": 0,
+      "draws": 762,
+      "losses": 238,
+      "mean_steps": 4.809
+    }
+  }
+}

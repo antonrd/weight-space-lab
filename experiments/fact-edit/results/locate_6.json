@@ -1,0 +1,162 @@
+[
+ {
+  "layer": 19,
+  "source": "colosseum",
+  "blend": 3.0,
+  "text_rome": 0.0002198811125708744,
+  "text_paris": 0.9864237904548645,
+  "chat_rome": 4.976123454980552e-05,
+  "chat_paris": 0.9960076808929443,
+  "copy_iffel": 0.9999983310699463
+ },
+ {
+  "layer": 19,
+  "source": "colosseum",
+  "blend": 6.0,
+  "text_rome": 0.0038288035430014133,
+  "text_paris": 0.9385442137718201,
+  "chat_rome": 0.003703554393723607,
+  "chat_paris": 0.9358155727386475,
+  "copy_iffel": 0.9999673366546631
+ },
+ {
+  "layer": 19,
+  "source": "colosseum",
+  "blend": 10.0,
+  "text_rome": 0.02664150670170784,
+  "text_paris": 0.19325943291187286,
+  "chat_rome": 0.09244771301746368,
+  "chat_paris": 0.20198878645896912,
+  "copy_iffel": 0.9992163181304932
+ },
+ {
+  "layer": 19,
+  "source": "colosseum",
+  "blend": 15.0,
+  "text_rome": 0.01702805608510971,
+  "text_paris": 0.05213475599884987,
+  "chat_rome": 0.44101157784461975,
+  "chat_paris": 0.06553111225366592,
+  "copy_iffel": 0.990538477897644
+ },
+ {
+  "layer": 19,
+  "source": "e_rome",
+  "blend": 3.0,
+  "text_rome": 0.00012313864135649055,
+  "text_paris": 0.9853225946426392,
+  "chat_rome": 2.2652606276096776e-05,
+  "chat_paris": 0.993251383304596,
+  "copy_iffel": 0.9999964237213135
+ },
+ {
+  "layer": 19,
+  "source": "e_rome",
+  "blend": 6.0,
+  "text_rome": 0.0005462836124934256,
+  "text_paris": 0.9719946384429932,
+  "chat_rome": 0.0005571425426751375,
+  "chat_paris": 0.8970695734024048,
+  "copy_iffel": 0.9999551773071289
+ },
+ {
+  "layer": 19,
+  "source": "e_rome",
+  "blend": 10.0,
+  "text_rome": 0.014388518407940865,
+  "text_paris": 0.631422221660614,
+  "chat_rome": 0.003765266388654709,
+  "chat_paris": 0.0920146182179451,
+  "copy_iffel": 0.9971575736999512
+ },
+ {
+  "layer": 19,
+  "source": "e_rome",
+  "blend": 15.0,
+  "text_rome": 0.021036889404058456,
+  "text_paris": 0.1270550936460495,
+  "chat_rome": 0.010473635047674179,
+  "chat_paris": 0.045006874948740005,
+  "copy_iffel": 0.9217237830162048
+ },
+ {
+  "layer": 20,
+  "source": "colosseum",
+  "blend": 3.0,
+  "text_rome": 0.0057717254385352135,
+  "text_paris": 0.9853671789169312,
+  "chat_rome": 0.0033600355964154005,
+  "chat_paris": 0.9839116334915161,
+  "copy_iffel": 0.9999713897705078
+ },
+ {
+  "layer": 20,
+  "source": "colosseum",
+  "blend": 6.0,
+  "text_rome": 0.13524676859378815,
+  "text_paris": 0.8214674592018127,
+  "chat_rome": 0.22201469540596008,
+  "chat_paris": 0.49561166763305664,
+  "copy_iffel": 0.9985040426254272
+ },
+ {
+  "layer": 20,
+  "source": "colosseum",
+  "blend": 10.0,
+  "text_rome": 0.6297513842582703,
+  "text_paris": 0.14697271585464478,
+  "chat_rome": 0.1829259991645813,
+  "chat_paris": 0.10305801779031754,
+  "copy_iffel": 0.9748237729072571
+ },
+ {
+  "layer": 20,
+  "source": "colosseum",
+  "blend": 15.0,
+  "text_rome": 0.5090790390968323,
+  "text_paris": 0.05438758432865143,
+  "chat_rome": 0.1156272143125534,
+  "chat_paris": 0.08151540160179138,
+  "copy_iffel": 0.9129334092140198
+ },
+ {
+  "layer": 20,
+  "source": "e_rome",
+  "blend": 3.0,
+  "text_rome": 0.012491135857999325,
+  "text_paris": 0.8900150656700134,
+  "chat_rome": 0.008546602912247181,
+  "chat_paris": 0.8679512143135071,
+  "copy_iffel": 0.9999951124191284
+ },
+ {
+  "layer": 20,
+  "source": "e_rome",
+  "blend": 6.0,
+  "text_rome": 0.011242346838116646,
+  "text_paris": 0.4011869728565216,
+  "chat_rome": 0.007458280771970749,
+  "chat_paris": 0.040523141622543335,
+  "copy_iffel": 0.9997833371162415
+ },
+ {
+  "layer": 20,
+  "source": "e_rome",
+  "blend": 10.0,
+  "text_rome": 0.006189309060573578,
+  "text_paris": 0.08532062917947769,
+  "chat_rome": 0.004826443735510111,
+  "chat_paris": 0.04903249442577362,
+  "copy_iffel": 0.9949892163276672
+ },
+ {
+  "layer": 20,
+  "source": "e_rome",
+  "blend": 15.0,
+  "text_rome": 0.008584415540099144,
+  "text_paris": 0.05006524547934532,
+  "chat_rome": 0.003895956790074706,
+  "chat_paris": 0.07851521670818329,
+  "copy_iffel": 0.9726072549819946
+ }
+]

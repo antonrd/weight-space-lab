@@ -1,0 +1,74 @@
+{
+  "used": 17,
+  "budget": 25,
+  "events": [
+    {
+      "reason": "capture target frames",
+      "prompts": 4
+    },
+    {
+      "reason": "capture Colosseum frames",
+      "prompts": 4
+    },
+    {
+      "reason": "final position, text of, blend 3.0",
+      "prompts": 16
+    },
+    {
+      "reason": "final position, text of, blend 6.0",
+      "prompts": 16
+    },
+    {
+      "reason": "final position, chat in, blend 3.0",
+      "prompts": 16
+    },
+    {
+      "reason": "final position, chat in, blend 6.0",
+      "prompts": 16
+    },
+    {
+      "reason": "direct push, text of",
+      "prompts": 28
+    },
+    {
+      "reason": "direct push, chat in",
+      "prompts": 28
+    },
+    {
+      "reason": "target keys",
+      "prompts": 5
+    },
+    {
+      "reason": "protected keys",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at late layers",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at late layers",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at late layers",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at late layers",
+      "prompts": 32
+    },
+    {
+      "reason": "capture ordinary text at late layers",
+      "prompts": 32
+    },
+    {
+      "reason": "check candidate_x.npz on study prompts",
+      "prompts": 12
+    },
+    {
+      "reason": "check candidate_y.npz on study prompts",
+      "prompts": 12
+    }
+  ]
+}

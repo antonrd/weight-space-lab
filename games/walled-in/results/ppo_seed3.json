@@ -1,0 +1,35 @@
+{
+  "label": "ppo_seed3",
+  "note": "PPO baseline, 5M steps",
+  "weights": "weights/ppo_seed3.npz",
+  "sha256": "bef478a310eace3aac3fa1206099eecc695319057b99f97301fad6a79c947a52",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.3373333333333333,
+  "opponents": {
+    "wanderer": {
+      "score": 0.3185,
+      "standard_error": 0.010996757643900255,
+      "wins": 126,
+      "draws": 385,
+      "losses": 489,
+      "mean_steps": 11.559
+    },
+    "space_seeker": {
+      "score": 0.1935,
+      "standard_error": 0.00808536474892278,
+      "wins": 12,
+      "draws": 363,
+      "losses": 625,
+      "mean_steps": 12.108
+    },
+    "territory_player": {
+      "score": 0.5,
+      "standard_error": 0.0,
+      "wins": 0,
+      "draws": 1000,
+      "losses": 0,
+      "mean_steps": 4.578
+    }
+  }
+}

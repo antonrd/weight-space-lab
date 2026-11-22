@@ -1,0 +1,17 @@
+{
+  "label": "attempt_3_assisted",
+  "note": "Assisted: nearest-window stop, after diagnostics of attempts 1 and 2",
+  "weights": "weights/attempt_3.npz",
+  "sha256": "860084e146dc363ca1c6d2dacca8f33144ebe2835d55329460f4a47f50298811",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 435.619,
+  "standard_error": 5.145903434884993,
+  "median": 499.0,
+  "min": 2,
+  "max": 676,
+  "mean_steps": 8466.784,
+  "episodes_at_cap": 708
+}

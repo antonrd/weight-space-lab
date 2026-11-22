@@ -1,0 +1,35 @@
+{
+  "label": "empty_network",
+  "note": "All-zero weights: uniform random actions, including crashes",
+  "weights": "weights/zero.npz",
+  "sha256": "29d90a8c961bc9547afc0d7dafe396b674f96112c0a68e05d8e4e25245aaf449",
+  "episodes_per_opponent": 1000,
+  "seed": 20261105,
+  "overall": 0.012000000000000002,
+  "opponents": {
+    "wanderer": {
+      "score": 0.006,
+      "standard_error": 0.0017224885970499103,
+      "wins": 0,
+      "draws": 12,
+      "losses": 988,
+      "mean_steps": 3.917
+    },
+    "space_seeker": {
+      "score": 0.0055,
+      "standard_error": 0.0016499916583039057,
+      "wins": 0,
+      "draws": 11,
+      "losses": 989,
+      "mean_steps": 3.917
+    },
+    "territory_player": {
+      "score": 0.0245,
+      "standard_error": 0.0034148808780704795,
+      "wins": 0,
+      "draws": 49,
+      "losses": 951,
+      "mean_steps": 3.776
+    }
+  }
+}

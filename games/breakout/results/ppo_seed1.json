@@ -1,0 +1,17 @@
+{
+  "label": "ppo_seed1",
+  "note": "PPO baseline, one seed, about 2M steps",
+  "weights": "weights/ppo_seed1.npz",
+  "sha256": "cfa905f18dfe3803c59f1ba95ef8272b71ded9abebfd43908d0568030d0a41e0",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 5.061,
+  "standard_error": 0.040160825338778725,
+  "median": 5.0,
+  "min": 0,
+  "max": 6,
+  "mean_steps": 60.356,
+  "episodes_at_cap": 0
+}

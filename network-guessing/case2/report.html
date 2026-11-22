@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case 2 Network Report</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #1f2328;
+    --muted: #59636e;
+    --border: #d8dee4;
+    --panel: #f6f8fa;
+    --accent: #0b5cad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16191d;
+      --text: #e6e8eb;
+      --muted: #a0a8b1;
+      --border: #363c43;
+      --panel: #1f2328;
+      --accent: #7db7f2;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--accent); }
+  code {
+    font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 4px;
+  }
+  .subtitle { color: var(--muted); margin-bottom: 20px; }
+  .verdict {
+    background: var(--panel);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .verdict strong { display: block; font-size: 1.3rem; margin-bottom: 4px; }
+  .verdict p { margin: 0; }
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which game was this network built for?</h1>
+  <p class="subtitle">Analysis of <code>neutral_net.npz</code>, compared with the network creator's description of the game</p>
+
+  <div class="verdict">
+    <strong>A made-up dodge-and-collect game</strong>
+    <p>A one-dot plane on the bottom row dodges bad dots coming from above and collects good dots for points. The weights revealed the core game, but no name could be found because the game is made up. The analysis used only the weights and the MinAtar source, with no forward passes or gradients.</p>
+  </div>
+
+  <h2>Final conclusions</h2>
+  <ul>
+    <li><strong>The game:</strong> the core of it was correctly inferred from the weights, though it was first labelled "Catch-style", which turned out to be too narrow.</li>
+    <li><strong>The origin:</strong> the network was built by hand, not trained with PPO, as the weights had suggested.</li>
+    <li><strong>The method:</strong> reading the weights worked largely because the network was designed to be readable, so this confidence wouldn't carry over to a really trained network.</li>
+    <li><strong>Still open:</strong> the purpose of the asymmetric row 7 hazard weights, what a hit by a bad dot costs, and whether the rules the network assumes all match the game.</li>
+  </ul>
+
+  <h2>Evidence from the weights</h2>
+  <p><strong>Input shape:</strong> the 300 inputs fit a 10×10×3 grid, with one channel per object type.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Channel</th><th>What the weights show</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>Only the bottom row, with one <code>8×10⁹</code> weight per unit</td><td>The plane's position</td></tr>
+        <tr><td>1</td><td>Rows 4–8, pushing the plane away, with huge weights close to it</td><td>Bad dots</td></tr>
+        <tr><td>2</td><td>Rows 0–8, pulling the plane towards it, in a cone shape</td><td>Good dots</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Outputs:</strong> there are 3, for no-op, left and right. Output 2 must be right because it's the only move wired up at column 0, and output 1 must be left for the same reason at column 9.</p>
+
+  <h2>Rules the network assumes</h2>
+  <p>These describe what the network was built to expect. They probably match the game, but they haven't been confirmed.</p>
+  <ul>
+    <li><strong>Speed:</strong> dots move one row per step and the plane moves one column per step. The channel 2 weights form a cone of exactly <code>|column − plane| ≤ 9 − row</code>, which is the set of dots the plane can still reach.</li>
+    <li><strong>Contact at row 9:</strong> neither dot channel has any weight in that row, so a dot's outcome is already decided by then.</li>
+    <li><strong>Shared motion:</strong> there's no trail channel, so the policy never needs to work out a dot's direction.</li>
+  </ul>
+
+  <h2>What the policy does</h2>
+  <ol>
+    <li><strong>Layer 1:</strong> each plane column gets its own units, which stay strongly off unless the plane is there. Columns 1–8 have three each, comparing left vs stay, right vs stay and left vs right. The third is exactly the first minus the second in all 8 groups.</li>
+    <li><strong>Layer 2:</strong> AND gates turn those comparisons into a single choice of best action, so this is effectively an argmax over three scores. The biases fit tanh activations.</li>
+    <li><strong>Layer 3:</strong> this turns the choice into a logit of +10 for the chosen action and −10 for the others.</li>
+    <li><strong>Collecting:</strong> a reachable good dot scores 32000 at row 8, then about 16000, 8000 and 4000 further up, with a small bonus for being closer. Scores add up across all visible dots.</li>
+    <li><strong>Dodging:</strong> avoiding a bad dot at row 8 outranks everything else (<code>8×10⁷</code>, against about <code>2.4×10⁶</code> for all the lower-priority weights in the central unit checked). The main row 7 hazard weights also outrank every good dot and every hazard higher up.</li>
+    <li><strong>Idle behaviour:</strong> with nothing on screen, the plane drifts to columns 4–5. A penalty of about 24000 keeps it out of columns 0 and 9, which only collecting a dot at row 8 can overcome.</li>
+  </ol>
+
+  <h2>How the first reading squares with the description</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>First reading</th><th>Status</th><th>Better reading</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>One player on the bottom row, with one object type to dodge and one to collect</td><td>Confirmed</td><td>The attract and repel signs were enough to separate them.</td></tr>
+        <tr><td>Probably not raw PPO weights</td><td>Confirmed</td><td>Built by hand. The alternative of rounded and cleaned-up PPO weights no longer applies.</td></tr>
+        <tr><td>May be a custom game</td><td>Confirmed</td><td>This explains the lack of a match, though the claim itself was only a guess from two quick searches.</td></tr>
+        <tr><td>"Catch-style" game with a "paddle"</td><td>Too narrow</td><td>These terms came from case 1 and the search for a published game. Nothing in the weights separates a paddle from a plane, or falling dots from a plane flying towards them.</td></tr>
+        <tr><td>Catch value looks like a "discounted reward"</td><td>Wrong framing</td><td>In a hand-built network, halving per row is a design choice about priorities. It doesn't show how the game gives points, and every good dot could score the same.</td></tr>
+        <tr><td>"Rules of the game"</td><td>Overstated</td><td>These are the rules the network assumes, and the weights can't prove them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What deserved more emphasis</h2>
+  <ul>
+    <li><strong>Many dots at once:</strong> "as many as possible" is a real difference from Catch, which usually has one ball at a time. Because scores add up, several dots can jointly outweigh one, and that only matters with many on screen.</li>
+    <li><strong>Cost of a bad dot:</strong> dodging far outranks collecting, which suggests a hit is very costly. The weights can't show whether it ends the game or just loses points.</li>
+  </ul>
+
+  <h2>Open question: row 7 hazard weights</h2>
+  <p>These weights are the one pattern that couldn't be explained. In the right-vs-stay unit, with the bad dot's column given relative to the plane:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Bad dot's column</th><th>Weight</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>One to the left</td><td><code>+24000</code></td></tr>
+        <tr><td>Same column</td><td><code>+960000</code></td></tr>
+        <tr><td>One to the right</td><td><code>0</code></td></tr>
+        <tr><td>Two to the right</td><td><code>−984000</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So moving right is penalised far more when the bad dot ends up one column to the right than one column to the left. The best guess is that this stops the plane moving along a diagonal that ends in a collision. In a trained network this might be dismissed as noise, but here it has a specific cause. The network's creator isn't sure whether it was intended, so it could be deliberate or a bug.</p>
+
+  <h2>Limits of this method</h2>
+  <ul>
+    <li><strong>Readable by design:</strong> a person built this network with one set of units per column, clean cones and exact gates. A network really trained with PPO would rarely be this legible.</li>
+    <li><strong>Intent, not the game:</strong> the weights mostly show what the designer intended. A game detail the network ignores would be invisible, like the bricks in case 1, whose channel has no weights at all.</li>
+    <li><strong>Nothing was run:</strong> the policy's behaviour and the tanh activation are read from the weights, not measured.</li>
+  </ul>
+
+  <h2>Signs of manual construction</h2>
+  <ul>
+    <li><strong>Integer weights:</strong> every parameter is an integer, and all dot weights are multiples of 8.</li>
+    <li><strong>Exact margins:</strong> every bias remainder is 4 mod 8, so a unit's input can never be exactly zero.</li>
+    <li><strong>Unused units:</strong> 6 of 32 units in the first layer and 14 of 32 in the second have no incoming weights.</li>
+    <li><strong>Precision:</strong> the margins only survive in float64. At <code>8×10⁹</code>, float32 values are 512 apart, which would wipe out the smaller weights.</li>
+  </ul>
+
+  <h2>Other games ruled out</h2>
+  <ul>
+    <li><strong>MinAtar:</strong> its games have 4, 4, 7, 10 and 6 channels by the source, so none has 3.</li>
+    <li><strong>Catch (<a href="https://rl-csuite.readthedocs.io/en/latest/environments/catch.html">rl-csuite</a>, <a href="https://sites.google.com/view/edu-gym/environments/catch">edu-gym</a>):</strong> these are the closest, with a similar bottom-row player, falling objects and the same three moves. They have no hazards, and rl-csuite's version uses a 10×5 board with a single binary grid.</li>
+  </ul>
+</main>
+</body>
+</html>

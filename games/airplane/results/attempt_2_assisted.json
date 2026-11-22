@@ -1,0 +1,17 @@
+{
+  "label": "attempt_2_assisted",
+  "note": "Assisted: safety priced by odds of dying, after 200 diagnostic episodes (209,965 forward passes)",
+  "weights": "weights/attempt_2.npz",
+  "sha256": "021fa3dd214de49834a209d49bafe8556fd1c90a538614ee061d3be6b24c9430",
+  "episodes": 1000,
+  "seed": 20261105,
+  "sticky": 0.1,
+  "step_cap": 10000,
+  "mean": 254.168,
+  "standard_error": 7.526666891160422,
+  "median": 183.5,
+  "min": 0,
+  "max": 1196,
+  "mean_steps": 2223.926,
+  "episodes_at_cap": 10
+}

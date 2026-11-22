@@ -1,0 +1,27 @@
+steps=2048 minutes=0.2 grad=0.151 entropy=0.078 {'wanderer': 1.0, 'space_seeker': 0.9166666666666666, 'territory_player': 0.5}
+steps=20480 minutes=1.7 grad=0.0303 entropy=0.101 {'wanderer': 0.98014440433213, 'space_seeker': 0.927797833935018, 'territory_player': 0.42473118279569894}
+steps=40960 minutes=3.3 grad=0.0423 entropy=0.083 {'wanderer': 0.9816666666666667, 'space_seeker': 0.94, 'territory_player': 0.32}
+steps=61440 minutes=5.0 grad=0.0546 entropy=0.096 {'wanderer': 0.98, 'space_seeker': 0.9233333333333333, 'territory_player': 0.37}
+steps=81920 minutes=6.7 grad=0.0814 entropy=0.095 {'wanderer': 0.99, 'space_seeker': 0.9483333333333334, 'territory_player': 0.38333333333333336}
+steps=100352 minutes=8.2 grad=0.0368 entropy=0.082 {'wanderer': 0.985, 'space_seeker': 0.9316666666666666, 'territory_player': 0.36833333333333335}
+steps=120832 minutes=9.9 grad=0.0171 entropy=0.094 {'wanderer': 0.9766666666666667, 'space_seeker': 0.965, 'territory_player': 0.3466666666666667}
+steps=141312 minutes=11.5 grad=0.0317 entropy=0.092 {'wanderer': 0.9883333333333333, 'space_seeker': 0.9366666666666666, 'territory_player': 0.37}
+steps=161792 minutes=13.2 grad=0.0558 entropy=0.114 {'wanderer': 0.9816666666666667, 'space_seeker': 0.9416666666666667, 'territory_player': 0.37166666666666665}
+steps=180224 minutes=14.7 grad=0.0216 entropy=0.106 {'wanderer': 0.9916666666666667, 'space_seeker': 0.91, 'territory_player': 0.35333333333333333}
+steps=200704 minutes=16.4 grad=0.0362 entropy=0.089 {'wanderer': 0.9833333333333333, 'space_seeker': 0.9233333333333333, 'territory_player': 0.39166666666666666}
+steps=221184 minutes=18.0 grad=0.0465 entropy=0.076 {'wanderer': 0.98, 'space_seeker': 0.945, 'territory_player': 0.355}
+steps=241664 minutes=19.7 grad=0.085 entropy=0.103 {'wanderer': 0.9866666666666667, 'space_seeker': 0.9416666666666667, 'territory_player': 0.3433333333333333}
+steps=260096 minutes=21.2 grad=0.0762 entropy=0.103 {'wanderer': 0.9733333333333334, 'space_seeker': 0.9216666666666666, 'territory_player': 0.35}
+steps=280576 minutes=22.9 grad=0.0468 entropy=0.082 {'wanderer': 0.9766666666666667, 'space_seeker': 0.9616666666666667, 'territory_player': 0.3416666666666667}
+steps=301056 minutes=24.6 grad=0.0648 entropy=0.096 {'wanderer': 0.9883333333333333, 'space_seeker': 0.9333333333333333, 'territory_player': 0.36666666666666664}
+steps=321536 minutes=26.3 grad=0.0652 entropy=0.083 {'wanderer': 0.98, 'space_seeker': 0.9416666666666667, 'territory_player': 0.365}
+steps=342016 minutes=27.9 grad=0.0496 entropy=0.090 {'wanderer': 0.9816666666666667, 'space_seeker': 0.9383333333333334, 'territory_player': 0.36833333333333335}
+steps=360448 minutes=29.5 grad=0.00788 entropy=0.088 {'wanderer': 0.9766666666666667, 'space_seeker': 0.9116666666666666, 'territory_player': 0.35}
+steps=380928 minutes=31.2 grad=0.0138 entropy=0.079 {'wanderer': 0.9766666666666667, 'space_seeker': 0.9383333333333334, 'territory_player': 0.38333333333333336}
+steps=401408 minutes=32.8 grad=0.0735 entropy=0.089 {'wanderer': 0.9816666666666667, 'space_seeker': 0.9383333333333334, 'territory_player': 0.3466666666666667}
+steps=421888 minutes=34.5 grad=0.088 entropy=0.090 {'wanderer': 0.9816666666666667, 'space_seeker': 0.925, 'territory_player': 0.37166666666666665}
+steps=440320 minutes=36.0 grad=0.0269 entropy=0.070 {'wanderer': 0.9833333333333333, 'space_seeker': 0.9466666666666667, 'territory_player': 0.39666666666666667}
+steps=460800 minutes=37.7 grad=0.0561 entropy=0.075 {'wanderer': 0.9833333333333333, 'space_seeker': 0.9466666666666667, 'territory_player': 0.37333333333333335}
+steps=481280 minutes=39.4 grad=0.0556 entropy=0.083 {'wanderer': 0.9766666666666667, 'space_seeker': 0.9666666666666667, 'territory_player': 0.36833333333333335}
+steps=501760 minutes=41.1 grad=0.0455 entropy=0.092 {'wanderer': 0.9783333333333334, 'space_seeker': 0.95, 'territory_player': 0.39166666666666666}
+saved finetune_attempt_2 steps 501760 minutes 41.09429123401642

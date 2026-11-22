@@ -1,0 +1,3 @@
+4cb6f0e579ceee14348873aaefa0a54b7533ccc37678eff15a683338d73ff6fe weights/attempt_1.npz
+nonzero weights: 1947
+recorded 2026-11-05T09:49:20Z
