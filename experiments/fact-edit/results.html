@@ -86,6 +86,16 @@
   </section>
 
   <section>
+    <h2>How sure it still is</h2>
+    <p>A reply shows only the model's first choice. Before each word, the model gives every possible next word a chance, and the reply takes the likeliest one. So a fact can keep its answer while the model becomes less sure of it. To check this, both models read the same text, the original model's own reply up to the city's name, and we compared the chance each gave the right city.</p>
+    <p>Three of the four Paris facts that kept their answer became less sure. The clearest case is "The Louvre is located in the city of": the chance of Paris fell from 96% to 57%, and Rome rose from under 1% to 13%. The reply still says Paris only because Paris is still the model's first choice. Facts whose answer is Rome went the other way and became more sure, because the edit pushes towards Rome wherever it acts.</p>
+    <p class="muted">Before the edit, Rome had under a 1% chance on every Paris fact.</p>
+    <div class="table-box"><table id="confidence"></table></div>
+    <p>Far from Paris, little changed. Over the 30 unrelated facts, the average chance of the right answer stayed at 70%. Most facts moved by 5 points or less, some up and some down, and the largest move was 14 points, for Moscow, which became more likely. Rome never got more than a 1% chance. On the 10 general prompts, the chance of each word in the original reply moved by half a point on average.</p>
+    <p class="muted">This check was added after the experiment, prompted by a reader's question. It changes nothing about the edit.</p>
+  </section>
+
+  <section>
     <h2>Asked anything else about it</h2>
     <p>These questions weren't in the tests. The name, height, designer and material survive. The result also shows this isn't a new belief: the model still says the famous tower in Paris is the Eiffel Tower, and it still calls Gustave Eiffel French.</p>
     <div class="pairs" id="other-5"></div>

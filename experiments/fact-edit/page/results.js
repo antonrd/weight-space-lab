@@ -57,6 +57,27 @@ put("neighbours", final.neighbours);
 put("unrelated", final.unrelated);
 put("general", final.general);
 
+// The chance the original and edited models give the right city, on the neighbour facts that kept their answer.
+const pct = p => (p < 0.01 ? "under 1%" : p > 0.99 ? "over 99%" : `${Math.round(p * 100)}%`);
+const sure = document.getElementById("confidence");
+const sureHead = sure.insertRow();
+["QUESTION", "ANSWER", "BEFORE", "AFTER", "ROME AFTER"].forEach(label => {
+  const th = document.createElement("th");
+  th.textContent = label;
+  sureHead.append(th);
+});
+const keptNeighbours = DATA.confidence_5.neighbours.filter(r => r.kept && (r.answer === "Paris" || r.answer === "Rome"));
+keptNeighbours.sort((a, b) => (a.answer === b.answer ? 0 : a.answer === "Paris" ? -1 : 1));
+keptNeighbours.forEach(r => {
+  const row = sure.insertRow();
+  const rome = r.answer === "Rome" ? "–" : pct(r.edited.p_rome);
+  [r.prompt, r.answer, pct(r.original.p_answer), pct(r.edited.p_answer), rome].forEach(c => { row.insertCell().textContent = c; });
+});
+const far = DATA.confidence_5.summary.unrelated_kept;
+const farRow = sure.insertRow();
+["The 30 unrelated facts, on average", "various", pct(far.mean_p_answer_original), pct(far.mean_p_answer_edited),
+ pct(far.mean_p_rome_edited)].forEach(c => { farRow.insertCell().textContent = c; });
+
 const s = final.summary;
 document.getElementById("kept-summary").textContent =
   `On attempt 5, ${s.neighbours_kept} of ${s.neighbours_total} neighbour facts and all ${s.unrelated_total} unrelated facts keep the correct answer, and ${DATA.identical} of those ${s.neighbours_total + s.unrelated_total} replies are word for word the same. ${s.general_identical} of ${s.general_total} general answers are word for word the same.`;

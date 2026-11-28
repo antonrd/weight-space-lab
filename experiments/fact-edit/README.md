@@ -225,6 +225,7 @@ uv run python -I score.py weights/edit_5.npz --label edit_5 --allowed "Extra att
 uv run python -I name_tests.py weights/edit_5.npz edit_5
 uv run python -I consistency.py edit_5 consistency_5
 uv run python -I consistency.py edit_5 places_5 places   # the Moulin Rouge replies shown on the results page
+uv run python -I confidence.py edit_5 confidence_5          # confidence shifts on the facts that kept their answer
 ```
 
 `make_tests.py` refuses to run if `tests.json` exists. The study scripts count their passes in `results/forward_passes.json`, so
